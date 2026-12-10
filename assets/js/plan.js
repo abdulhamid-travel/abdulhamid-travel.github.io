@@ -37,13 +37,14 @@
     ['tour', 'جولة'],
     ['car', 'سيارة مع سائق طول اليوم'],
     ['rest', 'راحة بدون شي'],
-    ['dep', 'توديع فقط']
+    ['dep', 'توديع فقط'],
+    ['tour_dep', 'جولة ثم توديع']
   ];
   /* A day only offers what it can be: arrival on day one, departure on the last day, tours everywhere. */
   function typesFor(i, n) {
-    if (n === 1) { return ['arr_tour', 'dep', 'tour', 'car', 'rest']; }
+    if (n === 1) { return ['arr_tour', 'dep', 'tour', 'tour_dep', 'car', 'rest']; }
     if (i === 0) { return ['arr', 'arr_tour', 'tour', 'car', 'rest']; }
-    if (i === n - 1) { return ['dep', 'tour', 'car', 'rest']; }
+    if (i === n - 1) { return ['dep', 'tour', 'tour_dep', 'car', 'rest']; }
     return ['tour', 'car', 'rest'];
   }
   var MAXD = 21;
@@ -59,7 +60,7 @@
       return new Intl.DateTimeFormat('ar-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }).format(dt);
     } catch (e) { return dmy(d); }
   }
-  function needTour(t) { return t === 'tour' || t === 'arr_tour'; }
+  function needTour(t) { return t === 'tour' || t === 'arr_tour' || t === 'tour_dep'; }
   function labelOf(t) {
     for (var i = 0; i < TYPES.length; i++) { if (TYPES[i][0] === t) { return TYPES[i][1]; } }
     return '';
@@ -210,7 +211,9 @@
   }
 
   function depNeeded() {
-    return days.length > 0 && days[days.length - 1].type === 'dep';
+    if (!days.length) { return false; }
+    var last = days[days.length - 1].type;
+    return last === 'dep' || last === 'tour_dep';
   }
 
   function upd() {
