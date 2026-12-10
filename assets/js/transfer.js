@@ -9,7 +9,7 @@
     clsDelta: {'ستاندرد': 0, 'VIP': 10, 'حجم كبير': 20},
     sameDirection: true                             // departure priced like arrival
   };
-  var CLSLINE = {'ستاندرد': 'ستاندرد — مرسيدس Vito', 'VIP': 'VIP — Vito VIP', 'حجم كبير': 'حجم كبير — سبرنتر / كرافتر'};
+  var CLSLINE = {'ستاندرد': 'ستاندرد — مرسيدس Vito', 'VIP': 'VIP', 'حجم كبير': 'حجم كبير — سبرنتر / كرافتر'};
   var AIR = {IST: 'مطار إسطنبول', SAW: 'مطار صبيحة', BJV: 'مطار بودروم (ميلاس)', TZX: 'مطار طرابزون', AYT: 'مطار أنطاليا', NAV: 'مطار كبادوكيا (نوشهير)', ASR: 'مطار قيصري (كبادوكيا)'};
   var TOURV = {'tarihi yerler': 'أماكن تاريخية', 'Boğaz turu': 'رحلة البوسفور', 'Sapanca ve doğa': 'صبنجة والطبيعة', 'Bursa': 'بورصة', 'alışveriş': 'تسوق', 'yemek': 'أكل محلي', 'Adalar': 'جزر الأميرات'};
 
