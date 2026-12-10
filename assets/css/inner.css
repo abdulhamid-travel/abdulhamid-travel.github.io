@@ -42,3 +42,6 @@ body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-in
 .price-note{margin-top:14px;font-size:.9375rem;color:var(--text);line-height:1.9}
 .price-note b{color:var(--wa-500);font-family:var(--font-la);font-weight:800}
 .sec .price-note,.page-hero .price-note{max-width:60ch}
+
+/* the duration pill repeated the spec row inside the card */
+.tour-list li > .chip{display:none}
