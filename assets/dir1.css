@@ -1,0 +1,65 @@
+/* DIRECTION 1 — bright editorial: photo band + white card overlapping, light page */
+:root{--radius:18px;--radius-sm:12px}
+body{background:#F6F6F3;color:#111827}
+.site-header{background:rgba(255,255,255,.94);border-bottom:1px solid rgba(17,24,39,.08);box-shadow:0 1px 0 rgba(17,24,39,.04);backdrop-filter:blur(14px)}
+.site-header::after{display:none}
+.nav a{color:#4B5563}
+.nav a:hover{color:#111827;background:rgba(17,24,39,.05)}
+.nav a[aria-current="page"]{color:#8A5F16}
+.brand-name{color:#111827}.brand-sub{color:#9AA0A6}
+.header-cta .btn--ghost{color:#111827;border-color:rgba(17,24,39,.16);background:#fff;backdrop-filter:none}
+
+.hero{display:flow-root;min-height:0;background:#F6F6F3;color:#111827;overflow:visible;padding-bottom:0}
+.hero::before{inset:0 0 auto 0;height:min(70vh,600px);background:url('img/hero-istanbul.jpg') center 40%/cover no-repeat;transform:none;animation:none;filter:saturate(1.02)}
+.hero::after{inset:0 0 auto 0;height:min(70vh,600px);background:linear-gradient(180deg,rgba(9,14,22,.22),rgba(9,14,22,.05) 40%,rgba(9,14,22,.42))}
+.hero-inner{position:relative;z-index:3;max-width:min(1000px,94%);margin-left:auto;margin-right:auto;margin-top:calc(min(70vh,600px) - 130px);background:#fff;border-radius:22px;
+  padding:clamp(26px,3.2vw,44px) clamp(24px,3vw,42px);box-shadow:0 1px 2px rgba(17,24,39,.06),0 40px 90px -50px rgba(17,24,39,.5);
+  display:grid;grid-template-columns:1fr auto;column-gap:clamp(24px,4vw,56px);row-gap:0;align-items:end}
+.hero-eyebrow{grid-column:1/-1;justify-self:start}
+.hero h1{grid-column:1}
+.hero-lead{grid-column:1}
+.hero-actions{grid-column:2;grid-row:2 / span 2;flex-direction:column;align-items:stretch;margin-top:0;align-self:center;min-width:216px}
+.hero-actions .btn{justify-content:center}
+.hero-badges{grid-column:1/-1;border-top:1px solid #EDEAE3;padding-top:20px;margin-top:26px}
+.hero-eyebrow{background:#F4F1E9;border:1px solid #E6DFD0;color:#8A5F16;backdrop-filter:none;box-shadow:none;font-size:12px;letter-spacing:.04em}
+.hero-eyebrow svg{color:#A9742A}
+.hero h1{color:#0B1220;text-shadow:none;font-size:clamp(1.95rem,3.5vw,3.05rem);line-height:1.24;max-width:22ch;letter-spacing:0}
+.hero h1 em{background:none;color:#9A6A1B;-webkit-text-fill-color:#9A6A1B;filter:none}
+.hero-lead{color:#4B5563;text-shadow:none;font-size:1.03rem;margin-top:16px;max-width:62ch}
+.hero-actions{margin-top:26px;gap:10px}
+.hero-actions .btn{border-radius:12px;box-shadow:none}
+.hero-actions .btn--gold{background:#111827;color:#fff;box-shadow:none}
+.hero-actions .btn--gold::after{display:none}
+.hero-actions .btn--wa{background:#1F9D57;box-shadow:none}
+.hero-actions .btn--ghost{color:#111827;border-color:rgba(17,24,39,.18);background:#fff;backdrop-filter:none}
+.hero-badges{margin-top:24px;gap:8px}
+.badge{background:#F7F6F2;border:1px solid #E7E4DB;color:#374151;backdrop-filter:none;border-radius:999px;font-size:13px;padding:9px 15px}
+.badge:hover{background:#fff;border-color:rgba(17,24,39,.22);transform:none}
+.badge svg{color:#A9742A}
+
+.hero-strip{margin:14px 0 0}
+.hero-strip .container{background:#fff;border:1px solid #E9E6DE;border-radius:18px;box-shadow:0 1px 2px rgba(17,24,39,.05);backdrop-filter:none;overflow:hidden}
+.hero-strip li{border-inline-start:1px solid #EDEAE3;padding:20px 12px}
+.hero-strip b{color:#0B1220;font-size:1.22rem}
+.hero-strip span{color:#6B7280}
+
+#services{padding-top:clamp(48px,6vw,72px);background:#F6F6F3}
+.section--sand{background:#EFEFEA}
+.section-title{color:#0B1220}
+.eyebrow{color:#9A6A1B}
+.svc{background:#fff;border:1px solid #E9E6DE;border-radius:18px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.svc:hover{box-shadow:0 24px 50px -34px rgba(17,24,39,.4);border-color:#DED9CD}
+
+/* ---- direction 1 · mobile ---- */
+@media (max-width:900px){
+  .hero::before,.hero::after{height:min(46vh,360px)}
+  .hero-inner{display:block;max-width:none;margin:calc(min(46vh,360px) - 64px) 16px 0;padding:26px 22px 24px;border-radius:20px}
+  .hero h1{font-size:clamp(1.75rem,7.6vw,2.35rem);max-width:none}
+  .hero-lead{font-size:.98rem;margin-top:14px}
+  .hero-actions{flex-direction:row;flex-wrap:wrap;margin-top:20px}
+  .hero-actions .btn{flex:1 1 auto;min-width:0;padding:14px 16px;font-size:14.5px}
+  .hero-badges{margin-top:18px;padding-top:16px;flex-wrap:nowrap;overflow-x:auto;margin-inline:-22px;padding-inline:22px}
+  .hero-strip{margin:12px 0 0}
+  .hero-strip li{padding:16px 8px}
+  .hero-strip b{font-size:1.05rem}
+}
