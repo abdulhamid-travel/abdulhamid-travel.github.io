@@ -13,7 +13,6 @@
   var AIR = {IST: 'مطار إسطنبول', SAW: 'مطار صبيحة', BJV: 'مطار بودروم (ميلاس)', TZX: 'مطار طرابزون', AYT: 'مطار أنطاليا', NAV: 'مطار كبادوكيا (نوشهير)', ASR: 'مطار قيصري (كبادوكيا)'};
   /* Driver message, Turkish, same layout as his old form. */
   var CLS_TR = {'ستاندرد': 'Standard vito', 'VIP': 'VIP vito', 'حجم كبير': 'Büyük araç Sprinter/Crafter'};
-  var TOUR_TR = {'tarihi yerler': 'Tarihi yerler', 'Boğaz turu': 'Boğaz turu', 'Sapanca ve doğa': 'Sapanca ve doğa', 'Bursa': 'Bursa', 'alışveriş': 'Alışveriş', 'yemek': 'Yemek', 'Adalar': 'Adalar'};
   var BAG_TR = {big: 'büyük çanta', small: 'küçük çanta', stroller: 'bebek arabası', wheel: 'tekerlekli sandalye'};
 
   /* Arrival greeting. Istanbul airports (IST, SAW) have no name board: a host receives the guest
@@ -27,7 +26,7 @@
     meetOther: 'صالة الوصول — بلوحة باسمك'
   };
 
-  var S = {cls: '', kind: '', airport: '', pax: 1, names: [''], pps: [''], big: 0, small: 0, stroller: 0, wheel: 0, tour: false, tourDays: 1, tourInt: []};
+  var S = {cls: '', kind: '', airport: '', pax: 1, names: [''], pps: [''], big: 0, small: 0, stroller: 0, wheel: 0};
 
   function $(id) { return document.getElementById(id); }
   function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
@@ -139,15 +138,6 @@
     if (S.stroller > 0) { bags.push(S.stroller + ' ' + BAG_TR.stroller); }
     if (S.wheel > 0) { bags.push(S.wheel + ' ' + BAG_TR.wheel); }
     if (bags.length) { L.push(bags.join(' ')); }
-    if (S.tour) {
-      var t = '*Tur isteği:* ' + S.tourDays + ' gün';
-      if (S.tourInt.length) {
-        var tr = [];
-        for (var k = 0; k < S.tourInt.length; k++) { tr.push(TOUR_TR[S.tourInt[k]] || S.tourInt[k]); }
-        t += '\nİlgi alanları: ' + tr.join(', ');
-      }
-      L.push(t);
-    }
     L.push('*Tahsilat :*');
     var out = L.join('\n\n');
     var tail = [];
@@ -249,29 +239,10 @@
     var av = t.closest ? t.closest('#airportSeg button') : null;
     if (av) { e.preventDefault(); S.airport = av.getAttribute('data-v'); reflectSeg('airportSeg', 'airport'); upd(); return; }
     if (t.id === 'cathintBtn') { e.preventDefault(); S.cls = 'حجم كبير'; reflect(); upd(); return; }
-    var tc = t.closest ? t.closest('.fchip.tc') : null;
-    if (tc) {
-      e.preventDefault();
-      var tv = tc.getAttribute('data-t'), ti = S.tourInt.indexOf(tv);
-      if (ti >= 0) { S.tourInt.splice(ti, 1); } else { S.tourInt.push(tv); }
-      tc.classList.toggle('on', ti < 0);
-      upd(); return;
-    }
   });
 
   document.addEventListener('input', function (e) {
     var el = e.target;
-    if (el.id === 'tourOn') {
-      S.tour = el.checked;
-      if ($('tourBox')) { $('tourBox').hidden = !S.tour; }
-      upd(); return;
-    }
-    if (el.classList && el.classList.contains('tc')) {
-      var v = el.getAttribute('data-t'), i = S.tourInt.indexOf(v);
-      if (i >= 0) { S.tourInt.splice(i, 1); } else { S.tourInt.push(v); }
-      el.classList.toggle('on', i < 0);
-      upd(); return;
-    }
     upd();
   });
 
