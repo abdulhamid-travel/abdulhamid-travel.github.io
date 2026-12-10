@@ -256,6 +256,16 @@
       </div>
       <div class="fsec">
         <h3 class="fsec__t">الوصول</h3>
+        <label>أي مطار؟ <span class="req-star">*</span></label>
+        <div class="fchips" id="apSeg">
+          <button type="button" class="fchip" data-ap="IST">مطار إسطنبول <small>IST</small></button>
+          <button type="button" class="fchip" data-ap="SAW">مطار صبيحة <small>SAW</small></button>
+          <button type="button" class="fchip" data-ap="BJV">مطار بودروم (ميلاس) <small>BJV</small></button>
+          <button type="button" class="fchip" data-ap="TZX">مطار طرابزون <small>TZX</small></button>
+          <button type="button" class="fchip" data-ap="AYT">مطار أنطاليا <small>AYT</small></button>
+          <button type="button" class="fchip" data-ap="NAV">مطار كبادوكيا (نوشهير) <small>NAV</small></button>
+          <button type="button" class="fchip" data-ap="ASR">مطار قيصري (كبادوكيا) <small>ASR</small></button>
+        </div>
         <label for="aflight">رقم الرحلة (مثال: TK 1234) <span class="req-star">*</span></label>
         <input class="ltr" id="aflight" autocomplete="off">
         <label for="adate">تاريخ الوصول <span class="req-star">*</span></label>
@@ -281,6 +291,36 @@
         <p class="fhint">بيتعبّى من آخر يوم بالرحلة — بتقدر تغيّره.</p>
         <label for="dpick">الساعة اللي لازم تكون فيها السيارة عند الفندق <span class="req-star">*</span></label>
         <input type="time" id="dpick">
+      </div>
+      <div class="fsec">
+        <h3 class="fsec__t">الحقائب والمعدات</h3>
+        <div class="fstep"><span class="fstep__l">حقائب كبيرة</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-bag="big" data-d="-1" aria-label="أقل">−</button><b data-bag-out="big">0</b><button type="button" class="fsbtn" data-bag="big" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div class="fstep"><span class="fstep__l">حقائب صغيرة</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-bag="small" data-d="-1" aria-label="أقل">−</button><b data-bag-out="small">0</b><button type="button" class="fsbtn" data-bag="small" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div class="fstep"><span class="fstep__l">عربات أطفال</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-bag="stroller" data-d="-1" aria-label="أقل">−</button><b data-bag-out="stroller">0</b><button type="button" class="fsbtn" data-bag="stroller" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div class="fstep"><span class="fstep__l">كراسي متحركة</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-bag="wheel" data-d="-1" aria-label="أقل">−</button><b data-bag-out="wheel">0</b><button type="button" class="fsbtn" data-bag="wheel" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+      </div>
+      <div class="fsec">
+        <h3 class="fsec__t">التواصل</h3>
+        <label for="phone">رقم الهاتف مع رمز الدولة (اختياري)</label>
+        <input class="ltr" type="tel" id="phone" placeholder="+90 ___ ___ __ __" autocomplete="tel">
+        <label for="notes">ملاحظات (اختياري)</label>
+        <textarea id="notes" rows="2" placeholder="أي شي إضافي لازم نعرفه؟"></textarea>
+      </div>
+      <div class="fnotice">
+        <b>ملاحظات مهمة</b>
+        <ul>
+          <li>الخدمة نقل وجولات فقط، فرجاء تكونوا جاهزين بالوقت المحدد.</li>
+          <li>الدفع ممكن بالدولار أو الليرة أو اليورو، ما في فرق.</li>
+          <li>رجاء يكون معكم فكّة (فئات صغيرة)، ما منقدر نفك ورقة 100 دولار.</li>
+        </ul>
       </div>
       <a id="send" class="btn btn--wa btn--block off" href="#planner" aria-disabled="true" target="_blank" rel="noopener">اختار تاريخ الوصول والمغادرة أول</a>
       <p class="ffoot">بياناتك ما بتنحفظ بأي موقع. الخطة بتروح بس بالرسالة اللي بترسلها لعبد الحميد على واتساب.</p>

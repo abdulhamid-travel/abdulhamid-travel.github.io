@@ -31,6 +31,14 @@
   /* Which cars belong to which class. A car that contradicts the class is never printed. */
   var CARS_OF = {'ستاندرد': ['Standard Vito'], 'VIP': ['Vito VIP'], 'VIP كامل': ['Vito VIP'], 'حجم كبير': ['Sprinter / Crafter']};
   var CLASS_OF_CAR = {'Standard Vito': 'ستاندرد', 'Sprinter / Crafter': 'حجم كبير'};
+  /* Driver message, Turkish, same layout as the transfer form. */
+  var CLS_TR = {'ستاندرد': 'Standard vito', 'VIP': 'VIP vito', 'VIP كامل': 'VIP vito', 'حجم كبير': 'Büyük araç Sprinter/Crafter'};
+  var BAG_TR = {big: 'büyük çanta', small: 'küçük çanta', stroller: 'bebek arabası', wheel: 'tekerlekli sandalye'};
+  var BAGS = {big: 0, small: 0, stroller: 0, wheel: 0};
+  function tod(t) {
+    var h = parseInt(t.split(':')[0], 10);
+    return (h >= 5 && h < 12) ? 'sabah' : (h >= 12 && h < 18) ? 'öğleden sonra' : (h >= 18 && h < 22) ? 'akşam' : 'gece';
+  }
   var TYPES = [
     ['arr', 'استقبال فقط'],
     ['arr_tour', 'استقبال + جولة'],
@@ -169,6 +177,16 @@
     upd();
   }
 
+  function reflectAp() {
+    var chips = document.querySelectorAll('[data-ap]');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-ap') === ap;
+      chips[i].classList.toggle('on', on);
+      chips[i].classList.toggle('is-picked', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
   function reflectCar() {
     var cards = document.querySelectorAll('[data-vehicle]');
     for (var i = 0; i < cards.length; i++) {
@@ -213,6 +231,16 @@
     if (nm.length) { NAMES = nm; PPS = pp; }
   }
 
+  function legLines(kind, date, time, flight, hotel) {
+    var L = [];
+    if (date) { L.push('*' + dmy(date) + '*'); }
+    if (time) { L.push(time + ' ' + tod(time)); }
+    L.push('*' + (kind === 'dep' ? 'Uğurlama' : 'Karşılama') + '*');
+    if (flight) { L.push('Uçuş: ' + flight.toUpperCase()); }
+    if (hotel) { L.push(kind === 'dep' ? (hotel + ' → ' + ap) : (ap + ' → ' + hotel)); }
+    return L.join('\n');
+  }
+
   function depNeeded() {
     if (!days.length) { return false; }
     var last = days[days.length - 1].type;
@@ -230,7 +258,7 @@
     for (var q = 0; q < PAX; q++) {
       if (!(NAMES[q] || '').trim() || !(PPS[q] || '').trim()) { namesOk = false; }
     }
-    var arrOk = val('aflight') && val('adate') && val('hotel');
+    var arrOk = ap && val('aflight') && val('adate') && val('hotel');
     var depOk = !dep || (val('ddate') && val('dpick'));
 
     function off(txt, href) {
@@ -263,32 +291,33 @@
     var carOut = (car && (!cls || !CARS_OF[cls] || CARS_OF[cls].indexOf(car) >= 0)) ? car : '';
     if (carOut) { L.push('السيارة: ' + carOut); }
 
-    var D = ['*تفاصيل الوصول*'];
-    D.push('رقم الرحلة: ' + val('aflight').toUpperCase());
-    D.push('الوصول: ' + dmy(val('adate')) + (val('atime') ? ' — ' + val('atime') : ''));
-    D.push('الفندق: ' + val('hotel'));
-    if (val('map')) { D.push('موقع الفندق: ' + val('map')); }
-    L.push(D.join('\n'));
-
+    /* Driver block: the same shape the transfer form sends, so he can forward it as is. */
+    var hotel = val('hotel');
+    var D = [legLines('arr', val('adate'), val('atime'), val('aflight'), hotel)];
+    if (dep) { D.push(legLines('dep', val('ddate'), val('dpick'), val('dflight'), hotel)); }
+    if (cls) { D.push('*' + (CLS_TR[cls] || cls) + '*'); }
     var rows = [];
     for (var r = 0; r < PAX; r++) {
       var nm = (NAMES[r] || '').trim().toUpperCase();
       var pp = (PPS[r] || '').trim().toUpperCase();
       if (nm || pp) { rows.push('- ' + nm + (pp ? ' - ' + pp : '')); }
     }
-    if (rows.length) { L.push('*المسافرون*\n' + rows.join('\n')); }
-
-    if (dep) {
-      var P = ['*تفاصيل المغادرة*'];
-      if (val('dflight')) { P.push('رحلة المغادرة: ' + val('dflight').toUpperCase()); }
-      P.push('المغادرة: ' + dmy(val('ddate')));
-      P.push('السيارة عند الفندق: ' + val('dpick'));
-      L.push(P.join('\n'));
-    }
+    if (rows.length) { D.push(rows.join('\n')); }
+    var bags = [];
+    if (BAGS.big > 0) { bags.push(BAGS.big + ' ' + BAG_TR.big); }
+    if (BAGS.small > 0) { bags.push(BAGS.small + ' ' + BAG_TR.small); }
+    if (BAGS.stroller > 0) { bags.push(BAGS.stroller + ' ' + BAG_TR.stroller); }
+    if (BAGS.wheel > 0) { bags.push(BAGS.wheel + ' ' + BAG_TR.wheel); }
+    if (bags.length) { D.push(bags.join(' ')); }
+    if (val('map')) { D.push('موقع الفندق: ' + val('map')); }
+    D.push('*Tahsilat :*');
+    var tail = ['السعر: طلب عرض سعر'];
+    if (val('phone')) { tail.push('الهاتف: ' + val('phone')); }
+    if (val('notes')) { tail.push('ملاحظات: ' + val('notes')); }
 
     a.className = 'btn btn--wa btn--block';
     a.textContent = 'أرسل الخطة على واتساب';
-    a.setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n\n')));
+    a.setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n\n') + '\n\n' + D.join('\n\n') + '\n\n' + tail.join('\n')));
     a.removeAttribute('aria-disabled');
 
     var extra = document.querySelectorAll('a[data-wa-base]');
@@ -309,7 +338,8 @@
     if (e.target.id === 'ddate') { dTouched = true; }
     if (e.target.id === 'aflight' || e.target.id === 'adate' || e.target.id === 'atime' ||
         e.target.id === 'hotel' || e.target.id === 'map' ||
-        e.target.id === 'dflight' || e.target.id === 'ddate' || e.target.id === 'dpick') { upd(); }
+        e.target.id === 'dflight' || e.target.id === 'ddate' || e.target.id === 'dpick' ||
+        e.target.id === 'phone' || e.target.id === 'notes') { upd(); }
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); return; }
@@ -320,6 +350,22 @@
   document.addEventListener('click', function (e) {
     var f = e.target.closest ? e.target.closest('[data-fill]') : null;
     if (f) { e.preventDefault(); fillAll(f.getAttribute('data-fill')); return; }
+    var apc = e.target.closest ? e.target.closest('[data-ap]') : null;
+    if (apc) {
+      e.preventDefault();
+      var code = apc.getAttribute('data-ap');
+      ap = (ap === code) ? '' : code;
+      reflectAp(); upd(); return;
+    }
+    var bg = e.target.closest ? e.target.closest('[data-bag]') : null;
+    if (bg) {
+      e.preventDefault();
+      var k = bg.getAttribute('data-bag');
+      BAGS[k] = Math.max(0, Math.min(30, (BAGS[k] || 0) + parseInt(bg.getAttribute('data-d'), 10)));
+      var out = document.querySelector('[data-bag-out="' + k + '"]');
+      if (out) { out.textContent = BAGS[k]; }
+      upd(); return;
+    }
     var p = e.target.closest ? e.target.closest('[data-pax]') : null;
     if (p) {
       e.preventDefault();
@@ -374,6 +420,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    carry(); buildDays(); reflectCar(); paxFields(); upd();
+    carry(); buildDays(); reflectCar(); reflectAp(); paxFields(); upd();
   });
 })();
