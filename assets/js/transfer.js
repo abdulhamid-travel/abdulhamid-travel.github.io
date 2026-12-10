@@ -11,16 +11,19 @@
   };
   var CLSLINE = {'ستاندرد': 'ستاندرد — مرسيدس Vito', 'VIP': 'VIP', 'حجم كبير': 'حجم كبير — سبرنتر / كرافتر'};
   var AIR = {IST: 'مطار إسطنبول', SAW: 'مطار صبيحة', BJV: 'مطار بودروم (ميلاس)', TZX: 'مطار طرابزون', AYT: 'مطار أنطاليا', NAV: 'مطار كبادوكيا (نوشهير)', ASR: 'مطار قيصري (كبادوكيا)'};
-  var TOURV = {'tarihi yerler': 'أماكن تاريخية', 'Boğaz turu': 'رحلة البوسفور', 'Sapanca ve doğa': 'صبنجة والطبيعة', 'Bursa': 'بورصة', 'alışveriş': 'تسوق', 'yemek': 'أكل محلي', 'Adalar': 'جزر الأميرات'};
+  /* Driver message, Turkish, same layout as his old form. */
+  var CLS_TR = {'ستاندرد': 'Standard vito', 'VIP': 'VIP vito', 'حجم كبير': 'Büyük araç Sprinter/Crafter'};
+  var TOUR_TR = {'tarihi yerler': 'Tarihi yerler', 'Boğaz turu': 'Boğaz turu', 'Sapanca ve doğa': 'Sapanca ve doğa', 'Bursa': 'Bursa', 'alışveriş': 'Alışveriş', 'yemek': 'Yemek', 'Adalar': 'Adalar'};
+  var BAG_TR = {big: 'büyük çanta', small: 'küçük çanta', stroller: 'bebek arabası', wheel: 'tekerlekli sandalye'};
 
   var S = {cls: '', kind: '', airport: '', pax: 1, names: [''], pps: [''], big: 0, small: 0, stroller: 0, wheel: 0, tour: false, tourDays: 1, tourInt: []};
 
   function $(id) { return document.getElementById(id); }
   function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
   function dmy(d) { return d.split('-').reverse().join('.'); }
-  function part(t) {
+  function tod(t) {
     var h = parseInt(t.split(':')[0], 10);
-    return (h >= 5 && h < 12) ? 'صباحًا' : (h >= 12 && h < 18) ? 'بعد الظهر' : (h >= 18 && h < 22) ? 'مساءً' : 'ليلًا';
+    return (h >= 5 && h < 12) ? 'sabah' : (h >= 12 && h < 18) ? 'öğleden sonra' : (h >= 18 && h < 22) ? 'akşam' : 'gece';
   }
 
   function quote() {
@@ -107,11 +110,11 @@
     var hotel = val('hotel');
     var L = [];
     if (date) { L.push('*' + dmy(date) + '*'); }
-    if (time) { L.push(time + ' ' + part(time)); }
-    L.push('*' + (dep ? 'مغادرة' : 'استقبال') + '*');
-    if (flight) { L.push('رقم الرحلة: ' + flight.toUpperCase()); }
-    if (hotel) { L.push(dep ? (hotel + ' ← ' + S.airport) : (S.airport + ' ← ' + hotel)); }
-    if (S.cls) { L.push('*' + CLSLINE[S.cls] + '*'); }
+    if (time) { L.push(time + ' ' + tod(time)); }
+    L.push('*' + (dep ? 'Uğurlama' : 'Karşılama') + '*');
+    if (flight) { L.push('Uçuş: ' + flight.toUpperCase()); }
+    if (hotel) { L.push(dep ? (hotel + ' → ' + S.airport) : (S.airport + ' → ' + hotel)); }
+    if (S.cls) { L.push('*' + (CLS_TR[S.cls] || S.cls) + '*'); }
     var rows = [];
     for (var i = 0; i < S.pax; i++) {
       var n = (S.names[i] || '').trim().toUpperCase();
@@ -120,25 +123,28 @@
     }
     if (rows.length) { L.push(rows.join('\n')); }
     var bags = [];
-    if (S.big > 0) { bags.push(S.big + ' حقيبة كبيرة'); }
-    if (S.small > 0) { bags.push(S.small + ' حقيبة صغيرة'); }
-    if (S.stroller > 0) { bags.push(S.stroller + ' عربة أطفال'); }
-    if (S.wheel > 0) { bags.push(S.wheel + ' كرسي متحرك'); }
-    if (bags.length) { L.push(bags.join('، ')); }
+    if (S.big > 0) { bags.push(S.big + ' ' + BAG_TR.big); }
+    if (S.small > 0) { bags.push(S.small + ' ' + BAG_TR.small); }
+    if (S.stroller > 0) { bags.push(S.stroller + ' ' + BAG_TR.stroller); }
+    if (S.wheel > 0) { bags.push(S.wheel + ' ' + BAG_TR.wheel); }
+    if (bags.length) { L.push(bags.join(' ')); }
     if (S.tour) {
-      var t = '*طلب جولات:* ' + S.tourDays + (S.tourDays > 1 ? ' أيام' : ' يوم');
+      var t = '*Tur isteği:* ' + S.tourDays + ' gün';
       if (S.tourInt.length) {
-        var ar = [];
-        for (var k = 0; k < S.tourInt.length; k++) { ar.push(TOURV[S.tourInt[k]] || S.tourInt[k]); }
-        t += '\nالاهتمامات: ' + ar.join('، ');
+        var tr = [];
+        for (var k = 0; k < S.tourInt.length; k++) { tr.push(TOUR_TR[S.tourInt[k]] || S.tourInt[k]); }
+        t += '\nİlgi alanları: ' + tr.join(', ');
       }
       L.push(t);
     }
+    L.push('*Tahsilat :*');
+    var out = L.join('\n\n');
+    var tail = [];
     var q = quote();
-    L.push(q ? ('السعر التقديري: ' + q.total + '$') : 'السعر: طلب عرض سعر');
-    var ph = val('phone'); if (ph) { L.push('الهاتف: ' + ph); }
-    var nt = val('notes'); if (nt) { L.push('ملاحظات: ' + nt); }
-    return L.join('\n\n');
+    tail.push(q ? ('السعر التقديري: ' + q.total + '$') : 'السعر: طلب عرض سعر');
+    var ph = val('phone'); if (ph) { tail.push('الهاتف: ' + ph); }
+    var nt = val('notes'); if (nt) { tail.push('ملاحظات: ' + nt); }
+    return out + '\n\n' + tail.join('\n');
   }
 
   function upd() {
