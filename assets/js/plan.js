@@ -50,6 +50,7 @@
   var MAXD = 21;
   var days = [], cls = '', car = '', ap = '', pax = '';
   var PAX = 1, NAMES = [''], PPS = [''], n = 0;
+  var aTouched = false, dTouched = false;
 
   function $(id) { return document.getElementById(id); }
   function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
@@ -98,7 +99,9 @@
       box.appendChild(row(iso, i, n));
     }
     if ($('fillbar')) { $('fillbar').hidden = false; }
-    if ($('adate') && !val('adate')) { $('adate').value = a; }
+    /* Arrival and departure dates follow the trip dates until the guest edits them himself. */
+    aTouched = false; dTouched = false;
+    if ($('adate')) { $('adate').value = a; }
     if ($('ddate')) { $('ddate').value = b; }
     upd();
   }
@@ -302,12 +305,16 @@
 
   document.addEventListener('input', function (e) {
     if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); return; }
+    if (e.target.id === 'adate') { aTouched = true; }
+    if (e.target.id === 'ddate') { dTouched = true; }
     if (e.target.id === 'aflight' || e.target.id === 'adate' || e.target.id === 'atime' ||
         e.target.id === 'hotel' || e.target.id === 'map' ||
         e.target.id === 'dflight' || e.target.id === 'ddate' || e.target.id === 'dpick') { upd(); }
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); return; }
+    if (e.target.id === 'adate') { aTouched = true; }
+    if (e.target.id === 'ddate') { dTouched = true; }
     if (e.target.id === 'adate' || e.target.id === 'ddate' || e.target.id === 'atime' || e.target.id === 'dpick') { upd(); }
   });
   document.addEventListener('click', function (e) {
