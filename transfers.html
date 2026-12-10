@@ -73,7 +73,7 @@
       <p class="section-sub">كل السيارات بسائق خاص ومكيّفة. تحب تحدد سيارة معينة؟ اختارها، واسمها ينتقل مع طلبك إلى واتساب. التوفر بيتأكد معك على واتساب.</p>
     </div>
     <div class="grid grid--3" role="group" aria-label="اختيار سيارة الترانسفير">
-      <button type="button" class="card pick reveal" data-vehicle="Standard Vito" aria-pressed="false">
+      <button type="button" class="card pick reveal" data-cls="ستاندرد" aria-pressed="false">
         <span class="pick__mark" aria-hidden="true">✓</span>
         <div class="card-media"><img src="assets/img/vito-ext2.jpg" alt="مرسيدس Vito" loading="lazy"><span class="card-tag">الأكثر طلبًا</span></div>
         <div class="card-body">
@@ -85,7 +85,7 @@
           <span class="pick__choose">اختر هذه السيارة</span>
         </div>
       </button>
-      <button type="button" class="card pick reveal" data-vehicle="Vito VIP" aria-pressed="false">
+      <button type="button" class="card pick reveal" data-cls="VIP" aria-pressed="false">
         <span class="pick__mark" aria-hidden="true">✓</span>
         <div class="card-media"><img src="assets/img/vito-vip.jpg" alt="مقصورة Vito VIP" loading="lazy"><span class="card-tag">VIP</span></div>
         <div class="card-body">
@@ -97,7 +97,7 @@
           <span class="pick__choose">اختر هذه السيارة</span>
         </div>
       </button>
-      <button type="button" class="card pick reveal" data-vehicle="Sprinter / Crafter" aria-pressed="false">
+      <button type="button" class="card pick reveal" data-cls="حجم كبير" aria-pressed="false">
         <span class="pick__mark" aria-hidden="true">✓</span>
         <div class="card-media"><img src="assets/img/sprinter.jpg" alt="مرسيدس Sprinter" loading="lazy"><span class="card-tag">للمجموعات</span></div>
         <div class="card-body">
@@ -109,7 +109,7 @@
         </div>
       </button>
     </div>
-    <p class="picker-note">السيارة المحددة: <b data-vehicle-label>لم تُختر بعد</b> — تظهر تلقائيًا في رسالة واتساب.</p>
+    <p class="picker-note">الفئة المختارة: <b data-vehicle-label>لم تُختر بعد</b> — تظهر تلقائيًا في رسالة واتساب.</p>
     <div class="fleet-more"><a class="btn btn--outline" href="cars.html">تفاصيل السيارات مع السائق</a></div>
   </div>
 </section>
@@ -164,24 +164,17 @@
     <div class="section-head">
       <span class="eyebrow">طلب الترانسفير</span>
       <h2 class="section-title">جهّز طلبك بدقيقة</h2>
-      <p class="section-sub">عبّي التفاصيل، ورسالتك تروح لعبد الحميد على واتساب مع السيارة اللي اخترتها. البيانات ما تنحفظ على الموقع.</p>
+      <p class="section-sub">عبّي التفاصيل، ورسالتك تروح لعبد الحميد على واتساب مع الفئة اللي اخترتها. البيانات ما تنحفظ على الموقع.</p>
     </div>
     <div class="req reveal">
       <div class="fsec">
         <h3 class="fsec__t">الفئة <span class="req-star">*</span></h3>
         <div class="fseg" id="clsSeg">
-          <button type="button" class="fopt" data-cls="ستاندرد"><b>ستاندرد</b><small>مرسيدس Vito — حتى 7 أشخاص</small></button>
-          <button type="button" class="fopt" data-cls="VIP"><b>VIP</b><small>راحة أكتر من الستاندرد</small></button>
-          <button type="button" class="fopt" data-cls="VIP كامل"><b>VIP كامل</b><small>فرش أفخم، تلفزيون، وعزل مقصورة السائق</small></button>
+          <button type="button" class="fopt" data-cls="ستاندرد"><b>ستاندرد</b><small>مرسيدس فيتو</small></button>
+          <button type="button" class="fopt" data-cls="VIP"><b>VIP <span class="pr-tag">+10$</span></b><small>راحة أكتر من الستاندرد — فرش أفخم، تلفزيون، وعزل مقصورة السائق عن الركاب.</small></button>
+          <button type="button" class="fopt" data-cls="حجم كبير"><b>سيارة حجم كبير <span class="pr-tag">+20$</span></b><small>مرسيدس سبرنتر أو فولكسفاغن كرافتر</small></button>
         </div>
-        <label>سيارة محددة (اختياري)</label>
-        <div class="fchips" id="carSeg">
-          <button type="button" class="fchip" data-vehicle="Standard Vito">Standard Vito <small>حتى 7</small></button>
-          <button type="button" class="fchip" data-vehicle="Vito VIP">Vito VIP</button>
-          <button type="button" class="fchip" data-vehicle="Sprinter / Crafter">Sprinter / Crafter <small>8 وأكثر</small></button>
-        </div>
-        <p class="fhint" id="cathint" hidden>عددكم أو حقائبكم كبير، مننصحكم بـ Sprinter / Crafter. <button type="button" class="flink" id="cathintBtn">اختار Sprinter</button></p>
-        <p class="fhint">إذا ما حدّدت سيارة، منختار لك وحدة من الفئة. التوفر بيتأكد معك على واتساب.</p>
+        <p class="fhint" id="cathint" hidden>عددكم أو حقائبكم كبير، مننصحكم بسيارة حجم كبير. <button type="button" class="flink" id="cathintBtn">اختار سيارة حجم كبير</button></p>
       </div>
 
       <div class="fsec">
@@ -203,25 +196,11 @@
           <button type="button" class="fchip" data-v="NAV">مطار كبادوكيا (نوشهير) <small>NAV</small></button>
           <button type="button" class="fchip" data-v="ASR">مطار قيصري (كبادوكيا) <small>ASR</small></button>
         </div>
-      </div>
-
-      <div class="fsec" id="areaSec" hidden>
-        <h3 class="fsec__t">المنطقة <span class="req-star">*</span></h3>
-        <div class="fchips" id="areaSeg">
-          <button type="button" class="fchip" data-area="فاتح">فاتح</button>
-          <button type="button" class="fchip" data-area="شيشلي">شيشلي</button>
-          <button type="button" class="fchip" data-area="كاغيتهانة">كاغيتهانة</button>
-          <button type="button" class="fchip" data-area="تقسيم">تقسيم</button>
-          <button type="button" class="fchip" data-area="كاراكوي">كاراكوي</button>
-          <button type="button" class="fchip" data-area="سركجي">سركجي</button>
-          <button type="button" class="fchip" data-area="سلطان أحمد">سلطان أحمد</button>
-          <button type="button" class="fchip" data-area="منطقة أخرى">منطقة أخرى</button>
-        </div>
         <div class="fprice" id="priceBox">
           <div class="fprice__row"><span id="prBaseL">الأساس</span><b id="prBase">—</b></div>
-          <div class="fprice__row"><span id="prAddL">الإضافة</span><b id="prAdd">—</b></div>
+          <div class="fprice__row"><span id="prAddL">الفئة</span><b id="prAdd">—</b></div>
           <div class="fprice__row fprice__tot"><span>الإجمالي التقديري</span><b id="prTotal">طلب عرض سعر</b></div>
-          <p class="fhint" id="priceHint">اختار المطار والمنطقة وبيطلع لك السعر.</p>
+          <p class="fhint" id="priceHint">السعر شامل مناطق: فاتح، شيشلي، كاغيتهانة، تقسيم، كاراكوي، سركجي، سلطان أحمد.</p>
         </div>
       </div>
 
