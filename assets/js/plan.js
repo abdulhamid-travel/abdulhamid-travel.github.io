@@ -28,9 +28,6 @@
   GROUPS.forEach(function (g) {
     g[1].forEach(function (t) { if (t[1]) { LONG[t[0]] = t[1]; } });
   });
-  /* Which cars belong to which class. A car that contradicts the class is never printed. */
-  var CARS_OF = {'ستاندرد': ['Standard Vito'], 'VIP': ['Vito VIP'], 'VIP كامل': ['Vito VIP'], 'حجم كبير': ['Sprinter / Crafter']};
-  var CLASS_OF_CAR = {'Standard Vito': 'ستاندرد', 'Sprinter / Crafter': 'حجم كبير'};
   /* Driver message, Turkish, same layout as the transfer form. */
   var CLS_TR = {'ستاندرد': 'Standard vito', 'VIP': 'VIP vito', 'VIP كامل': 'VIP vito', 'حجم كبير': 'Büyük araç Sprinter/Crafter'};
   var BAG_TR = {big: 'büyük çanta', small: 'küçük çanta', stroller: 'bebek arabası', wheel: 'tekerlekli sandalye'};
@@ -56,7 +53,7 @@
     return ['tour', 'car', 'rest'];
   }
   var MAXD = 21;
-  var days = [], cls = '', car = '', ap = '', pax = '';
+  var days = [], cls = '', ap = '', pax = '';
   var PAX = 1, NAMES = [''], PPS = [''], n = 0;
   var aTouched = false, dTouched = false;
 
@@ -208,19 +205,13 @@
   }
 
   function reflectCar() {
-    var cards = document.querySelectorAll('[data-vehicle]');
-    for (var i = 0; i < cards.length; i++) {
-      var on = cards[i].getAttribute('data-vehicle') === car;
-      cards[i].classList.toggle('is-picked', on);
-      cards[i].classList.toggle('on', on);
-      cards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
     var cl = document.querySelectorAll('[data-cls]');
     for (var m = 0; m < cl.length; m++) {
-      cl[m].classList.toggle('on', cl[m].getAttribute('data-cls') === cls);
+      var on = cl[m].getAttribute('data-cls') === cls;
+      cl[m].classList.toggle('on', on);
+      cl[m].classList.toggle('is-picked', on);
+      cl[m].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
-    var labels = document.querySelectorAll('[data-vehicle-label]');
-    for (var j = 0; j < labels.length; j++) { labels[j].textContent = car || 'لم تُختر بعد'; }
   }
 
   /* Travellers: same fields and same wording as the transfer form. */
@@ -308,8 +299,6 @@
     if (ap) { L.push('المطار: ' + ap); }
     L.push('عدد المسافرين: ' + PAX);
     if (cls) { L.push('الفئة: ' + cls); }
-    var carOut = (car && (!cls || !CARS_OF[cls] || CARS_OF[cls].indexOf(car) >= 0)) ? car : '';
-    if (carOut) { L.push('السيارة: ' + carOut); }
 
     /* Driver block: the same shape the transfer form sends, so he can forward it as is. */
     var hotel = val('hotel');
@@ -347,7 +336,6 @@
       if (ap) { m += '\nالمطار: ' + ap; }
       m += '\nعدد المسافرين: ' + PAX;
       if (cls) { m += '\nالفئة: ' + cls; }
-      if (carOut) { m += '\nالسيارة: ' + carOut; }
       extra[k].setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m));
     }
   }
@@ -390,22 +378,10 @@
       PAX = Math.min(20, Math.max(1, PAX + parseInt(p.getAttribute('data-pax'), 10)));
       paxFields(); upd(); return;
     }
-    var c = e.target.closest ? e.target.closest('[data-vehicle]') : null;
-    if (c) {
-      e.preventDefault();
-      var v = c.getAttribute('data-vehicle');
-      car = (car === v) ? '' : v;
-      if (car) {
-        if (CLASS_OF_CAR[car]) { cls = CLASS_OF_CAR[car]; }
-        else if (!cls || CARS_OF[cls].indexOf(car) < 0) { cls = 'VIP'; }
-      }
-      reflectCar(); upd(); return;
-    }
     var q = e.target.closest ? e.target.closest('[data-cls]') : null;
     if (q) {
       e.preventDefault();
       cls = q.getAttribute('data-cls');
-      if (car && CARS_OF[cls] && CARS_OF[cls].indexOf(car) < 0) { car = ''; }
       reflectCar(); upd();
     }
   });
@@ -417,20 +393,17 @@
     pax = P.get('pax') || '';
     if (pax) { PAX = Math.min(20, Math.max(1, parseInt(pax, 10) || 1)); }
     if (P.get('cls')) { cls = P.get('cls'); }
-    if (P.get('car')) { car = P.get('car'); }
-    if (car && cls && CARS_OF[cls] && CARS_OF[cls].indexOf(car) < 0) { car = ''; }
     if (P.get('from') && $('from')) { $('from').value = P.get('from'); }
     if (P.get('to') && $('to')) { $('to').value = P.get('to'); }
     var note = $('carryNote');
     if (note) {
-      if (ap || pax || cls || car || P.get('from')) {
+      if (ap || pax || cls || P.get('from')) {
         var bits = [];
         if (ap) { bits.push('المطار ' + ap); }
         if (P.get('from')) { bits.push('الوصول ' + dmy(P.get('from'))); }
         if (P.get('to')) { bits.push('المغادرة ' + dmy(P.get('to'))); }
         if (pax) { bits.push(pax + ' مسافر'); }
         if (cls) { bits.push('الفئة ' + cls); }
-        if (car) { bits.push(car); }
         note.textContent = 'جاي من طلب الترانسفير: ' + bits.join(' · ') + '. كمّل الأيام.';
         note.hidden = false;
       }
