@@ -348,8 +348,8 @@ body{background:var(--page);color:#111417}
 .drow__desc{display:block;grid-column:1/-1;margin:2px 0 8px;font-size:12.5px;line-height:1.7;color:#5E5A54}
 
 /* Date fields: our own calendar, so past days can't be picked */
-.dtext{cursor:pointer;font-variant-numeric:tabular-nums;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23128C4A' stroke-width='1.8'><rect x='3.5' y='5' width='17' height='15.5' rx='2.5'/><path d='M3.5 10h17M8 3.5v3M16 3.5v3'/></svg>");background-repeat:no-repeat;background-position:left 14px center;background-size:18px 18px;padding-left:40px}
-.dtext[readonly]{color:#1B1B1B}
+.fsec input.dtext,.dtext{cursor:pointer;font-variant-numeric:tabular-nums;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23128C4A' stroke-width='1.8'><rect x='3.5' y='5' width='17' height='15.5' rx='2.5'/><path d='M3.5 10h17M8 3.5v3M16 3.5v3'/></svg>");background-repeat:no-repeat;background-position:left 14px center;background-size:18px 18px;padding-left:40px}
+.fsec input.dtext[readonly],.dtext[readonly]{color:#1B1B1B}
 body.dp-open{overflow:hidden}
 .dp{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(24,21,17,.42)}
 .dp[hidden]{display:none}

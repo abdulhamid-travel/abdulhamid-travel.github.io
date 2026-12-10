@@ -110,7 +110,18 @@
     cur = null;
   }
 
+  /* The field shows 11.12.2026 but hands the page an ISO value, like a native date input. */
+  var NATIVE = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  function fmt(iso) {
+    var p = iso.split('-');
+    return (p.length === 3) ? (p[2] + '.' + p[1] + '.' + p[0]) : iso;
+  }
   function wire(input) {
+    var iso = '';
+    Object.defineProperty(input, 'value', {
+      get: function () { return iso; },
+      set: function (v) { iso = v || ''; NATIVE.set.call(input, iso ? fmt(iso) : ''); }
+    });
     input.addEventListener('click', function (e) { e.preventDefault(); open(input); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(input); }
