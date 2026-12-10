@@ -300,13 +300,41 @@
   });
 
   document.addEventListener('input', function (e) {
-    var el = e.target;
+    if (e.target.id === 'adate' || e.target.id === 'ddate') { syncDates(e.target.id); }
     upd();
   });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'adate' || e.target.id === 'ddate') { syncDates(e.target.id); upd(); }
+  });
+
+  function todayISO() {
+    var d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  /* No date before today, and the departure date can't be earlier than the arrival date. */
+  function syncDates(changed) {
+    var t = todayISO();
+    var ad = $('adate'), dd = $('ddate');
+    /* The field the guest just touched wins; the other one is pulled back to match it. */
+    if (ad && dd && ad.value && dd.value && dd.value < ad.value) {
+      if (changed === 'ddate') { ad.value = dd.value; } else { dd.value = ad.value; }
+    }
+    if (ad) { ad.min = t; ad.max = (dd && dd.value) ? dd.value : ''; }
+    if (dd) {
+      var m = [t, ad && ad.value].filter(Boolean).sort();
+      dd.min = m[m.length - 1] || t;
+    }
+    [ad, dd].forEach(function (e) {
+      if (!e) { return; }
+      if (e.value && e.value < t) { e.value = t; }
+      if (e.min && e.value && e.value < e.min) { e.value = e.min; }
+      if (e.max && e.value && e.value > e.max) { e.value = e.max; }
+    });
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     var steps = document.querySelectorAll('[data-step]');
     for (var i = 0; i < steps.length; i++) { stepper(steps[i]); }
-    paxFields(); reflect(); reflectSeg('kindSeg', 'kind'); reflectSeg('airportSeg', 'airport'); upd();
+    paxFields(); reflect(); reflectSeg('kindSeg', 'kind'); reflectSeg('airportSeg', 'airport'); syncDates(); upd();
   });
 })();

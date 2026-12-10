@@ -87,6 +87,40 @@
     return LONG[name] || '';
   }
 
+  function todayISO() {
+    var d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  /* No date before today. Arrival can't be after departure, departure can't be before arrival. */
+  function syncDates() {
+    var t = todayISO();
+    var f = $('from'), to = $('to'), ad = $('adate'), dd = $('ddate');
+    if (f) { f.min = t; f.max = (to && to.value) ? to.value : ''; }
+    if (to) { to.min = (f && f.value && f.value > t) ? f.value : t; }
+    if (ad) { ad.min = t; ad.max = (to && to.value) ? to.value : ((dd && dd.value) ? dd.value : ''); }
+    if (dd) {
+      var m = [t, f && f.value, ad && ad.value].filter(Boolean).sort();
+      dd.min = m[m.length - 1] || t;
+    }
+  }
+  /* A typed or carried value outside the picker's range is pulled back inside it. */
+  function clampDates(changed) {
+    var t = todayISO();
+    var f = $('from'), to = $('to'), ad = $('adate'), dd = $('ddate');
+    if (f && to && f.value && to.value && to.value < f.value) {
+      if (changed === 'to') { f.value = to.value; } else { to.value = f.value; }
+    }
+    if (ad && dd && ad.value && dd.value && dd.value < ad.value) {
+      if (changed === 'ddate') { ad.value = dd.value; } else { dd.value = ad.value; }
+    }
+    [f, to, ad, dd].forEach(function (e) {
+      if (!e) { return; }
+      if (e.value && e.value < t) { e.value = t; }
+      if (e.min && e.value && e.value < e.min) { e.value = e.min; }
+      if (e.max && e.value && e.value > e.max) { e.value = e.max; }
+    });
+  }
+
   function buildDays() {
     var a = $('from').value, b = $('to').value;
     var box = $('days'); if (!box) { return; }
@@ -106,11 +140,11 @@
       days.push({ date: iso, type: '', tour: '' });
       box.appendChild(row(iso, i, n));
     }
-    if ($('fillbar')) { $('fillbar').hidden = false; }
     /* Arrival and departure dates follow the trip dates until the guest edits them himself. */
     aTouched = false; dTouched = false;
     if ($('adate')) { $('adate').value = a; }
     if ($('ddate')) { $('ddate').value = b; }
+    syncDates();
     upd();
   }
 
@@ -161,20 +195,6 @@
       ds.textContent = long;
       ds.hidden = !long;
     }
-  }
-
-  function fillAll(type) {
-    for (var i = 0; i < days.length; i++) {
-      days[i].type = type;
-      days[i].tour = needTour(type) ? 'suggest' : '';
-    }
-    var rows = document.querySelectorAll('#days .drow');
-    for (var j = 0; j < rows.length; j++) {
-      rows[j]._sel.value = type;
-      rows[j]._tsel.value = days[j].tour || 'suggest';
-      rows[j]._tsel.hidden = !needTour(type);
-    }
-    upd();
   }
 
   function reflectAp() {
@@ -333,23 +353,21 @@
   }
 
   document.addEventListener('input', function (e) {
-    if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); return; }
-    if (e.target.id === 'adate') { aTouched = true; }
-    if (e.target.id === 'ddate') { dTouched = true; }
+    if (e.target.id === 'from' || e.target.id === 'to') { clampDates(e.target.id); buildDays(); syncDates(); return; }
+    if (e.target.id === 'adate') { aTouched = true; clampDates('adate'); syncDates(); }
+    if (e.target.id === 'ddate') { dTouched = true; clampDates('ddate'); syncDates(); }
     if (e.target.id === 'aflight' || e.target.id === 'adate' || e.target.id === 'atime' ||
         e.target.id === 'hotel' || e.target.id === 'map' ||
         e.target.id === 'dflight' || e.target.id === 'ddate' || e.target.id === 'dpick' ||
         e.target.id === 'phone' || e.target.id === 'notes') { upd(); }
   });
   document.addEventListener('change', function (e) {
-    if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); return; }
-    if (e.target.id === 'adate') { aTouched = true; }
-    if (e.target.id === 'ddate') { dTouched = true; }
+    if (e.target.id === 'from' || e.target.id === 'to') { clampDates(e.target.id); buildDays(); syncDates(); return; }
+    if (e.target.id === 'adate') { aTouched = true; clampDates('adate'); syncDates(); }
+    if (e.target.id === 'ddate') { dTouched = true; clampDates('ddate'); syncDates(); }
     if (e.target.id === 'adate' || e.target.id === 'ddate' || e.target.id === 'atime' || e.target.id === 'dpick') { upd(); }
   });
   document.addEventListener('click', function (e) {
-    var f = e.target.closest ? e.target.closest('[data-fill]') : null;
-    if (f) { e.preventDefault(); fillAll(f.getAttribute('data-fill')); return; }
     var apc = e.target.closest ? e.target.closest('[data-ap]') : null;
     if (apc) {
       e.preventDefault();
@@ -420,6 +438,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    carry(); buildDays(); reflectCar(); reflectAp(); paxFields(); upd();
+    carry(); clampDates(); syncDates(); buildDays(); syncDates(); reflectCar(); reflectAp(); paxFields(); upd();
   });
 })();
