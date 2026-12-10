@@ -54,7 +54,7 @@
   }
   var MAXD = 21;
   var days = [], cls = '', ap = '', pax = '';
-  var PAX = 1, NAMES = [''], PPS = [''], n = 0;
+  var PAX = 1, NAMES = [''], PPS = [''], NATS = [''], n = 0;
   var aTouched = false, dTouched = false;
 
   function $(id) { return document.getElementById(id); }
@@ -226,20 +226,27 @@
       var l2 = document.createElement('label'); l2.textContent = 'رقم جواز السفر ' + (i + 1);
       l2.setAttribute('for', 'pp' + i);
       var i2 = document.createElement('input'); i2.id = 'pp' + i; i2.className = 'ltr pp'; i2.value = PPS[i] || '';
+      var l3 = document.createElement('label'); l3.textContent = 'الجنسية ' + (i + 1) + ' (اختياري)';
+      l3.setAttribute('for', 'nt' + i);
+      var i3 = document.createElement('input'); i3.id = 'nt' + i; i3.className = 'ltr nt'; i3.value = NATS[i] || '';
+      i3.setAttribute('placeholder', 'سوري / Syrian');
       i1.addEventListener('input', function () { collect(); upd(); });
       i2.addEventListener('input', function () { collect(); upd(); });
-      w.appendChild(l1); w.appendChild(i1); w.appendChild(l2); w.appendChild(i2);
+      i3.addEventListener('input', function () { collect(); upd(); });
+      w.appendChild(l1); w.appendChild(i1); w.appendChild(l2); w.appendChild(i2); w.appendChild(l3); w.appendChild(i3);
       box.appendChild(w);
     }
     var out = document.querySelector('[data-pax-out]');
     if (out) { out.textContent = PAX; }
   }
   function collect() {
-    var a = document.querySelectorAll('#paxBox .nm'), b = document.querySelectorAll('#paxBox .pp');
-    var nm = [], pp = [];
+    var a = document.querySelectorAll('#paxBox .nm'), b = document.querySelectorAll('#paxBox .pp'),
+        c = document.querySelectorAll('#paxBox .nt');
+    var nm = [], pp = [], nt = [];
     for (var i = 0; i < a.length; i++) { nm.push(a[i].value); }
     for (var j = 0; j < b.length; j++) { pp.push(b[j].value); }
-    if (nm.length) { NAMES = nm; PPS = pp; }
+    for (var k = 0; k < c.length; k++) { nt.push(c[k].value); }
+    if (nm.length) { NAMES = nm; PPS = pp; NATS = nt; }
   }
 
   function legLines(kind, date, time, flight, hotel) {
@@ -309,7 +316,8 @@
     for (var r = 0; r < PAX; r++) {
       var nm = (NAMES[r] || '').trim().toUpperCase();
       var pp = (PPS[r] || '').trim().toUpperCase();
-      if (nm || pp) { rows.push('- ' + nm + (pp ? ' - ' + pp : '')); }
+      var nt = (NATS[r] || '').trim().toUpperCase();
+      if (nm || pp) { rows.push('- ' + nm + (pp ? ' - ' + pp : '') + (nt ? ' - ' + nt : '')); }
     }
     if (rows.length) { D.push(rows.join('\n')); }
     var bags = [];

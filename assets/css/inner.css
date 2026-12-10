@@ -1,0 +1,44 @@
+/* Inner pages ride on the home page's shell: same header, menu, footer, type and palette.
+   Only the bridges that the older page components need live here. */
+
+body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px))}
+
+/* page band: the same dark field as the home hero, without the photo */
+.page-hero{display:block;min-height:0;background:radial-gradient(120% 130% at 82% -10%,#1B2540 0,#0B1020 52%,#070A12 100%);
+  color:var(--on-dark);padding:0;overflow:visible}
+.page-hero::before,.page-hero::after{display:none}
+.page-hero .container{max-width:1240px;margin:0 auto;background:none;border:0;border-radius:0;box-shadow:none;
+  padding:calc(var(--header-h) + clamp(34px,5vw,64px)) var(--gutter) clamp(38px,5vw,62px)}
+.page-hero h1{font-family:var(--font-ar);font-weight:900;letter-spacing:-.01em;color:#fff;max-width:22ch}
+.page-hero p{color:var(--on-dark-muted);margin-top:16px}
+.crumbs{color:var(--on-dark-muted);margin-bottom:16px}
+.crumbs a{color:var(--gold-300)}
+
+/* section headings inherit the home type scale */
+.section-title,.sec-title{font-family:var(--font-ar);font-weight:900;line-height:1.25;color:var(--text)}
+.section-sub{color:var(--muted)}
+
+/* the old footer/floatbar are gone; keep a little air above the sticky bar */
+.site-footer,.floatbar{display:none}
+
+/* the older forms sit on paper cards — keep them crisp on the new background */
+.fsec{background:var(--white)}
+.fopt,.fchip{font-family:var(--font-ar)}
+
+/* tour accordions on the home page: no station list any more */
+.tour__note{margin:0 0 14px;color:var(--muted);font-size:.9375rem;line-height:1.8}
+.tour__body{padding-block:6px 4px}
+
+/* header over the dark band: transparent at the top, glass once scrolled */
+.site-header{background:transparent;border:0;box-shadow:none}
+.site-header.is-scrolled{background:rgba(11,16,32,.80);backdrop-filter:blur(14px) saturate(140%);border-block-end:1px solid rgba(255,255,255,.10)}
+.site-header .brand__name{color:#fff}
+.site-header .brand__sub{color:var(--gold-300)}
+.site-header .nav a{color:rgba(244,239,230,.86)}
+.site-header .nav a:hover,.site-header .nav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.10)}
+.site-header .header-phone{color:var(--on-dark)}
+
+/* starting price on the tours surfaces */
+.price-note{margin-top:14px;font-size:.9375rem;color:var(--text);line-height:1.9}
+.price-note b{color:var(--wa-500);font-family:var(--font-la);font-weight:800}
+.sec .price-note,.page-hero .price-note{max-width:60ch}

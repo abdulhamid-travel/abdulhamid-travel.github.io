@@ -111,7 +111,7 @@ bdi,.ltr{direction:ltr;unicode-bidi:isolate}
   place-items:center;color:var(--on-dark)}
 .burger svg{inline-size:22px;block-size:22px;stroke-width:1.75}
 /* mobile sheet */
-.sheet{position:fixed;inset:0;z-index:120;display:none;background:rgba(7,10,18,.98);color:var(--on-dark);
+.sheet{position:fixed;inset:0;z-index:120;display:none;background:#070A12;color:var(--on-dark);isolation:isolate;
   padding:calc(20px + env(safe-area-inset-top,0px)) var(--gutter) calc(20px + env(safe-area-inset-bottom,0px));
   flex-direction:column}
 .sheet[data-open="true"]{display:flex}
@@ -644,3 +644,7 @@ body{background:var(--page);color:var(--text)}
   .hero__mini{margin-top:10px}
   .hero__note{margin-top:12px;font-size:.8125rem}
 }
+
+/* starting price line (tours) */
+.price-note{margin-top:14px;font-size:.9375rem;color:var(--text);line-height:1.9;max-width:60ch}
+.price-note b{color:var(--wa-500);font-family:var(--font-la);font-weight:800}
