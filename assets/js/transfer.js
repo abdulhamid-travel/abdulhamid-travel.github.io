@@ -26,7 +26,7 @@
     meetOther: 'صالة الوصول — بلوحة باسمك'
   };
 
-  var S = {cls: '', kind: '', airport: '', pax: 1, names: [''], pps: [''], big: 0, small: 0, stroller: 0, wheel: 0};
+  var S = {cls: '', kind: '', airport: '', pax: 1, names: [''], pps: [''], big: 0, small: 0, stroller: 0, wheel: 0, addDep: false};
 
   function $(id) { return document.getElementById(id); }
   function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
@@ -36,12 +36,17 @@
     return (h >= 5 && h < 12) ? 'sabah' : (h >= 12 && h < 18) ? 'öğleden sonra' : (h >= 18 && h < 22) ? 'akşam' : 'gece';
   }
 
+  function legCount() {
+    return (S.kind === 'arr' && S.addDep) ? 2 : 1;
+  }
+
   function quote() {
     if (!PRICE.on) { return null; }
     var base = PRICE.base[S.airport];
     if (!base) { return null; }
     var d = (S.cls && PRICE.clsDelta[S.cls]) || 0;
-    return {base: base, delta: d, total: base + d};
+    var n = legCount();
+    return {base: base, delta: d, legs: n, total: (base + d) * n};
   }
 
   function paintPrice() {
@@ -49,14 +54,16 @@
     var q = quote();
     $('prBaseL').textContent = S.airport ? ('الأساس — ' + (AIR[S.airport] || S.airport)) : 'الأساس';
     if (q) {
-      $('prBase').textContent = q.base + '$';
+      $('prBase').textContent = (q.base * q.legs) + '$';
+      if ($('prLegs')) { $('prLegs').textContent = q.legs === 2 ? 'استقبال + توديع' : 'رحلة واحدة'; }
       $('prAddL').textContent = S.cls ? ('فئة ' + S.cls) : 'الفئة';
-      $('prAdd').textContent = !S.cls ? 'اختار الفئة' : (q.delta ? ('+' + q.delta + '$') : '0$');
+      $('prAdd').textContent = !S.cls ? 'اختار الفئة' : (q.delta ? ('+' + (q.delta * q.legs) + '$') : '0$');
       $('prTotal').textContent = S.cls ? (q.total + '$') : ('من ' + q.total + '$');
       $('priceHint').textContent = 'السعر شامل مناطق: فاتح، شيشلي، كاغيتهانة، تقسيم، كاراكوي، سركجي، سلطان أحمد.' +
         (PRICE.sameDirection ? ' الرايح والجاي بنفس السعر.' : '') + ' السعر النهائي منثبتة على واتساب قبل الحجز.';
     } else {
       $('prBase').textContent = '—';
+      if ($('prLegs')) { $('prLegs').textContent = legCount() === 2 ? 'استقبال + توديع' : 'رحلة واحدة'; }
       $('prAddL').textContent = 'الفئة';
       $('prAdd').textContent = '—';
       $('prTotal').textContent = 'طلب عرض سعر';
@@ -112,18 +119,25 @@
     if (nm.length) { S.names = nm; S.pps = pp; }
   }
 
-  function build() {
-    var dep = S.kind === 'dep';
-    var date = val(dep ? 'ddate' : 'adate');
-    var time = val(dep ? 'dpick' : 'atime');
-    var flight = val(dep ? 'dflight' : 'aflight');
-    var hotel = val('hotel');
+  function legLines(kind, date, time, flight, hotel) {
     var L = [];
     if (date) { L.push('*' + dmy(date) + '*'); }
     if (time) { L.push(time + ' ' + tod(time)); }
-    L.push('*' + (dep ? 'Uğurlama' : 'Karşılama') + '*');
+    L.push('*' + (kind === 'dep' ? 'Uğurlama' : 'Karşılama') + '*');
     if (flight) { L.push('Uçuş: ' + flight.toUpperCase()); }
-    if (hotel) { L.push(dep ? (hotel + ' → ' + S.airport) : (S.airport + ' → ' + hotel)); }
+    if (hotel) { L.push(kind === 'dep' ? (hotel + ' → ' + S.airport) : (S.airport + ' → ' + hotel)); }
+    return L;
+  }
+
+  function build() {
+    var hotel = val('hotel');
+    var L = [];
+    if (S.kind === 'dep') {
+      L = legLines('dep', val('ddate'), val('dpick'), val('dflight'), hotel);
+    } else {
+      L = legLines('arr', val('adate'), val('atime'), val('aflight'), hotel);
+      if (S.addDep) { L = L.concat(legLines('dep', val('ddate'), val('dpick'), val('dflight'), hotel)); }
+    }
     if (S.cls) { L.push('*' + (CLS_TR[S.cls] || S.cls) + '*'); }
     var rows = [];
     for (var i = 0; i < S.pax; i++) {
@@ -168,14 +182,36 @@
     paintPrice();
     paintArrival();
     var dep = S.kind === 'dep';
-    var date = val(dep ? 'ddate' : 'adate');
-    var flight = val(dep ? 'dflight' : 'aflight');
-    var time = val(dep ? 'dpick' : 'atime');
+    var arrOk = val('adate') && val('aflight');
+    var depOk = val('ddate') && val('dpick');
     var namesOk = S.pax > 0;
     for (var i = 0; i < S.pax; i++) {
       if (!(S.names[i] || '').trim() || !(S.pps[i] || '').trim()) { namesOk = false; }
     }
-    var ready = !!(S.cls && S.kind && S.airport && namesOk && val('hotel') && date && (dep ? time : flight));
+
+    /* Offer the departure leg once the arrival details are in. */
+    var offer = $('depOffer');
+    if (offer) {
+      var canOffer = S.kind === 'arr' && arrOk && val('hotel');
+      if (!canOffer && S.addDep) { S.addDep = false; }
+      offer.hidden = !canOffer;
+      var btn = $('addDepBtn');
+      if (btn) {
+        btn.textContent = S.addDep ? 'شيل التوديع' : 'أضف التوديع';
+        btn.className = 'btn btn--outline btn--sm';
+      }
+      var hint = offer.querySelector('.fhint');
+      if (hint) {
+        hint.textContent = S.addDep
+          ? 'منضيف التوديع بنفس الطلب: نفس الفندق، والمطار نفسه. عبّي تاريخ المغادرة وساعة السيارة.'
+          : 'بدك التوديع كمان بنفس الطلب؟ منضيفه هلق وبتوصلك رسالة وحدة بالرايح والجاي.';
+      }
+    }
+    if ($('depFields')) { $('depFields').hidden = !(dep || (S.kind === 'arr' && S.addDep)); }
+    if ($('depHead')) { $('depHead').hidden = !(S.kind === 'arr' && S.addDep); }
+
+    var ready = !!(S.cls && S.kind && S.airport && namesOk && val('hotel') &&
+      (dep ? depOk : (arrOk && (!S.addDep || depOk))));
     var a = $('send'); if (!a) { return; }
     if (ready) {
       a.className = 'btn btn--wa btn--block';
@@ -188,6 +224,19 @@
       a.setAttribute('href', '#request');
       a.setAttribute('aria-disabled', 'true');
     }
+    var pl = $('planLink');
+    if (pl) {
+      var qs = [];
+      if (S.airport) { qs.push('ap=' + S.airport); }
+      if (val('adate')) { qs.push('from=' + val('adate')); }
+      var to = (dep || S.addDep) ? val('ddate') : '';
+      if (to) { qs.push('to=' + to); }
+      if (S.pax) { qs.push('pax=' + S.pax); }
+      if (S.cls === 'حجم كبير') { qs.push('car=' + encodeURIComponent('Sprinter / Crafter')); }
+      else if (S.cls) { qs.push('cls=' + encodeURIComponent(S.cls)); }
+      pl.setAttribute('href', 'tours.html' + (qs.length ? ('?' + qs.join('&')) : '') + '#planner');
+    }
+
     var extra = document.querySelectorAll('a[data-wa-base]');
     for (var j = 0; j < extra.length; j++) {
       var m = extra[j].getAttribute('data-wa-base');
@@ -202,8 +251,10 @@
     S.kind = k;
     reflectSeg('kindSeg', 'kind');
     if ($('apSec')) { $('apSec').hidden = !k; }
+    if (k === 'dep') { S.addDep = false; }
     if ($('arrFields')) { $('arrFields').hidden = k !== 'arr'; }
     if ($('depFields')) { $('depFields').hidden = k !== 'dep'; }
+    if ($('depOffer')) { $('depOffer').hidden = k !== 'arr'; }
     var th = $('tripHead');
     if (th) { th.textContent = k === 'dep' ? 'رحلة المغادرة' : (k === 'arr' ? 'رحلة الوصول' : 'الرحلة'); }
     upd();
@@ -239,6 +290,13 @@
     var av = t.closest ? t.closest('#airportSeg button') : null;
     if (av) { e.preventDefault(); S.airport = av.getAttribute('data-v'); reflectSeg('airportSeg', 'airport'); upd(); return; }
     if (t.id === 'cathintBtn') { e.preventDefault(); S.cls = 'حجم كبير'; reflect(); upd(); return; }
+    if (t.id === 'addDepBtn') {
+      e.preventDefault();
+      S.addDep = !S.addDep;
+      upd();
+      if (S.addDep && $('ddate')) { $('ddate').focus(); }
+      return;
+    }
   });
 
   document.addEventListener('input', function (e) {

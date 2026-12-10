@@ -198,6 +198,7 @@
         </div>
         <div class="fprice" id="priceBox">
           <div class="fprice__row"><span id="prBaseL">الأساس</span><b id="prBase">—</b></div>
+          <div class="fprice__row"><span id="prLegsL">عدد الرحلات</span><b id="prLegs">—</b></div>
           <div class="fprice__row"><span id="prAddL">الفئة</span><b id="prAdd">—</b></div>
           <div class="fprice__row fprice__tot"><span>الإجمالي التقديري</span><b id="prTotal">طلب عرض سعر</b></div>
           <p class="fhint" id="priceHint">السعر شامل مناطق: فاتح، شيشلي، كاغيتهانة، تقسيم، كاراكوي، سركجي، سلطان أحمد.</p>
@@ -224,7 +225,12 @@
           <label for="atime">ساعة الوصول (اختياري)</label>
           <input type="time" id="atime">
         </div>
+        <div id="depOffer" hidden>
+          <p class="fhint">بدك التوديع كمان بنفس الطلب؟ منضيفه هلق وبتوصلك رسالة وحدة بالرايح والجاي.</p>
+          <button type="button" class="btn btn--outline btn--sm" id="addDepBtn">أضف التوديع</button>
+        </div>
         <div id="depFields" hidden>
+          <h4 class="fdep__t" id="depHead" hidden>رحلة التوديع</h4>
           <label for="dflight">رقم الرحلة (اختياري)</label>
           <input class="ltr" id="dflight" placeholder="TK 1234" autocomplete="off">
           <label for="ddate">تاريخ المغادرة <span class="req-star">*</span></label>
@@ -248,6 +254,12 @@
         <div class="fstep" data-step="small" data-min="0" data-max="30"><span class="fstep__l">حقائب صغيرة</span><div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="small">0</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div></div>
         <div class="fstep" data-step="stroller" data-min="0" data-max="10"><span class="fstep__l">عربات أطفال</span><div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="stroller">0</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div></div>
         <div class="fstep" data-step="wheel" data-min="0" data-max="10"><span class="fstep__l">كراسي متحركة</span><div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="wheel">0</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div></div>
+      </div>
+
+      <div class="fsec">
+        <h3 class="fsec__t">بدك جولات؟</h3>
+        <p class="fhint">الجولات بتنرتّب يوم بيوم: لكل يوم بتختار شو بدك، وبتقدر تحط جولة بنفس يوم الوصول. مناخد معنا المطار والتواريخ والفئة اللي اخترتها.</p>
+        <a class="btn btn--outline" id="planLink" href="tours.html#planner">رتّب الجولات يوم بيوم</a>
       </div>
 
       <div class="fsec">

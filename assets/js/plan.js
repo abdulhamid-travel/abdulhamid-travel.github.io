@@ -11,7 +11,7 @@
     ['rest', 'راحة بدون شي']
   ];
   var MAXD = 21;
-  var days = [], cls = '', car = '';
+  var days = [], cls = '', car = '', ap = '', pax = '';
 
   function $(id) { return document.getElementById(id); }
   function dmy(d) { return d.split('-').reverse().join('.'); }
@@ -137,6 +137,8 @@
       L.push(line);
     }
     if (count) { L.push('عدد أيام الجولات: ' + count); }
+    if (ap) { L.push('المطار: ' + ap); }
+    if (pax) { L.push('عدد المسافرين: ' + pax); }
     if (cls) { L.push('الفئة: ' + cls); }
     if (car) { L.push('السيارة: ' + car); }
     a.className = 'btn btn--wa btn--block';
@@ -147,6 +149,8 @@
     for (var k = 0; k < extra.length; k++) {
       var base = extra[k].getAttribute('data-wa-base');
       var m = base;
+      if (ap) { m += '\nالمطار: ' + ap; }
+      if (pax) { m += '\nعدد المسافرين: ' + pax; }
       if (cls) { m += '\nالفئة: ' + cls; }
       if (car) { m += '\nالسيارة: ' + car; }
       extra[k].setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m));
@@ -176,5 +180,31 @@
       reflectCar(); upd();
     }
   });
-  document.addEventListener('DOMContentLoaded', function () { buildDays(); reflectCar(); upd(); });
+  /* Coming from the transfer form: carry the airport, the dates, the passengers and the class. */
+  function carry() {
+    var P;
+    try { P = new URLSearchParams(window.location.search); } catch (e) { return; }
+    ap = P.get('ap') || '';
+    pax = P.get('pax') || '';
+    if (P.get('cls')) { cls = P.get('cls'); }
+    if (P.get('car')) { car = P.get('car'); }
+    if (P.get('from') && $('from')) { $('from').value = P.get('from'); }
+    if (P.get('to') && $('to')) { $('to').value = P.get('to'); }
+    var note = $('carryNote');
+    if (note) {
+      if (ap || pax || cls || car || P.get('from')) {
+        var bits = [];
+        if (ap) { bits.push('المطار ' + ap); }
+        if (P.get('from')) { bits.push('الوصول ' + dmy(P.get('from'))); }
+        if (P.get('to')) { bits.push('المغادرة ' + dmy(P.get('to'))); }
+        if (pax) { bits.push(pax + ' مسافر'); }
+        if (cls) { bits.push('الفئة ' + cls); }
+        if (car) { bits.push(car); }
+        note.textContent = 'جاي من طلب الترانسفير: ' + bits.join(' · ') + '. كمّل الأيام.';
+        note.hidden = false;
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { carry(); buildDays(); reflectCar(); upd(); });
 })();
