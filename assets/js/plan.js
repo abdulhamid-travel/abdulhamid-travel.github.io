@@ -29,7 +29,7 @@
     g[1].forEach(function (t) { if (t[1]) { LONG[t[0]] = t[1]; } });
   });
   /* Driver message, Turkish, same layout as the transfer form. */
-  var CLS_TR = {'ستاندرد': 'Standard vito', 'VIP': 'VIP vito', 'VIP كامل': 'VIP vito', 'حجم كبير': 'Büyük araç Sprinter/Crafter'};
+  var CLS_TR = {'ستاندرد': 'Standard vito', 'VIP': 'VIP vito', 'VIP كامل': 'VIP vito (full)', 'حجم كبير': 'Büyük araç Sprinter/Crafter'};
   var BAG_TR = {big: 'büyük çanta', small: 'küçük çanta', stroller: 'bebek arabası', wheel: 'tekerlekli sandalye'};
   var BAGS = {big: 0, small: 0, stroller: 0, wheel: 0};
   function tod(t) {
