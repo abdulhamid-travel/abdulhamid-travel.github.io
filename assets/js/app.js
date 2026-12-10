@@ -68,6 +68,14 @@
       if (nextBtn) nextBtn.hidden = (n === stepEls.length);
       if (backBtn) backBtn.hidden = (n === 1);
     }
+    /* Airport transfer has its own full form: hand off instead of staying in the quick quote. */
+    var TRANSFER = 'ترانسفير المطار', TRANSFER_HREF = 'transfers.html#request';
+    $$('select[name="service"]', form).forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        if (sel.value === TRANSFER) { window.location.href = TRANSFER_HREF; }
+      });
+    });
+
     if (nextBtn) nextBtn.addEventListener('click', function () { showStep(Math.min(step + 1, stepEls.length)); });
     if (backBtn) backBtn.addEventListener('click', function () { showStep(Math.max(step - 1, 1)); });
     showStep(1);
@@ -87,6 +95,12 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(form);
+      var picked = d.getAll('service').map(function (x) { return String(x).trim(); }).filter(Boolean);
+      if (picked.length && picked[picked.length - 1] === TRANSFER) {
+        track('quote_form_transfer_handoff', {});
+        window.location.href = TRANSFER_HREF;
+        return;
+      }
       var lines = ['مرحبا، أرغب بطلب عرض سعر:'];
       var map = { service: 'الخدمة', date: 'التاريخ', pax: 'عدد الركاب', dest: 'الوجهة أو رقم الرحلة' };
       Object.keys(map).forEach(function (k) {
