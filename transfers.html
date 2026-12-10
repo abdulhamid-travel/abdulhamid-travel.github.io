@@ -38,15 +38,15 @@
   <div class="container">
     <div class="crumbs"><a href="index.html">الرئيسية</a> / الترانسفير</div>
     <h1>ترانسفير المطار في إسطنبول</h1>
-    <p>استقبال وتوديع من مطار إسطنبول IST وصبيحة SAW — سائق ينتظرك بلوحة باسمك، سيارة مكيّفة، وسعر مكتوب قبل الحجز.</p>
+    <p>استقبال وتوديع من مطار إسطنبول IST وصبيحة SAW — مستقبل بيستقبلك عند الوصول وبيرافقك للسائق، سيارة مكيّفة، وسعر مكتوب قبل الحجز.</p>
   </div>
 </section>
 <section class="section">
   <div class="container split">
     <div class="reveal">
       <span class="eyebrow">كيف يشتغل</span>
-      <h2 class="section-title">تلاقينا عند بوابة الخروج</h2>
-      <p class="section-sub">نطلب منك رقم الرحلة ووقت الوصول، ونتابع الرحلة قبل هبوطها. السائق ينتظرك في صالة الوصول بلوحة تحمل اسمك.</p>
+      <h2 class="section-title">من لحظة هبوطك لعند الفندق</h2>
+      <p class="section-sub" id="arriveCopy">نطلب منك رقم الرحلة ووقت الوصول، ونتابع الرحلة قبل هبوطها. بمطارات إسطنبول ممنوع التابلوه باسم الزبون — المستقبل بيستقبلك عند نقطة اللقاء وبيرافقك للسائق. وبباقي المطارات السائق بينتظرك بلوحة باسمك.</p>
       <ul class="checks">
         <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>استقبال (Arrival):</b> من المطار إلى الفندق أو أي عنوان، مع متابعة رقم الرحلة.</span></li>
         <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>توديع (Departure):</b> من الفندق إلى المطار بوقت محسوب قبل موعد الرحلة.</span></li>
@@ -124,7 +124,7 @@
     <div class="split">
       <div class="reveal">
         <ul class="checks">
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>استقبال بالاسم</b><p>السائق ينتظرك في صالة الوصول بلوحة تحمل اسمك.</p></div></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>استقبال عند الوصول</b><p>بمطارات إسطنبول ممنوع التابلوه باسم الزبون: المستقبل بيستقبلك عند نقطة اللقاء بتابلوه باسم الشركة، بيتأكد من اسمك، وبيرافقك للسائق. وبباقي المطارات السائق بينتظرك بلوحة باسمك.</p></div></li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>متابعة رقم الرحلة</b><p>نتابع الرحلة قبل هبوطها، ونتعدّل معك إذا تأخرت الطائرة.</p></div></li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>انتظار بعد الهبوط</b><p>وقت انتظار مجاني بعد هبوط الرحلة: <span class="ph">[عدد الدقائق]</span> دقيقة.</p></div></li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>سيارة خاصة وسائق</b><p>سيارة مكيّفة وسائق خاص لك وحدك، بلا مشاركة مع ركاب آخرين.</p></div></li>
@@ -134,7 +134,7 @@
       </div>
       <div class="reveal">
         <div class="info-list">
-          <div class="info-row"><span>نقطة اللقاء</span><b>صالة الوصول، بعد الجوازات</b></div>
+          <div class="info-row"><span>طريقة اللقاء</span><b id="meetPoint">منأكدها معك على واتساب</b></div>
           <div class="info-row"><span>المطارات</span><b>IST · SAW <span class="ph">[مطارات أخرى]</span></b></div>
           <div class="info-row"><span>الوجهة</span><b>إلى الفندق أو أي عنوان في المدينة</b></div>
           <div class="info-row"><span>وقت الحجز المسبق</span><b><span class="ph">[كم ساعة قبل الرحلة]</span></b></div>

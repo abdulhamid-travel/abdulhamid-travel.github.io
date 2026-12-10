@@ -16,6 +16,18 @@
   var TOUR_TR = {'tarihi yerler': 'Tarihi yerler', 'Boğaz turu': 'Boğaz turu', 'Sapanca ve doğa': 'Sapanca ve doğa', 'Bursa': 'Bursa', 'alışveriş': 'Alışveriş', 'yemek': 'Yemek', 'Adalar': 'Adalar'};
   var BAG_TR = {big: 'büyük çanta', small: 'küçük çanta', stroller: 'bebek arabası', wheel: 'tekerlekli sandalye'};
 
+  /* Arrival greeting. Istanbul airports (IST, SAW) have no name board: a host receives the guest
+     and leads him to the driver. Every other airport uses the name board.
+     point: fill in when he tells us where the host waits, e.g. 'عند مخرج ٨ في صالة الوصول'. */
+  var GREET = {
+    IST: 'ممنوع تابلوه باسم الزبون بمطار إسطنبول. المستقبل بيستقبلك عند بوابات 9 و13 بتابلوه باسم الشركة، بيتأكد من اسمك، وبيرافقك للسائق.',
+    SAW: 'ممنوع تابلوه باسم الزبون بمطار صبيحة. المستقبل بيستقبلك عند نقطة لقاء TÜRSAB بتابلوه باسم الشركة، بيتأكد من اسمك، وبيرافقك للسائق.',
+    other: 'السائق بينتظرك في صالة الوصول بلوحة تحمل اسمك.',
+    meetIST: 'بوابات 9 و13',
+    meetSAW: 'نقطة لقاء TÜRSAB',
+    meetOther: 'صالة الوصول — بلوحة باسمك'
+  };
+
   var S = {cls: '', kind: '', airport: '', pax: 1, names: [''], pps: [''], big: 0, small: 0, stroller: 0, wheel: 0, tour: false, tourDays: 1, tourInt: []};
 
   function $(id) { return document.getElementById(id); }
@@ -147,8 +159,25 @@
     return out + '\n\n' + tail.join('\n');
   }
 
+  function paintArrival() {
+    var a = $('arriveCopy'), m = $('meetPoint');
+    var known = !!S.airport;
+    var ist = S.airport === 'IST' || S.airport === 'SAW';
+    if (a) {
+      var line = !known
+        ? 'بمطارات إسطنبول ممنوع التابلوه باسم الزبون — المستقبل بيستقبلك عند نقطة اللقاء وبيرافقك للسائق. وبباقي المطارات السائق بينتظرك بلوحة باسمك.'
+        : (ist ? GREET[S.airport] : GREET.other);
+      a.textContent = 'نطلب منك رقم الرحلة ووقت الوصول، ونتابع الرحلة قبل هبوطها. ' + line;
+    }
+    if (m) {
+      m.textContent = !known ? 'منأكدها معك على واتساب'
+        : (S.airport === 'IST' ? GREET.meetIST : S.airport === 'SAW' ? GREET.meetSAW : GREET.meetOther);
+    }
+  }
+
   function upd() {
     paintPrice();
+    paintArrival();
     var dep = S.kind === 'dep';
     var date = val(dep ? 'ddate' : 'adate');
     var flight = val(dep ? 'dflight' : 'aflight');
