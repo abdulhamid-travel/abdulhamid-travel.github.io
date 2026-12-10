@@ -184,7 +184,7 @@
     <div class="section-head">
       <span class="eyebrow">خطة الأيام</span>
       <h2 class="section-title">رتّب رحلتك يوم بيوم</h2>
-      <p class="section-sub">اختار تاريخ الوصول والمغادرة، وبيطلع لك كل يوم لحاله. حدّد لكل يوم شو بدك: استقبال، جولة، سيارة مع سائق طول اليوم، أو راحة. بعدها تختار السيارة.</p>
+      <p class="section-sub">اختار تاريخ الوصول والمغادرة، وبيطلع لك كل يوم لحاله. أول يوم استقبال، وآخر يوم توديع، وأيام النص جولات أو راحة. بعدها تختار السيارة، وبآخر خطوة بتعبّي تفاصيل الوصول والمغادرة.</p>
     </div>
     <div class="req reveal">
       <div class="fsec">
@@ -232,6 +232,53 @@
           <button type="button" class="fchip" data-vehicle="Sprinter / Crafter">Sprinter / Crafter <small>8 وأكثر</small></button>
         </div>
         <p class="fhint">السيارة المحددة: <b data-vehicle-label>لم تُختر بعد</b>. إذا ما حدّدت سيارة، منختار لك وحدة من الفئة. التوفر يتأكد معك على واتساب قبل الحجز.</p>
+      </div>
+      <a class="btn btn--outline btn--block" href="#details">كمّل تفاصيل الوصول والمغادرة</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="details">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">الخطوة الثالثة</span>
+      <h2 class="section-title">تفاصيل الوصول والمغادرة</h2>
+      <p class="section-sub">نفس اللي بنطلبه بطلب الترانسفير: رقم الرحلة، أسماء المسافرين بالإنجليزي وأرقام الجوازات، واسم الفندق. وإذا آخر يوم توديع، منحتاج رحلة المغادرة وساعة السيارة عند الفندق.</p>
+    </div>
+    <div class="req reveal">
+      <div class="fsec">
+        <h3 class="fsec__t">المسافرون</h3>
+        <div class="fstep" id="paxStep"><span class="fstep__l">عدد المسافرين</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-pax="-1" aria-label="أقل">−</button><b data-pax-out>1</b><button type="button" class="fsbtn" data-pax="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div id="paxBox" class="fpax"></div>
+        <p class="fhint">اسم كل مسافر ورقم جوازه مطلوبين للحجز فقط، وما ينحفظوا على الموقع.</p>
+      </div>
+      <div class="fsec">
+        <h3 class="fsec__t">الوصول</h3>
+        <label for="aflight">رقم الرحلة (مثال: TK 1234) <span class="req-star">*</span></label>
+        <input class="ltr" id="aflight" autocomplete="off">
+        <label for="adate">تاريخ الوصول <span class="req-star">*</span></label>
+        <input type="date" id="adate">
+        <label for="atime">ساعة الوصول (اختياري)</label>
+        <input type="time" id="atime">
+      </div>
+      <div class="fsec">
+        <h3 class="fsec__t">الفندق</h3>
+        <label for="hotel">اسم الفندق <span class="req-star">*</span></label>
+        <input id="hotel" autocomplete="off">
+        <label for="map">موقع الفندق (رابط خريطة، اختياري)</label>
+        <input class="ltr" id="map" placeholder="https://maps.app.goo.gl/..." autocomplete="off">
+      </div>
+      <div class="fsec" id="depSec" hidden>
+        <h3 class="fsec__t">المغادرة</h3>
+        <p class="fhint">آخر يوم بالخطة توديع، فمنحتاج تفاصيل رحلة المغادرة.</p>
+        <label for="dflight">رقم رحلة المغادرة (اختياري)</label>
+        <input class="ltr" id="dflight" placeholder="TK 1234" autocomplete="off">
+        <label for="ddate">تاريخ المغادرة <span class="req-star">*</span></label>
+        <input type="date" id="ddate">
+        <label for="dpick">الساعة اللي لازم تكون فيها السيارة عند الفندق <span class="req-star">*</span></label>
+        <input type="time" id="dpick">
       </div>
       <a id="send" class="btn btn--wa btn--block off" href="#planner" aria-disabled="true" target="_blank" rel="noopener">اختار تاريخ الوصول والمغادرة أول</a>
       <p class="ffoot">بياناتك ما بتنحفظ بأي موقع. الخطة بتروح بس بالرسالة اللي بترسلها لعبد الحميد على واتساب.</p>

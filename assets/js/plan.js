@@ -1,21 +1,33 @@
-/* Tours page: day-by-day planner, then vehicle choice, then one WhatsApp message.
-   Nothing is stored or posted anywhere. */
+/* Tours page: day-by-day planner, then vehicle choice, then the arrival/departure details,
+   then one WhatsApp message. Nothing is stored or posted anywhere. */
 (function () {
   var WA = '905392917965';
-  /* [value printed in the message, long label shown in the picker] */
-  var TOURS = [
-    ['المدينة القديمة', ''],
-    ['غلطة ودولمة بهجة', ''],
-    ['أورتاكوي وإميرغان', ''],
-    ['أيوب سلطان', ''],
-    ['الجانب الآسيوي', ''],
-    ['بورصة — يوم كامل', ''],
-    ['سبانجا — يوم كامل', 'سبانجا — يوم كامل مع مبيت، أو يوم واحد ذهاب وعودة من اسطنبول أو من بورصة أو من أي مدينة هو مقيم فيها'],
-    ['سبانجا والعودة إلى اسطنبول', 'سبانجا والعودة إلى اسطنبول (أو إلى بورصة أو يلوا أو أبانت)، يعني من مدينة لعدة مدن إذا كان البرنامج متعدد المدن'],
-    ['يوم البحر — الأربعاء', '']
+  var CAR = 'سيارة مع سائق طول اليوم';
+  var CAR_DAY_LONG = 'يوم بسيارة وسائق داخل المدينة بدون مرشد — تختار وين تروح ووين توقف.';
+  function carOpt(h) { return [CAR + ' (' + h + ' ساعات)', CAR_DAY_LONG]; }
+  /* Tours per destination. [name, long description shown under the row] */
+  var GROUPS = [
+    ['إسطنبول', [
+      ['المدينة القديمة', ''],
+      ['غلطة ودولمة بهجة', ''],
+      ['أورتاكوي وإميرغان', ''],
+      ['أيوب سلطان', ''],
+      ['الجانب الآسيوي', ''],
+      ['بورصة — يوم كامل', ''],
+      ['سبانجا — يوم كامل', 'سبانجا — يوم كامل مع مبيت، أو يوم واحد ذهاب وعودة من اسطنبول أو من بورصة أو من أي مدينة هو مقيم فيها'],
+      ['سبانجا والعودة إلى اسطنبول', 'سبانجا والعودة إلى اسطنبول (أو إلى بورصة أو يلوا أو أبانت)، يعني من مدينة لعدة مدن إذا كان البرنامج متعدد المدن'],
+      ['يوم البحر — الأربعاء', ''],
+      carOpt(10)
+    ]],
+    ['أنطاليا', [carOpt(8), carOpt(10)]],
+    ['الشمال التركي', [carOpt(10)]],
+    ['كابادوكيا', [carOpt(8)]]
   ];
-  var TOUR_LONG = {};
-  TOURS.forEach(function (t) { if (t[1]) { TOUR_LONG[t[0]] = t[1]; } });
+  /* A tour value is "destination||name", so the same option can repeat under each destination. */
+  var LONG = {};
+  GROUPS.forEach(function (g) {
+    g[1].forEach(function (t) { if (t[1]) { LONG[t[0]] = t[1]; } });
+  });
   /* Which cars belong to which class. A car that contradicts the class is never printed. */
   var CARS_OF = {'ستاندرد': ['Standard Vito'], 'VIP': ['Vito VIP'], 'VIP كامل': ['Vito VIP'], 'حجم كبير': ['Sprinter / Crafter']};
   var CLASS_OF_CAR = {'Standard Vito': 'ستاندرد', 'Sprinter / Crafter': 'حجم كبير'};
@@ -27,10 +39,19 @@
     ['rest', 'راحة بدون شي'],
     ['dep', 'توديع فقط']
   ];
+  /* A day only offers what it can be: arrival on day one, departure on the last day, tours everywhere. */
+  function typesFor(i, n) {
+    if (n === 1) { return ['arr_tour', 'dep', 'tour', 'car', 'rest']; }
+    if (i === 0) { return ['arr', 'arr_tour', 'tour', 'car', 'rest']; }
+    if (i === n - 1) { return ['dep', 'tour', 'car', 'rest']; }
+    return ['tour', 'car', 'rest'];
+  }
   var MAXD = 21;
   var days = [], cls = '', car = '', ap = '', pax = '';
+  var PAX = 1, NAMES = [''], PPS = [''], n = 0;
 
   function $(id) { return document.getElementById(id); }
+  function val(id) { var e = $(id); return e ? e.value.trim() : ''; }
   function dmy(d) { return d.split('-').reverse().join('.'); }
   function fmt(d) {
     var dt = new Date(d + 'T12:00:00');
@@ -43,11 +64,23 @@
     for (var i = 0; i < TYPES.length; i++) { if (TYPES[i][0] === t) { return TYPES[i][1]; } }
     return '';
   }
+  function tourLabel(v) {
+    if (!v) { return ''; }
+    if (v === 'suggest') { return 'اقترحوا عليّ'; }
+    var p = v.split('||'), dest = p[0], name = p[1] || '';
+    if (name.indexOf(CAR) === 0 && dest !== 'إسطنبول') { return name + ' — ' + dest; }
+    return name;
+  }
+  function tourLong(v) {
+    if (!v || v === 'suggest') { return ''; }
+    var name = (v.split('||')[1] || '');
+    return LONG[name] || '';
+  }
 
   function buildDays() {
     var a = $('from').value, b = $('to').value;
     var box = $('days'); if (!box) { return; }
-    days = [];
+    days = []; n = 0;
     box.innerHTML = '';
     if (!a || !b) {
       box.innerHTML = '<p class="fhint">اختار تاريخ الوصول والمغادرة، وبنعرض لك الأيام واحد واحد.</p>';
@@ -55,38 +88,46 @@
     }
     var s = new Date(a + 'T12:00:00'), e = new Date(b + 'T12:00:00');
     if (e < s) { box.innerHTML = '<p class="fhint">تاريخ المغادرة قبل تاريخ الوصول.</p>'; upd(); return; }
-    var n = Math.round((e - s) / 86400000) + 1;
+    n = Math.round((e - s) / 86400000) + 1;
     if (n > MAXD) { box.innerHTML = '<p class="fhint">أكثر من ' + MAXD + ' يوم — راسلنا على واتساب ونرتبها معك.</p>'; upd(); return; }
     for (var i = 0; i < n; i++) {
       var d = new Date(s.getTime() + i * 86400000);
       var iso = d.toISOString().slice(0, 10);
       days.push({ date: iso, type: '', tour: '' });
-      box.appendChild(row(iso, i));
+      box.appendChild(row(iso, i, n));
     }
     if ($('fillbar')) { $('fillbar').hidden = false; }
+    if ($('adate') && !val('adate')) { $('adate').value = a; }
+    if ($('ddate')) { $('ddate').value = b; }
     upd();
   }
 
-  function row(iso, i) {
+  function row(iso, i, total) {
     var w = document.createElement('div'); w.className = 'drow';
     var d = document.createElement('div'); d.className = 'drow__d';
-    d.innerHTML = '<b>' + fmt(iso) + '</b><small>يوم ' + (i + 1) + '</small>';
+    var tag = total === 1 ? 'يوم واحد — وصول ومغادرة' : (i === 0 ? 'أول يوم — وصول' : (i === total - 1 ? 'آخر يوم — مغادرة' : 'يوم ' + (i + 1)));
+    d.innerHTML = '<b>' + fmt(iso) + '</b><small>' + tag + '</small>';
     var sel = document.createElement('select'); sel.className = 'fsel dsel';
     sel.setAttribute('aria-label', 'اختيار اليوم ' + (i + 1));
-    sel.innerHTML = '<option value="">— اختر —</option>' + TYPES.map(function (t) {
-      return '<option value="' + t[0] + '">' + t[1] + '</option>';
+    var allowed = typesFor(i, total);
+    sel.innerHTML = '<option value="">— اختر —</option>' + allowed.map(function (t) {
+      return '<option value="' + t + '">' + labelOf(t) + '</option>';
     }).join('');
     sel.addEventListener('change', function () { days[i].type = sel.value; sync(i); upd(); });
     var tsel = document.createElement('select'); tsel.className = 'fsel dtsel';
     tsel.setAttribute('aria-label', 'الجولة في اليوم ' + (i + 1));
-    tsel.innerHTML = '<option value="suggest">اقترحوا عليّ</option>' + TOURS.map(function (t) {
-      return '<option value="' + t[0] + '">' + t[0] + '</option>';
-    }).join('');
+    var opts = '<option value="suggest">اقترحوا عليّ</option>';
+    GROUPS.forEach(function (g) {
+      opts += '<optgroup label="' + g[0] + '">' + g[1].map(function (t) {
+        return '<option value="' + g[0] + '||' + t[0] + '">' + t[0] + '</option>';
+      }).join('') + '</optgroup>';
+    });
+    tsel.innerHTML = opts;
     tsel.hidden = true;
     var desc = document.createElement('small'); desc.className = 'drow__desc'; desc.hidden = true;
     tsel.addEventListener('change', function () {
       days[i].tour = tsel.value;
-      var long = TOUR_LONG[tsel.value] || '';
+      var long = tourLong(tsel.value);
       desc.textContent = long;
       desc.hidden = !long;
       upd();
@@ -104,7 +145,7 @@
     if (on && !days[i].tour) { days[i].tour = 'suggest'; w._tsel.value = 'suggest'; }
     var ds = w.querySelector('.drow__desc');
     if (ds) {
-      var long = on ? (TOUR_LONG[days[i].tour] || '') : '';
+      var long = on ? tourLong(days[i].tour) : '';
       ds.textContent = long;
       ds.hidden = !long;
     }
@@ -140,52 +181,116 @@
     for (var j = 0; j < labels.length; j++) { labels[j].textContent = car || 'لم تُختر بعد'; }
   }
 
+  /* Travellers: same fields and same wording as the transfer form. */
+  function paxFields() {
+    var box = $('paxBox'); if (!box) { return; }
+    box.innerHTML = '';
+    for (var i = 0; i < PAX; i++) {
+      var w = document.createElement('div'); w.className = 'fpax__row';
+      var l1 = document.createElement('label'); l1.textContent = 'اسم المسافر ' + (i + 1) + ' (بالإنكليزي متل الجواز)';
+      l1.setAttribute('for', 'nm' + i);
+      var i1 = document.createElement('input'); i1.id = 'nm' + i; i1.className = 'ltr nm'; i1.value = NAMES[i] || '';
+      var l2 = document.createElement('label'); l2.textContent = 'رقم جواز السفر ' + (i + 1);
+      l2.setAttribute('for', 'pp' + i);
+      var i2 = document.createElement('input'); i2.id = 'pp' + i; i2.className = 'ltr pp'; i2.value = PPS[i] || '';
+      i1.addEventListener('input', function () { collect(); upd(); });
+      i2.addEventListener('input', function () { collect(); upd(); });
+      w.appendChild(l1); w.appendChild(i1); w.appendChild(l2); w.appendChild(i2);
+      box.appendChild(w);
+    }
+    var out = document.querySelector('[data-pax-out]');
+    if (out) { out.textContent = PAX; }
+  }
+  function collect() {
+    var a = document.querySelectorAll('#paxBox .nm'), b = document.querySelectorAll('#paxBox .pp');
+    var nm = [], pp = [];
+    for (var i = 0; i < a.length; i++) { nm.push(a[i].value); }
+    for (var j = 0; j < b.length; j++) { pp.push(b[j].value); }
+    if (nm.length) { NAMES = nm; PPS = pp; }
+  }
+
+  function depNeeded() {
+    return days.length > 0 && days[days.length - 1].type === 'dep';
+  }
+
   function upd() {
     var a = $('send'); if (!a) { return; }
+    var dep = depNeeded();
+    if ($('depSec')) { $('depSec').hidden = !dep; }
     var allSet = days.length > 0;
     for (var i = 0; i < days.length; i++) { if (!days[i].type) { allSet = false; } }
-    if (allSet && !cls) {
-      a.className = 'btn btn--wa btn--block off';
-      a.textContent = 'اختار الفئة أول';
-      a.setAttribute('href', '#car');
-      a.setAttribute('aria-disabled', 'true');
-      return;
+
+    var namesOk = PAX > 0;
+    for (var q = 0; q < PAX; q++) {
+      if (!(NAMES[q] || '').trim() || !(PPS[q] || '').trim()) { namesOk = false; }
     }
-    if (!allSet) {
+    var arrOk = val('aflight') && val('adate') && val('hotel');
+    var depOk = !dep || (val('ddate') && val('dpick'));
+
+    function off(txt, href) {
       a.className = 'btn btn--wa btn--block off';
-      a.textContent = days.length ? 'حدّد كل الأيام أول' : 'اختار تاريخ الوصول والمغادرة أول';
-      a.setAttribute('href', '#planner');
+      a.textContent = txt;
+      a.setAttribute('href', href);
       a.setAttribute('aria-disabled', 'true');
-      return;
     }
+    if (!days.length) { off('اختار تاريخ الوصول والمغادرة أول', '#planner'); return; }
+    if (!allSet) { off('حدّد كل الأيام أول', '#planner'); return; }
+    if (!cls) { off('اختار الفئة أول', '#car'); return; }
+    if (!arrOk || !namesOk || !depOk) { off('كمّل تفاصيل الوصول والمغادرة', '#details'); return; }
+
     var L = ['*خطة الجولات*', 'من ' + dmy(days[0].date) + ' إلى ' + dmy(days[days.length - 1].date)];
+    if (days.length === 1) { L.push('(الوصول والمغادرة في نفس اليوم)'); }
     var count = 0;
     for (var j = 0; j < days.length; j++) {
       var dd = days[j];
       var line = '*' + dmy(dd.date) + '* — ' + labelOf(dd.type);
       if (needTour(dd.type)) {
-        var tv = dd.tour === 'suggest' ? 'اقترحوا عليّ' : (dd.tour || '');
-        line += '\nجولة: ' + (tv || 'لسا ما اناختارت');
+        line += '\nجولة: ' + (tourLabel(dd.tour) || 'لسا ما اناختارت');
         count++;
       }
       L.push(line);
     }
     if (count) { L.push('عدد أيام الجولات: ' + count); }
     if (ap) { L.push('المطار: ' + ap); }
-    if (pax) { L.push('عدد المسافرين: ' + pax); }
+    L.push('عدد المسافرين: ' + PAX);
     if (cls) { L.push('الفئة: ' + cls); }
     var carOut = (car && (!cls || !CARS_OF[cls] || CARS_OF[cls].indexOf(car) >= 0)) ? car : '';
     if (carOut) { L.push('السيارة: ' + carOut); }
+
+    var D = ['*تفاصيل الوصول*'];
+    D.push('رقم الرحلة: ' + val('aflight').toUpperCase());
+    D.push('الوصول: ' + dmy(val('adate')) + (val('atime') ? ' — ' + val('atime') : ''));
+    D.push('الفندق: ' + val('hotel'));
+    if (val('map')) { D.push('موقع الفندق: ' + val('map')); }
+    L.push(D.join('\n'));
+
+    var rows = [];
+    for (var r = 0; r < PAX; r++) {
+      var nm = (NAMES[r] || '').trim().toUpperCase();
+      var pp = (PPS[r] || '').trim().toUpperCase();
+      if (nm || pp) { rows.push('- ' + nm + (pp ? ' - ' + pp : '')); }
+    }
+    if (rows.length) { L.push('*المسافرون*\n' + rows.join('\n')); }
+
+    if (dep) {
+      var P = ['*تفاصيل المغادرة*'];
+      if (val('dflight')) { P.push('رحلة المغادرة: ' + val('dflight').toUpperCase()); }
+      P.push('المغادرة: ' + dmy(val('ddate')));
+      P.push('السيارة عند الفندق: ' + val('dpick'));
+      L.push(P.join('\n'));
+    }
+
     a.className = 'btn btn--wa btn--block';
     a.textContent = 'أرسل الخطة على واتساب';
     a.setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n\n')));
     a.removeAttribute('aria-disabled');
+
     var extra = document.querySelectorAll('a[data-wa-base]');
     for (var k = 0; k < extra.length; k++) {
       var base = extra[k].getAttribute('data-wa-base');
       var m = base;
       if (ap) { m += '\nالمطار: ' + ap; }
-      if (pax) { m += '\nعدد المسافرين: ' + pax; }
+      m += '\nعدد المسافرين: ' + PAX;
       if (cls) { m += '\nالفئة: ' + cls; }
       if (carOut) { m += '\nالسيارة: ' + carOut; }
       extra[k].setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m));
@@ -193,14 +298,24 @@
   }
 
   document.addEventListener('input', function (e) {
-    if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); }
+    if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); return; }
+    if (e.target.id === 'aflight' || e.target.id === 'adate' || e.target.id === 'atime' ||
+        e.target.id === 'hotel' || e.target.id === 'map' ||
+        e.target.id === 'dflight' || e.target.id === 'ddate' || e.target.id === 'dpick') { upd(); }
   });
   document.addEventListener('change', function (e) {
-    if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); }
+    if (e.target.id === 'from' || e.target.id === 'to') { buildDays(); return; }
+    if (e.target.id === 'adate' || e.target.id === 'ddate' || e.target.id === 'atime' || e.target.id === 'dpick') { upd(); }
   });
   document.addEventListener('click', function (e) {
     var f = e.target.closest ? e.target.closest('[data-fill]') : null;
     if (f) { e.preventDefault(); fillAll(f.getAttribute('data-fill')); return; }
+    var p = e.target.closest ? e.target.closest('[data-pax]') : null;
+    if (p) {
+      e.preventDefault();
+      PAX = Math.min(20, Math.max(1, PAX + parseInt(p.getAttribute('data-pax'), 10)));
+      paxFields(); upd(); return;
+    }
     var c = e.target.closest ? e.target.closest('[data-vehicle]') : null;
     if (c) {
       e.preventDefault();
@@ -226,6 +341,7 @@
     try { P = new URLSearchParams(window.location.search); } catch (e) { return; }
     ap = P.get('ap') || '';
     pax = P.get('pax') || '';
+    if (pax) { PAX = Math.min(20, Math.max(1, parseInt(pax, 10) || 1)); }
     if (P.get('cls')) { cls = P.get('cls'); }
     if (P.get('car')) { car = P.get('car'); }
     if (car && cls && CARS_OF[cls] && CARS_OF[cls].indexOf(car) < 0) { car = ''; }
@@ -247,5 +363,7 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', function () { carry(); buildDays(); reflectCar(); upd(); });
+  document.addEventListener('DOMContentLoaded', function () {
+    carry(); buildDays(); reflectCar(); paxFields(); upd();
+  });
 })();
