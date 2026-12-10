@@ -594,3 +594,4 @@ body{background:var(--page);color:var(--text)}
 .foot{background:var(--white);border-block-start:1px solid var(--rule-warm)}
 .proc__num{background:var(--page)}
 .sec--dark:has(.proc) .proc__num{background:var(--page)}
+@media (max-width:760px){.hero__inner{padding-block-end:calc(40px + 78px)}}

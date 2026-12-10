@@ -343,3 +343,4 @@ body{background:var(--page);color:#111417}
 .pr-tag{display:inline-block;margin-inline-start:6px;font-size:13px;font-weight:800;color:#0F7A40;background:#E6F2EA;border:1px solid #CFE6D8;border-radius:999px;padding:1px 8px;vertical-align:1px}
 .fprice__row b,.pr-tag{unicode-bidi:plaintext}
 #request,#fleet,#planner,#car{scroll-margin-top:96px}
+@media (max-width:760px){.hero__inner{padding-block-end:calc(40px + 82px)}}
