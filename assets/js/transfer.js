@@ -1,7 +1,17 @@
 /* Transfer request form. Builds a WhatsApp message; nothing is stored or posted anywhere. */
 (function () {
   var WA = '905392917965';
-  var S = {cls:'', car:'', kind:'', airport:'', pax:1, names:[''], pps:[''], big:0, small:0, stroller:0, wheel:0, tour:false, tourDays:1, tourInt:[]};
+  /* Prices from the owner, 11 Dec. Flip a flag here if he changes his mind. */
+  var PRICE = {
+    on: true,
+    base: {IST: 45, SAW: 50},          // per airport, central districts
+    central: ['فاتح','شيشلي','كاغيتهانة','تقسيم','كاراكوي','سركجي','سلطان أحمد'],
+    clsDelta: {'ستاندرد': 0, 'VIP': 10, 'VIP كامل': 10},
+    sprinter: 20,                       // its own +20
+    sprinterReplacesClass: true,        // false = stack it on the class delta
+    sameDirection: true                 // departure priced like arrival
+  };
+  var S = {area:'', cls:'', car:'', kind:'', airport:'', pax:1, names:[''], pps:[''], big:0, small:0, stroller:0, wheel:0, tour:false, tourDays:1, tourInt:[]};
   var AIR = {IST:'مطار إسطنبول', SAW:'مطار صبيحة', BJV:'مطار بودروم (ميلاس)', TZX:'مطار طرابزون', AYT:'مطار أنطاليا', NAV:'مطار كبادوكيا (نوشهير)', ASR:'مطار قيصري (كبادوكيا)'};
   var TOURV = {'tarihi yerler':'أماكن تاريخية','Boğaz turu':'رحلة البوسفور','Sapanca ve doğa':'صبنجة والطبيعة','Bursa':'بورصة','alışveriş':'تسوق','yemek':'أكل محلي','Adalar':'جزر الأميرات'};
 
@@ -11,6 +21,45 @@
   function part(t) {
     var h = parseInt(t.split(':')[0], 10);
     return (h >= 5 && h < 12) ? 'صباحًا' : (h >= 12 && h < 18) ? 'بعد الظهر' : (h >= 18 && h < 22) ? 'مساءً' : 'ليلًا';
+  }
+
+  function quote() {
+    if (!PRICE.on) { return null; }
+    var base = PRICE.base[S.airport];
+    if (!base) { return null; }
+    if (!S.area || PRICE.central.indexOf(S.area) < 0) { return null; }
+    var d = 0, dLabel = '';
+    var sprinter = S.car === 'Sprinter / Crafter';
+    if (sprinter) {
+      d = PRICE.sprinter; dLabel = 'Sprinter / Crafter';
+      if (!PRICE.sprinterReplacesClass) { d += (PRICE.clsDelta[S.cls] || 0); }
+    } else if (S.cls) {
+      d = PRICE.clsDelta[S.cls] || 0;
+      dLabel = 'فئة ' + S.cls;
+    }
+    return { base: base, delta: d, total: base + d, dLabel: dLabel };
+  }
+
+  function paintPrice() {
+    var box = $('priceBox'); if (!box) { return; }
+    var q = quote();
+    var airName = S.airport ? (AIR[S.airport] || S.airport) : '';
+    $('prBaseL').textContent = airName ? ('الأساس — ' + airName + (S.area ? ' / ' + S.area : '')) : 'الأساس';
+    if (q) {
+      $('prBase').textContent = q.base + '$';
+      $('prAddL').textContent = q.dLabel || 'بدون إضافة';
+      $('prAdd').textContent = q.delta ? ('+' + q.delta + '$') : '0$';
+      $('prTotal').textContent = q.total + '$';
+      $('priceHint').textContent = 'سعر تقديري لمرة واحدة' + (PRICE.sameDirection ? '، الرايح والجاي بنفس السعر' : '') + '. السعر النهائي منثبته على واتساب قبل الحجز.';
+    } else {
+      $('prBase').textContent = '—';
+      $('prAddL').textContent = 'الإضافة';
+      $('prAdd').textContent = '—';
+      $('prTotal').textContent = 'طلب عرض سعر';
+      $('priceHint').textContent = (S.airport && !PRICE.base[S.airport]) || (S.area && PRICE.central.indexOf(S.area) < 0)
+        ? 'هالمطار أو المنطقة سعره عند الطلب — منأكد لك على واتساب.'
+        : 'اختار المطار والمنطقة وبيطلع لك السعر.';
+    }
   }
 
   function reflectCat() {
@@ -24,6 +73,10 @@
     var opts = document.querySelectorAll('[data-cls]');
     for (var j = 0; j < opts.length; j++) {
       opts[j].classList.toggle('on', opts[j].getAttribute('data-cls') === S.cls);
+    }
+    var ar = document.querySelectorAll('[data-area]');
+    for (var a = 0; a < ar.length; a++) {
+      ar[a].classList.toggle('on', ar[a].getAttribute('data-area') === S.area);
     }
     var labels = document.querySelectorAll('[data-vehicle-label]');
     for (var k = 0; k < labels.length; k++) { labels[k].textContent = S.car || 'لم تُختر بعد'; }
@@ -99,12 +152,15 @@
       }
       L.push(t);
     }
+    var q = quote();
+    L.push(q ? ('السعر التقديري: ' + q.total + '$') : 'السعر: طلب عرض سعر');
     var ph = val('phone'); if (ph) { L.push('الهاتف: ' + ph); }
     var nt = val('notes'); if (nt) { L.push('ملاحظات: ' + nt); }
     return L.join('\n\n');
   }
 
   function upd() {
+    paintPrice();
     var dep = S.kind === 'dep';
     var date = val(dep ? 'ddate' : 'adate');
     var flight = val(dep ? 'dflight' : 'aflight');
@@ -113,7 +169,7 @@
     for (var i = 0; i < S.pax; i++) {
       if (!(S.names[i] || '').trim() || !(S.pps[i] || '').trim()) { namesOk = false; }
     }
-    var ready = !!(S.cls && S.kind && S.airport && namesOk && val('hotel') && date && (dep ? time : flight));
+    var ready = !!(S.cls && S.kind && S.airport && S.area && namesOk && val('hotel') && date && (dep ? time : flight));
     var a = $('send'); if (!a) { return; }
     if (ready) {
       var msg = build();
@@ -133,6 +189,8 @@
       var m = base;
       if (S.cls) { m += '\nالفئة: ' + S.cls; }
       if (S.car) { m += '\nالسيارة: ' + S.car; }
+      var qq = quote();
+      m += qq ? ('\nالسعر التقديري: ' + qq.total + '$') : '\nالسعر: طلب عرض سعر';
       extra[j].setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m));
     }
   }
@@ -141,6 +199,7 @@
     S.kind = k;
     reflectSeg('kindSeg', 'kind');
     if ($('apSec')) { $('apSec').hidden = !k; }
+    if ($('areaSec')) { $('areaSec').hidden = !k; }
     if ($('arrFields')) { $('arrFields').hidden = k !== 'arr'; }
     if ($('depFields')) { $('depFields').hidden = k !== 'dep'; }
     var th = $('tripHead');
@@ -182,6 +241,8 @@
     if (opt) { e.preventDefault(); S.cls = opt.getAttribute('data-cls'); reflectCat(); upd(); return; }
     var kv = t.closest ? t.closest('#kindSeg button') : null;
     if (kv) { e.preventDefault(); setKind(kv.getAttribute('data-v')); return; }
+    var arv = t.closest ? t.closest('#areaSeg button') : null;
+    if (arv) { e.preventDefault(); S.area = arv.getAttribute('data-area'); reflectCat(); upd(); return; }
     var av = t.closest ? t.closest('#airportSeg button') : null;
     if (av) { e.preventDefault(); S.airport = av.getAttribute('data-v'); reflectSeg('airportSeg', 'airport'); upd(); return; }
     if (t.id === 'cathintBtn') { e.preventDefault(); S.car = 'Sprinter / Crafter'; reflectCat(); upd(); return; }
