@@ -595,3 +595,17 @@ body{background:var(--page);color:var(--text)}
 .proc__num{background:var(--page)}
 .sec--dark:has(.proc) .proc__num{background:var(--page)}
 @media (max-width:760px){.hero__inner{padding-block-end:calc(40px + 78px)}}
+/* hero CTAs: two primary buttons, then a quiet row of service links */
+.hero__ctas{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.hero__ctas .btn{--btn-h:56px;flex:1 1 0;min-width:0;white-space:normal;text-align:center;justify-content:center;line-height:1.35}
+.hero__mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero__mini a{display:inline-flex;align-items:center;block-size:36px;padding-inline:14px;border-radius:999px;
+  font-size:.8125rem;font-weight:600;color:rgba(244,239,230,.9);border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.hero__mini a:hover{background:rgba(255,255,255,.14);color:#fff}
+.hero__mini .hero__wa{border-color:rgba(23,162,87,.5);color:#9BE8BB}
+@media (max-width:760px){
+  .hero__ctas{flex-direction:column;gap:10px}
+  .hero__ctas .btn{inline-size:100%;--btn-h:54px;font-size:.95rem}
+  .hero__mini a{block-size:34px;font-size:.78rem;padding-inline:12px}
+}
