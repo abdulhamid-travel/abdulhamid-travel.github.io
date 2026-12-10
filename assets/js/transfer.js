@@ -101,7 +101,7 @@
       var l1 = document.createElement('label'); l1.textContent = 'اسم المسافر ' + (i + 1) + ' (بالإنكليزي متل الجواز)';
       l1.setAttribute('for', 'nm' + i);
       var i1 = document.createElement('input'); i1.id = 'nm' + i; i1.className = 'ltr nm'; i1.value = S.names[i] || '';
-      var l2 = document.createElement('label'); l2.textContent = 'رقم جواز السفر ' + (i + 1);
+      var l2 = document.createElement('label'); l2.textContent = 'رقم جواز السفر ' + (i + 1) + ' *';
       l2.setAttribute('for', 'pp' + i);
       var i2 = document.createElement('input'); i2.id = 'pp' + i; i2.className = 'ltr pp'; i2.value = S.pps[i] || '';
       var l3 = document.createElement('label'); l3.textContent = 'الجنسية ' + (i + 1) + ' (اختياري)';
