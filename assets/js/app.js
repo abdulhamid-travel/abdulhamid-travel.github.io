@@ -96,7 +96,12 @@
       e.preventDefault();
       var d = new FormData(form);
       var picked = d.getAll('service').map(function (x) { return String(x).trim(); }).filter(Boolean);
-      if (picked.length && picked[picked.length - 1] === TRANSFER) {
+      if (!picked.length) {
+        var sel = $('select[name="service"]', form), st = sel && sel.closest ? sel.closest('.qs__step') : null;
+        if (sel && (!st || !st.hidden)) { sel.focus(); }
+        return;
+      }
+      if (picked[picked.length - 1] === TRANSFER) {
         track('quote_form_transfer_handoff', {});
         window.location.href = TRANSFER_HREF;
         return;
