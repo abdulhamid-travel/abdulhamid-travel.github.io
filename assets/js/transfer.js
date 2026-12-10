@@ -215,6 +215,14 @@
     var av = t.closest ? t.closest('#airportSeg button') : null;
     if (av) { e.preventDefault(); S.airport = av.getAttribute('data-v'); reflectSeg('airportSeg', 'airport'); upd(); return; }
     if (t.id === 'cathintBtn') { e.preventDefault(); S.cls = 'حجم كبير'; reflect(); upd(); return; }
+    var tc = t.closest ? t.closest('.fchip.tc') : null;
+    if (tc) {
+      e.preventDefault();
+      var tv = tc.getAttribute('data-t'), ti = S.tourInt.indexOf(tv);
+      if (ti >= 0) { S.tourInt.splice(ti, 1); } else { S.tourInt.push(tv); }
+      tc.classList.toggle('on', ti < 0);
+      upd(); return;
+    }
   });
 
   document.addEventListener('input', function (e) {
