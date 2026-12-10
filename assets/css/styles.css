@@ -609,3 +609,38 @@ body{background:var(--page);color:var(--text)}
   .hero__ctas .btn{inline-size:100%;--btn-h:54px;font-size:.95rem}
   .hero__mini a{block-size:34px;font-size:.78rem;padding-inline:12px}
 }
+
+/* v5 — quick service strip under the hero (replaces the old bento menu) */
+.svcstrip{background:var(--page);padding-block:20px 6px}
+.svcstrip__row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.svcstrip__row>li{display:flex}
+.svc{display:flex;align-items:center;gap:12px;padding:12px 16px;block-size:100%;inline-size:100%;border-radius:18px;background:var(--white);
+  border:1px solid var(--rule-warm);box-shadow:var(--sh-1);color:var(--text);font-weight:700;font-size:.9375rem;
+  transition:transform var(--t-2) var(--ease),box-shadow var(--t-2) var(--ease),border-color var(--t-2) var(--ease)}
+.svc:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:rgba(18,140,74,.42)}
+.svc__ic{inline-size:40px;block-size:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:#F1F7F3;border:1px solid #DCEBE1;color:var(--gold-600)}
+.svc__ic svg{inline-size:20px;block-size:20px;stroke-width:1.75}
+.svc__t{line-height:1.3}
+@media (max-width:1100px){.svcstrip__row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:761px){.hero__inner{padding-block-end:clamp(36px,5vw,84px)}}
+@media (max-width:760px){
+  .svcstrip{padding-block:14px 0}
+  .svcstrip__row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding-inline:var(--gutter);padding-block-end:2px;
+    margin-inline:calc(var(--gutter) * -1)}
+  .svcstrip__row::-webkit-scrollbar{display:none}
+  .svcstrip__row>li{flex:0 0 auto;scroll-snap-align:start}
+  .svc{padding:9px 13px;border-radius:14px;font-size:.8125rem;gap:9px}
+  .svc__ic{inline-size:34px;block-size:34px;border-radius:10px}
+  .svc__ic svg{inline-size:18px;block-size:18px}
+  /* shorter hero on phones so the strip is on the first screen */
+  .hero{min-height:auto}
+  .hero__inner{padding-block-start:calc(var(--header-h) + 14px);padding-block-end:22px}
+  .hero__pill{margin-bottom:14px;block-size:32px;font-size:.75rem;padding-inline:12px}
+  .hero .lead{margin-top:14px;font-size:.9375rem;line-height:1.7}
+  .hero__ctas{margin-top:18px;gap:8px}
+  .hero__ctas .btn{--btn-h:50px}
+  .hero__mini{margin-top:10px}
+  .hero__note{margin-top:12px;font-size:.8125rem}
+}

@@ -203,6 +203,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2a1 1 0 0 0-1 1.7l6.3 4.2-2.2 2.2-2.4-.5a.8.8 0 0 0-.8 1.3l2.2 2.2 2.2 2.2a.8.8 0 0 0 1.3-.8l-.5-2.4 2.2-2.2 4.2 6.3a1 1 0 0 0 1.7-1Z"/></symbol>
 <symbol id="i-tour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="12.5" height="11" rx="2.6"/><path d="M15 11.2l5.5-3v7.6L15 12.8Z"/></symbol>
 <symbol id="i-cabin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></symbol>
 <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14"/><path d="M4.5 17v-4l2-5h11l2 5v4"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/><path d="M6.5 13h11"/></symbol>
 <symbol id="i-hotel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8h13a4 4 0 0 1 4 4v4"/><path d="M3 14h17"/><path d="M3 18v2M20 18v2"/><circle cx="7.5" cy="7.5" r="1.8"/></symbol>
@@ -290,17 +291,26 @@
           <p class="lead">ترانسفير المطار، جولات وسيارة بسائق خاص، أكواخ وفلل سبانجا، وحجوزات فنادق وباقات — بمكان واحد، وتواصل مباشر معنا على واتساب.</p>
           <div class="btn-row hero__ctas">
             <a class="btn btn--gold" href="transfers.html#request" data-cta="hero_transfer"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>احجز توصيل المطار</span></a>
-            <a class="btn btn--wa" href="tours.html#planner" data-cta="hero_tours"><svg aria-hidden="true"><use href="#i-tour"/></svg><span>احجز جولاتك أو سيارتك مع سائق</span></a>
+            <a class="btn btn--wa" href="tours.html#planner" data-cta="hero_tours"><svg aria-hidden="true"><use href="#i-video"/></svg><span>احجز جولاتك أو سيارتك مع سائق</span></a>
           </div>
           <div class="hero__mini">
-            <a href="hotels.html" data-cta="hero_hotels">فنادق</a>
-            <a href="cabins.html" data-cta="hero_cabins">أكواخ</a>
-            <a href="packages.html" data-cta="hero_packages">باكيجات كاملة</a>
             <a class="hero__wa" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D9%81%D9%8A%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A7." target="_blank" rel="noopener" data-cta="hero_wa">أو كلّمنا على واتساب</a>
           </div>
           <p class="hero__note"><svg aria-hidden="true"><use href="#i-shield"/></svg>عرض سعر مكتوب قبل أي دفع — بدون التزام</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="svcstrip" id="services" aria-label="الخدمات">
+    <div class="container">
+      <ul class="svcstrip__row">
+        <li><a class="svc" href="transfers.html#request" data-cta="strip_transfer"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-plane"/></svg></span><span class="svc__t">توصيل المطار</span></a></li>
+        <li><a class="svc" href="tours.html#planner" data-cta="strip_tours"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-video"/></svg></span><span class="svc__t">جولات وسيارة بسائق</span></a></li>
+        <li><a class="svc" href="cabins.html" data-cta="strip_cabins"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-cabin"/></svg></span><span class="svc__t">أكواخ صبنجا</span></a></li>
+        <li><a class="svc" href="hotels.html" data-cta="strip_hotels"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-hotel"/></svg></span><span class="svc__t">فنادق</span></a></li>
+        <li><a class="svc" href="packages.html" data-cta="strip_packages"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><span class="svc__t">باكيجات كاملة</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -312,69 +322,6 @@
         <li class="trust__item"><svg aria-hidden="true"><use href="#i-plane"/></svg>متابعة رحلتك الجوية</li>
         <li class="trust__item"><svg aria-hidden="true"><use href="#i-wa"/></svg>ردّ سريع على واتساب</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="sec sec--ivory" id="services" aria-labelledby="services-title">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <p class="eyebrow">الخدمات</p>
-        <h2 class="h2" id="services-title">كل ما تحتاجه في تركيا، من جهة&nbsp;واحدة</h2>
-        <p class="lead">من هبوط الطائرة إلى آخر يوم في رحلتك: خدمة واحدة تنسّق الباقي، وتواصل واحد على واتساب.</p>
-      </div>
-      <div class="bento">
-        <article class="tile tile--photo tile--transfer" data-reveal>
-          <div class="tile__media"><img src="/assets/img/tile-transfer-900.jpg" width="900" height="675" alt="سيارة Vito سوداء تنتظر في مطار إسطنبول" loading="lazy" decoding="async"></div>
-          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-plane"/></svg></span>
-          <h3 class="tile__title">ترانسفير مطار IST و&nbsp;SAW</h3>
-          <p class="tile__desc">استقبال عند الوصول، متابعة لرحلتك الجوية، وسعر مكتوب قبل الحجز.</p>
-          <p class="tile__meta">عرض سعر خلال دقائق</p>
-          <a class="tile__link" href="transfers.html#request" data-cta="bento_transfer">احجز توصيل المطار<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="tile tile--photo tile--tours" data-reveal>
-          <div class="tile__media"><img src="/assets/img/tile-tours-1000.jpg" width="1000" height="500" alt="إسطنبول ليلاً من البوسفور" loading="lazy" decoding="async"></div>
-          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-tour"/></svg></span>
-          <h3 class="tile__title">جولات خاصة بسيارة وسائق</h3>
-          <p class="tile__desc">ثماني جولات في إسطنبول وما حولها، ببرنامج مرن وسيارة خاصة.</p>
-          <a class="tile__link" href="tours.html#planner" data-cta="bento_tours">احجز جولاتك أو سيارتك مع سائق<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="tile tile--photo tile--sapanca" data-reveal>
-          <div class="tile__media"><img src="/assets/img/tile-sapanca-760.jpg" width="760" height="1013" alt="كوخ خشبي بمسبح دافئ أمام بحيرة سبانجا عند الغروب" loading="lazy" decoding="async"></div>
-          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-pool"/></svg></span>
-          <h3 class="tile__title">أكواخ وفلل سبانجا</h3>
-          <p class="tile__desc">خصوصية ومسبح دافئ بإطلالة على البحيرة.</p>
-          <a class="tile__link" href="cabins.html" data-cta="bento_villas">اطلب تاريخك<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="tile tile--car" data-reveal>
-          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
-          <h3 class="tile__title">سيارة بسائق</h3>
-          <p class="tile__desc">Vito وVito VIP وSprinter، في أي مدينة.</p>
-          <a class="tile__link" href="cars.html" data-cta="bento_fleet">شوف المركبات<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="tile tile--hotels" data-reveal>
-          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-hotel"/></svg></span>
-          <h3 class="tile__title">حجوزات فنادق</h3>
-          <p class="tile__desc">نرشّح لك حسب الموقع والميزانية.</p>
-          <a class="tile__link" href="hotels.html" data-cta="bento_hotel">اسأل عن فندق<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-
-        <article class="tile tile--honeymoon" data-reveal>
-          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
-          <h3 class="tile__title">باقات شهر العسل</h3>
-          <p class="tile__desc">برنامج خاص يجمع الإقامة والجولات.</p>
-          <a class="tile__link" href="packages.html" data-cta="bento_packages">شوف الباقات<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-        <article class="tile tile--cta" data-reveal>
-          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></span>
-          <h3 class="tile__title">مو عارف من وين&nbsp;تبدأ؟</h3>
-          <p class="tile__desc">أرسل تفاصيل رحلتك، ونرتّب لك البرنامج كامل.</p>
-          <a class="tile__link" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D9%81%D9%8A%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A7." target="_blank" rel="noopener" data-cta="bento_quote">اطلب عرض سعر<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </article>
-      </div>
     </div>
   </section>
 
