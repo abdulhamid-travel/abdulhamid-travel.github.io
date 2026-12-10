@@ -2,13 +2,30 @@
    Nothing is stored or posted anywhere. */
 (function () {
   var WA = '905392917965';
-  var TOURS = ['المدينة القديمة','غلطة ودولمة بهجة','أورتاكوي وإميرغان','أيوب سلطان','الجانب الآسيوي','بورصة — يوم كامل','سبانجا — يوم كامل','يوم البحر — الأربعاء'];
+  /* [value printed in the message, long label shown in the picker] */
+  var TOURS = [
+    ['المدينة القديمة', ''],
+    ['غلطة ودولمة بهجة', ''],
+    ['أورتاكوي وإميرغان', ''],
+    ['أيوب سلطان', ''],
+    ['الجانب الآسيوي', ''],
+    ['بورصة — يوم كامل', ''],
+    ['سبانجا — يوم كامل', 'سبانجا — يوم كامل مع مبيت، أو يوم واحد ذهاب وعودة من اسطنبول أو من بورصة أو من أي مدينة هو مقيم فيها'],
+    ['سبانجا والعودة إلى اسطنبول', 'سبانجا والعودة إلى اسطنبول (أو إلى بورصة أو يلوا أو أبانت)، يعني من مدينة لعدة مدن إذا كان البرنامج متعدد المدن'],
+    ['يوم البحر — الأربعاء', '']
+  ];
+  var TOUR_LONG = {};
+  TOURS.forEach(function (t) { if (t[1]) { TOUR_LONG[t[0]] = t[1]; } });
+  /* Which cars belong to which class. A car that contradicts the class is never printed. */
+  var CARS_OF = {'ستاندرد': ['Standard Vito'], 'VIP': ['Vito VIP'], 'VIP كامل': ['Vito VIP'], 'حجم كبير': ['Sprinter / Crafter']};
+  var CLASS_OF_CAR = {'Standard Vito': 'ستاندرد', 'Sprinter / Crafter': 'حجم كبير'};
   var TYPES = [
     ['arr', 'استقبال فقط'],
     ['arr_tour', 'استقبال + جولة'],
     ['tour', 'جولة'],
     ['car', 'سيارة مع سائق طول اليوم'],
-    ['rest', 'راحة بدون شي']
+    ['rest', 'راحة بدون شي'],
+    ['dep', 'توديع فقط']
   ];
   var MAXD = 21;
   var days = [], cls = '', car = '', ap = '', pax = '';
@@ -63,11 +80,18 @@
     var tsel = document.createElement('select'); tsel.className = 'fsel dtsel';
     tsel.setAttribute('aria-label', 'الجولة في اليوم ' + (i + 1));
     tsel.innerHTML = '<option value="suggest">اقترحوا عليّ</option>' + TOURS.map(function (t) {
-      return '<option value="' + t + '">' + t + '</option>';
+      return '<option value="' + t[0] + '">' + t[0] + '</option>';
     }).join('');
     tsel.hidden = true;
-    tsel.addEventListener('change', function () { days[i].tour = tsel.value; upd(); });
-    w.appendChild(d); w.appendChild(sel); w.appendChild(tsel);
+    var desc = document.createElement('small'); desc.className = 'drow__desc'; desc.hidden = true;
+    tsel.addEventListener('change', function () {
+      days[i].tour = tsel.value;
+      var long = TOUR_LONG[tsel.value] || '';
+      desc.textContent = long;
+      desc.hidden = !long;
+      upd();
+    });
+    w.appendChild(d); w.appendChild(sel); w.appendChild(tsel); w.appendChild(desc);
     w._sel = sel; w._tsel = tsel;
     return w;
   }
@@ -78,6 +102,12 @@
     var on = needTour(days[i].type);
     w._tsel.hidden = !on;
     if (on && !days[i].tour) { days[i].tour = 'suggest'; w._tsel.value = 'suggest'; }
+    var ds = w.querySelector('.drow__desc');
+    if (ds) {
+      var long = on ? (TOUR_LONG[days[i].tour] || '') : '';
+      ds.textContent = long;
+      ds.hidden = !long;
+    }
   }
 
   function fillAll(type) {
@@ -133,14 +163,19 @@
     for (var j = 0; j < days.length; j++) {
       var dd = days[j];
       var line = '*' + dmy(dd.date) + '* — ' + labelOf(dd.type);
-      if (needTour(dd.type)) { line += '\nجولة: ' + (dd.tour === 'suggest' ? 'اقترحوا عليّ' : dd.tour); count++; }
+      if (needTour(dd.type)) {
+        var tv = dd.tour === 'suggest' ? 'اقترحوا عليّ' : (dd.tour || '');
+        line += '\nجولة: ' + (tv || 'لسا ما اناختارت');
+        count++;
+      }
       L.push(line);
     }
     if (count) { L.push('عدد أيام الجولات: ' + count); }
     if (ap) { L.push('المطار: ' + ap); }
     if (pax) { L.push('عدد المسافرين: ' + pax); }
     if (cls) { L.push('الفئة: ' + cls); }
-    if (car) { L.push('السيارة: ' + car); }
+    var carOut = (car && (!cls || !CARS_OF[cls] || CARS_OF[cls].indexOf(car) >= 0)) ? car : '';
+    if (carOut) { L.push('السيارة: ' + carOut); }
     a.className = 'btn btn--wa btn--block';
     a.textContent = 'أرسل الخطة على واتساب';
     a.setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n\n')));
@@ -152,7 +187,7 @@
       if (ap) { m += '\nالمطار: ' + ap; }
       if (pax) { m += '\nعدد المسافرين: ' + pax; }
       if (cls) { m += '\nالفئة: ' + cls; }
-      if (car) { m += '\nالسيارة: ' + car; }
+      if (carOut) { m += '\nالسيارة: ' + carOut; }
       extra[k].setAttribute('href', 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m));
     }
   }
@@ -171,12 +206,17 @@
       e.preventDefault();
       var v = c.getAttribute('data-vehicle');
       car = (car === v) ? '' : v;
+      if (car) {
+        if (CLASS_OF_CAR[car]) { cls = CLASS_OF_CAR[car]; }
+        else if (!cls || CARS_OF[cls].indexOf(car) < 0) { cls = 'VIP'; }
+      }
       reflectCar(); upd(); return;
     }
     var q = e.target.closest ? e.target.closest('[data-cls]') : null;
     if (q) {
       e.preventDefault();
       cls = q.getAttribute('data-cls');
+      if (car && CARS_OF[cls] && CARS_OF[cls].indexOf(car) < 0) { car = ''; }
       reflectCar(); upd();
     }
   });
@@ -188,6 +228,7 @@
     pax = P.get('pax') || '';
     if (P.get('cls')) { cls = P.get('cls'); }
     if (P.get('car')) { car = P.get('car'); }
+    if (car && cls && CARS_OF[cls] && CARS_OF[cls].indexOf(car) < 0) { car = ''; }
     if (P.get('from') && $('from')) { $('from').value = P.get('from'); }
     if (P.get('to') && $('to')) { $('to').value = P.get('to'); }
     var note = $('carryNote');
