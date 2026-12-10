@@ -221,7 +221,7 @@
           <label for="aflight">رقم الرحلة (مثال: TK 1234) <span class="req-star">*</span></label>
           <input class="ltr" id="aflight" autocomplete="off">
           <label for="adate">تاريخ الوصول <span class="req-star">*</span></label>
-          <input type="date" id="adate">
+          <input type="text" readonly class="dtext" id="adate" placeholder="اختار التاريخ" autocomplete="off">
           <label for="atime">ساعة الوصول (اختياري)</label>
           <input type="time" id="atime">
         </div>
@@ -234,7 +234,7 @@
           <label for="dflight">رقم الرحلة (اختياري)</label>
           <input class="ltr" id="dflight" placeholder="TK 1234" autocomplete="off">
           <label for="ddate">تاريخ المغادرة <span class="req-star">*</span></label>
-          <input type="date" id="ddate">
+          <input type="text" readonly class="dtext" id="ddate" placeholder="اختار التاريخ" autocomplete="off">
           <label for="dpick">الساعة اللي لازم تكون فيها السيارة عندكم <span class="req-star">*</span></label>
           <input type="time" id="dpick">
         </div>
@@ -320,6 +320,7 @@
 </nav>
 
 <script src="assets/app.js" defer></script>
+<script src="assets/js/datepick.js" defer></script>
 <script src="assets/js/transfer.js" defer></script>
 </body>
 </html>
