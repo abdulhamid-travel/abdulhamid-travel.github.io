@@ -181,6 +181,11 @@
     sum.textContent = summary();
   }
 
+  var results = document.getElementById('hotelResults');
+  if (results) {
+    results.innerHTML = '<p class="cresults__note">ما عنا لائحة فنادق معروضة على الموقع — بنرشح لك 2-3 فنادق حسب تاريخك وميزانيتك، وبنبعتلك الأسعار والتوفر مكتوبة على واتساب.</p>';
+  }
+
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   update();
 })();

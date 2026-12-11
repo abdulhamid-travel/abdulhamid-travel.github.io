@@ -1,7 +1,7 @@
 /* أكواخ تركيا — search panel.
-   There is no cabin inventory wired into this page yet, so the panel collects the
-   request and hands it to WhatsApp as one message. When an inventory file exists it
-   only has to be filtered here before the handoff. */
+   Filters assets/data/cabins.json (292 rows, alias names only, no prices) and hands
+   the request to WhatsApp. Region chips are built from the data so the list always
+   matches the inventory. */
 (function () {
   var WA = 'https://wa.me/905392917965?text=';
   var form = document.getElementById('cabinSearch');
@@ -31,6 +31,22 @@
 
   /* ---------- region ---------- */
   var regionSeg = document.getElementById('regionSeg');
+
+  function buildRegions() {
+    if (!DATA || !regionSeg) { return; }
+    var counts = {}, order = [];
+    DATA.forEach(function (r) {
+      if (!r.ar) { return; }
+      if (!counts[r.ar]) { counts[r.ar] = 0; order.push(r.ar); }
+      counts[r.ar]++;
+    });
+    order.sort(function (a, b) { return counts[b] - counts[a]; });
+    var html = '<button type="button" class="fchip' + (state.region === 'كل المناطق' ? ' on' : '') + '" data-region="كل المناطق">كل المناطق</button>';
+    order.forEach(function (name) {
+      html += '<button type="button" class="fchip' + (state.region === name ? ' on' : '') + '" data-region="' + name + '">' + name + '</button>';
+    });
+    regionSeg.innerHTML = html;
+  }
   regionSeg.addEventListener('click', function (e) {
     var b = e.target.closest('[data-region]');
     if (!b) { return; }
@@ -115,7 +131,7 @@
   });
 
   /* ---------- selects / price ---------- */
-  ['fBeds', 'fBaths', 'fSort'].forEach(function (id) {
+  ['fBeds', 'fSort'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) { el.addEventListener('input', update); el.addEventListener('change', update); }
   });
@@ -145,9 +161,8 @@
     }
     L.push(kidsLine);
     if (state.feats.length) { L.push('المواصفات: ' + state.feats.join('، ')); }
-    var beds = document.getElementById('fBeds'), baths = document.getElementById('fBaths');
+    var beds = document.getElementById('fBeds');
     if (beds.value) { L.push('غرف النوم: ' + beds.options[beds.selectedIndex].text); }
-    if (baths.value) { L.push('الحمامات: ' + baths.options[baths.selectedIndex].text); }
     L.push('الترتيب: ' + document.getElementById('fSort').value);
     return L.join('\n');
   }
@@ -172,9 +187,8 @@
   }
 
   /* ---------- inventory ---------- */
-  var REGION_ALIAS = { 'كل المناطق': 'سبانجا', 'سبانجا': 'سبانجا' };
-
   function rowMatches(r) {
+    if (state.region !== 'كل المناطق' && r.ar !== state.region) { return false; }
     if (state.feats.indexOf('مسبح خاص') > -1 && r.pl !== 1) { return false; }
     if (state.feats.indexOf('جاكوزي') > -1 && r.jc !== 1) { return false; }
     if (state.feats.indexOf('إطلالة بحيرة') > -1 && !r.lk) { return false; }
@@ -197,7 +211,8 @@
     if (r.bd !== undefined) {
       L.push(r.bd === 1 ? 'غرفة نوم' : (r.bd === 2 ? 'غرفتا نوم' : (r.bd <= 10 ? r.bd + ' غرف نوم' : r.bd + ' غرفة')));
     }
-    L.push(r.pl ? 'مسبح خاص' : 'بدون مسبح');
+    if (r.pl === 1) { L.push('مسبح خاص'); }
+    else if (r.pl === 0) { L.push('بدون مسبح'); }
     if (r.jc) { L.push('جاكوزي'); }
     if (r.lk === 2) { L.push('على ساحل البحيرة'); }
     else if (r.lk === 1) { L.push('إطلالة بحيرة'); }
@@ -226,7 +241,7 @@
   function render() {
     if (!results) { return; }
     if (!DATA) { results.innerHTML = ''; return; }
-    if (!REGION_ALIAS[state.region]) {
+    if (state.region !== 'كل المناطق' && !DATA.some(function (r) { return r.ar === state.region; })) {
       results.innerHTML = '<div class="cresults__alt"><b>أكواخ ' + state.region + ' منجهزها لك على واتساب</b>' +
         '<p>ما عنا لائحة جاهزة لهذه المنطقة على الموقع — بنختارها لك واحدة واحدة حسب تاريخك، وبنرد عليك بالمتوفر مع الصور والسعر.</p></div>';
       return;
@@ -237,14 +252,10 @@
         '<p>خفّف فلتر أو ابعث طلبك على واتساب وبنرشح لك الأقرب لطلبك.</p></div>';
       return;
     }
-    var extra = [];
-    if (state.feats.indexOf('مسبح مدفأ') > -1 || state.feats.indexOf('مدفأة') > -1) {
-      extra.push('المسبح المدفأ والمدفأة منأكدهم لك على واتساب لكل خيار قبل الحجز.');
-    }
-    var where = state.region === 'كل المناطق' ? 'بسبانجا والمنطقة' : 'بـ' + state.region + ' والمنطقة';
+    var where = state.region === 'كل المناطق' ? 'في كل المناطق' : 'بـ' + state.region;
     var html = '<div class="cresults__head"><b>' + list.length + ' كوخ وفيلا ' + where + '</b>' +
       '<span>الأسعار والصور والمواعيد المتاحة منأكدها لك على واتساب.</span></div>' +
-      (extra.length ? '<p class="cresults__note">' + extra.join(' ') + '</p>' : '');
+      '<p class="cresults__note">المسبح المدفأ والمدفأة وعدد الحمامات منأكدهم لك على واتساب مع كل خيار.</p>';
     html += '<div class="cresults__grid">' + list.slice(0, shown || 9).map(card).join('') + '</div>';
     if (list.length > (shown || 9)) {
       html += '<div class="cresults__more"><button type="button" class="btn btn--outline" id="cMore">شوف المزيد (' + (list.length - (shown || 9)) + ')</button></div>';
@@ -258,7 +269,7 @@
     if (!window.fetch) { return; }
     fetch('assets/data/cabins.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.length) { DATA = d; shown = 9; render(); } })
+      .then(function (d) { if (d && d.length) { DATA = d; shown = 9; buildRegions(); render(); } })
       .catch(function () { });
   }
 
