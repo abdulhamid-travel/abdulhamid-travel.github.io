@@ -136,6 +136,50 @@
     return L;
   }
 
+  /* The passport block. It lives in the page only; the guest copies it and pastes it into the
+     WhatsApp chat after the message opens. Nothing sensitive is ever put in the wa.me link. */
+  function ppText() {
+    var rows = [];
+    for (var i = 0; i < S.pax; i++) {
+      var n = (S.names[i] || '').trim().toUpperCase();
+      var p = (S.pps[i] || '').trim().toUpperCase();
+      var t3 = (S.nats[i] || '').trim().toUpperCase();
+      if (n || p) { rows.push((i + 1) + ') ' + n + (p ? ' - ' + p : '') + (t3 ? ' - ' + t3 : '')); }
+    }
+    return '*بيانات الجوازات*\n' + rows.join('\n');
+  }
+
+  function paintPP() {
+    var box = $('ppPanel'), pre = $('ppPanelText');
+    if (!box || !pre || box.hidden) { return; }
+    pre.textContent = ppText();
+  }
+
+  function openPP() {
+    var box = $('ppPanel'), pre = $('ppPanelText');
+    if (!box || !pre) { return; }
+    pre.textContent = ppText();
+    box.hidden = false;
+    if (box.scrollIntoView) { box.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+  }
+
+  function copyPP() {
+    var pre = $('ppPanelText'), ok = $('ppPanelOk');
+    if (!pre) { return; }
+    var txt = ppText();
+    pre.textContent = txt;
+    function done() { if (ok) { ok.hidden = false; } }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = window.getSelection();
+      if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  }
+
   function build() {
     var hotel = val('hotel');
     var L = [];
@@ -146,12 +190,13 @@
       if (S.addDep) { L = L.concat(legLines('dep', val('ddate'), val('dpick'), val('dflight'), hotel)); }
     }
     if (S.cls) { L.push('*' + (CLS_TR[S.cls] || S.cls) + '*'); }
+    /* Travellers by name only. Passport numbers never enter the link: the guest copies
+       the block below and pastes it into the chat himself. */
     var rows = [];
     for (var i = 0; i < S.pax; i++) {
       var n = (S.names[i] || '').trim().toUpperCase();
-      var p = (S.pps[i] || '').trim().toUpperCase();
       var t3 = (S.nats[i] || '').trim().toUpperCase();
-      if (n || p) { rows.push('- ' + n + (p ? ' - ' + p : '') + (t3 ? ' - ' + t3 : '')); }
+      if (n) { rows.push('- ' + n + (t3 ? ' - ' + t3 : '')); }
     }
     if (rows.length) { L.push(rows.join('\n')); }
     var bags = [];
@@ -166,6 +211,7 @@
     var tail = [];
     var q = quote();
     tail.push(q ? ('السعر التقديري: ' + q.total + '$') : 'السعر: طلب عرض سعر');
+    tail.push('بيانات الجوازات: منبعتلك ياها هون بالشات من بعد هالرسالة.');
     var ph = val('phone'); if (ph) { tail.push('الهاتف: ' + ph); }
     var nt = val('notes'); if (nt) { tail.push('ملاحظات: ' + nt); }
     return out + '\n\n' + tail.join('\n');
@@ -188,6 +234,7 @@
   }
 
   function upd() {
+    paintPP();
     paintPrice();
     paintArrival();
     var dep = S.kind === 'dep';
@@ -344,6 +391,14 @@
   document.addEventListener('DOMContentLoaded', function () {
     var steps = document.querySelectorAll('[data-step]');
     for (var i = 0; i < steps.length; i++) { stepper(steps[i]); }
+    var sb = $('send');
+    if (sb) {
+      sb.addEventListener('click', function () {
+        if (sb.getAttribute('aria-disabled') !== 'true') { openPP(); }
+      });
+    }
+    var cb = $('ppPanelCopy');
+    if (cb) { cb.addEventListener('click', copyPP); }
     paxFields(); reflect(); reflectSeg('kindSeg', 'kind'); reflectSeg('airportSeg', 'airport'); syncDates(); upd();
   });
 })();

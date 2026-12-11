@@ -265,7 +265,52 @@
     return last === 'dep' || last === 'tour_dep';
   }
 
+  /* The passport block. It lives in the page only; the guest copies it and pastes it into the
+     WhatsApp chat after the message opens. Nothing sensitive is ever put in the wa.me link. */
+  function ppText() {
+    var rows = [];
+    for (var i = 0; i < PAX; i++) {
+      var n = (NAMES[i] || '').trim().toUpperCase();
+      var p = (PPS[i] || '').trim().toUpperCase();
+      var t3 = (NATS[i] || '').trim().toUpperCase();
+      if (n || p) { rows.push((i + 1) + ') ' + n + (p ? ' - ' + p : '') + (t3 ? ' - ' + t3 : '')); }
+    }
+    return '*بيانات الجوازات*\n' + rows.join('\n');
+  }
+
+  function paintPP() {
+    var box = $('ppPanel'), pre = $('ppPanelText');
+    if (!box || !pre || box.hidden) { return; }
+    pre.textContent = ppText();
+  }
+
+  function openPP() {
+    var box = $('ppPanel'), pre = $('ppPanelText');
+    if (!box || !pre) { return; }
+    pre.textContent = ppText();
+    box.hidden = false;
+    if (box.scrollIntoView) { box.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+  }
+
+  function copyPP() {
+    var pre = $('ppPanelText'), ok = $('ppPanelOk');
+    if (!pre) { return; }
+    var txt = ppText();
+    pre.textContent = txt;
+    function done() { if (ok) { ok.hidden = false; } }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var sel = window.getSelection();
+      if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  }
+
   function upd() {
+    paintPP();
     var a = $('send'); if (!a) { return; }
     var dep = depNeeded();
     if ($('depSec')) { $('depSec').hidden = !dep; }
@@ -312,12 +357,13 @@
     var D = [legLines('arr', val('adate'), val('atime'), val('aflight'), hotel)];
     if (dep) { D.push(legLines('dep', val('ddate'), val('dpick'), val('dflight'), hotel)); }
     if (cls) { D.push('*' + (CLS_TR[cls] || cls) + '*'); }
+    /* Travellers by name only. Passport numbers never enter the link: the guest copies the
+       block below and pastes it into the chat himself. */
     var rows = [];
     for (var r = 0; r < PAX; r++) {
       var nm = (NAMES[r] || '').trim().toUpperCase();
-      var pp = (PPS[r] || '').trim().toUpperCase();
       var nt = (NATS[r] || '').trim().toUpperCase();
-      if (nm || pp) { rows.push('- ' + nm + (pp ? ' - ' + pp : '') + (nt ? ' - ' + nt : '')); }
+      if (nm) { rows.push('- ' + nm + (nt ? ' - ' + nt : '')); }
     }
     if (rows.length) { D.push(rows.join('\n')); }
     var bags = [];
@@ -328,7 +374,7 @@
     if (bags.length) { D.push(bags.join(' ')); }
     if (val('map')) { D.push('موقع الفندق: ' + val('map')); }
     D.push('*Tahsilat :*');
-    var tail = ['السعر: طلب عرض سعر'];
+    var tail = ['السعر: طلب عرض سعر', 'بيانات الجوازات: منبعتلك ياها هون بالشات من بعد هالرسالة.'];
     if (val('phone')) { tail.push('الهاتف: ' + val('phone')); }
     if (val('notes')) { tail.push('ملاحظات: ' + val('notes')); }
 
@@ -419,6 +465,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    var sb = $('send');
+    if (sb) {
+      sb.addEventListener('click', function () {
+        if (sb.getAttribute('aria-disabled') !== 'true') { openPP(); }
+      });
+    }
+    var cb = $('ppPanelCopy');
+    if (cb) { cb.addEventListener('click', copyPP); }
     carry(); clampDates(); syncDates(); buildDays(); syncDates(); reflectCar(); reflectAp(); paxFields(); upd();
   });
 })();

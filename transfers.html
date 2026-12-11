@@ -280,7 +280,7 @@
           <div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="pax">1</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div>
         </div>
         <div id="paxBox" class="fpax"></div>
-        <p class="fhint">اسم كل مسافر ورقم جوازه مطلوبين للحجز فقط، وما ينحفظوا على الموقع.</p>
+        <p class="fhint">اسم كل مسافر ورقم جوازه مطلوبين للحجز فقط. ما بينحفظوا على الموقع، ورقم الجواز ما بينحط بالرابط — بتنسخه وبتعتا بالشات.</p>
       </div>
 
       <div class="fsec">
@@ -348,7 +348,16 @@
       </div>
 
       <a id="send" class="btn btn--wa btn--block off" href="#request" aria-disabled="true" target="_blank" rel="noopener">كمّل الحقول المطلوبة أول</a>
-      <p class="ffoot">بياناتك ما بتنحفظ بأي موقع. بتروح بس بالرسالة اللي بترسلها لعبد الحميد على واتساب.</p>
+      <div class="ppsend" id="ppPanel" hidden>
+        <b class="ppsend__t">بيانات الجوازات — بتنبع بالشات، مش بالموقع</b>
+        <p class="ppsend__h">أرقام الجوازات ما بتنحط بالرابط ولا بتنحفظ على الموقع. اضغط "انسخ بيانات الجوازات" وابعتا بنفس محادثة الواتساب اللي انفتحت.</p>
+        <pre class="ppsend__v" id="ppPanelText" dir="ltr"></pre>
+        <div class="ppsend__row">
+          <button type="button" class="btn btn--outline btn--sm" id="ppPanelCopy">انسخ بيانات الجوازات</button>
+          <span class="ppsend__ok" id="ppPanelOk" hidden>انتسخت — ابعتا بالشات</span>
+        </div>
+      </div>
+      <p class="ffoot">بياناتك ما بتنحفظ بأي موقع. الطلب بتروح بالرسالة اللي بترسلها لعبد الحميد على واتساب، وأرقام الجوازات انت اللي بتبعتا بالشات.</p>
     </div>
   </div>
 </section>

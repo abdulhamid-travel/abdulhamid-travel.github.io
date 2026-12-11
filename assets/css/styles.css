@@ -716,3 +716,11 @@ body{background:var(--page);color:var(--text)}
 .chip:hover{background:#EAF4EE;border-color:#128C4A;color:#0F7A40}
 .trow{transition:background-color .18s ease,box-shadow .18s ease}
 .trow:hover{background:#FBF8F2;box-shadow:0 1px 2px rgba(72,58,40,.06),0 12px 26px -18px rgba(72,58,40,.28)}
+
+/* passport block: the guest copies this into the chat; the numbers never enter the link */
+.ppsend{margin:14px 0 0;padding:14px 16px;border:1px dashed #D8D1C6;border-radius:14px;background:#fff}
+.ppsend__t{display:block;margin:0 0 6px;font-size:15px;color:#11172A}
+.ppsend__h{margin:0 0 10px;font-size:13.5px;line-height:1.65;color:#5A6277}
+.ppsend__v{margin:0 0 10px;padding:10px 12px;border:1px solid #ECE3D1;border-radius:10px;background:#FBF8F2;color:#11172A;font:13px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+.ppsend__row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ppsend__ok{font-size:13px;font-weight:600;color:#128C4A}
