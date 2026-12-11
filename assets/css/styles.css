@@ -699,7 +699,7 @@ body{background:var(--page);color:var(--text)}
 }
 
 /* photo tiles that have no photo yet: warm card, icon, label */
-.ptile--ph{background:linear-gradient(160deg,#F4F8F4 0%,#EAF2EC 100%);border:1px solid #DCE7DE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.ptile--ph{background:linear-gradient(160deg,#F4F8F4 0%,#EAF2EC 100%);border:1px solid #DCE7DE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;aspect-ratio:auto;min-block-size:150px;padding-block:20px}
 .ptile--ph .ptile__ico{inline-size:44px;block-size:44px;border-radius:12px;background:#fff;border:1px solid #DCE7DE;display:grid;place-items:center;color:var(--green-700,#128C4A)}
 .ptile--ph .ptile__ico svg{inline-size:22px;block-size:22px}
 .ptile--ph .ptile__label{position:static;background:none;color:var(--text);font-size:1rem;padding:0}
@@ -707,3 +707,12 @@ body{background:var(--page);color:var(--text)}
 .foot .brand,.foot .brand__name{color:var(--text)}
 .foot .brand__sub{color:var(--gold-700)}
 .foot .brand__mark{color:#fff}
+/* secondary layer tap targets: 44px minimum (home page shares this sheet) */
+.brand{min-block-size:44px}
+.hero__wa{min-block-size:44px;display:inline-flex;align-items:center}
+.foot a{min-block-size:44px;display:inline-flex;align-items:center}
+.crumbs a{min-block-size:44px;display:inline-flex;align-items:center}
+.chip{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.chip:hover{background:#EAF4EE;border-color:#128C4A;color:#0F7A40}
+.trow{transition:background-color .18s ease,box-shadow .18s ease}
+.trow:hover{background:#FBF8F2;box-shadow:0 1px 2px rgba(72,58,40,.06),0 12px 26px -18px rgba(72,58,40,.28)}

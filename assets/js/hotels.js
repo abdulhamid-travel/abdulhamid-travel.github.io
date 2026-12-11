@@ -146,7 +146,7 @@
   }
 
   function message() {
-    var L = ['مرحبًا، بدي حجز فندق.'];
+    var L = ['مرحبًا، بدي أحجز فندق.'];
     L.push('الوجهة: ' + (state.dest || 'ما حددت — بترشح لي'));
     if (ci.value && co.value) {
       L.push('الدخول: ' + fmt(ci.value) + ' — الخروج: ' + fmt(co.value) + ' (' + nights() + ' ليالٍ)');
