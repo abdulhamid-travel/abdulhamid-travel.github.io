@@ -606,7 +606,7 @@ body{background:var(--page);color:var(--text)}
 .hero__mini .hero__wa{border-color:rgba(23,162,87,.5);color:#9BE8BB}
 @media (max-width:760px){
   .hero__ctas{flex-direction:column;gap:10px}
-  .hero__ctas .btn{inline-size:100%;--btn-h:54px;font-size:.95rem}
+  .hero__ctas .btn{inline-size:100%;flex:0 0 auto;--btn-h:54px;font-size:.95rem}
   .hero__mini a{block-size:34px;font-size:.78rem;padding-inline:12px}
 }
 
@@ -686,4 +686,14 @@ body{background:var(--page);color:var(--text)}
 @media (min-width:1000px){
   .ptiles__grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
   .ptile{aspect-ratio:3/4;border-radius:20px}
+}
+
+/* phones: the header holds the brand, the WhatsApp button and the burger in 390px.
+   The bottom bar already carries WhatsApp and call, so drop the header copy instead of
+   letting the burger slide off the edge. */
+@media (max-width:430px){
+  .site-header .container{padding-inline:14px;gap:8px}
+  .header-actions{margin-inline-end:0;gap:8px}
+  .header-actions .btn--wa{display:none}
+  .brand__name{font-size:.95rem}
 }

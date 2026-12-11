@@ -136,3 +136,16 @@ body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-in
 
 /* keep in-page jumps clear of the sticky header */
 section[id],div[id],.cresults,.cresults__head,.plan-days{scroll-margin-top:calc(var(--header-h) + 18px)}
+
+/* touch targets: the counters and the footer links were under the 44px comfort line */
+.fsbtn{inline-size:38px;block-size:38px;font-size:19px}
+@media (max-width:760px){
+  .fsbtn{inline-size:42px;block-size:42px}
+  .foot a{padding-block:5px;display:inline-block}
+  .foot li{margin-block:2px}
+}
+
+@media (max-width:760px){
+  .foot a{padding-block:9px}
+  .foot li{margin-block:0}
+}
