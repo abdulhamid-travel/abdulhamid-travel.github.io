@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://abdulhamid-travel.github.io/sitemap.xml
+
+# Pages carry noindex,nofollow: nothing is indexed yet.

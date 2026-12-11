@@ -134,7 +134,7 @@
   });
 
   /* ---------- selects / price ---------- */
-  ['fBeds', 'fBaths', 'fSort'].forEach(function (id) {
+  ['fBeds', 'fSort'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) { el.addEventListener('input', update); el.addEventListener('change', update); }
   });
@@ -164,9 +164,8 @@
     }
     L.push(kidsLine);
     if (state.feats.length) { L.push('المواصفات: ' + state.feats.join('، ')); }
-    var beds = document.getElementById('fBeds'), baths = document.getElementById('fBaths');
+    var beds = document.getElementById('fBeds');
     if (beds.value) { L.push('غرف النوم: ' + beds.options[beds.selectedIndex].text); }
-    if (baths && baths.value) { L.push('الحمامات: ' + baths.options[baths.selectedIndex].text); }
     L.push('الترتيب: ' + document.getElementById('fSort').value);
     return L.join('\n');
   }
@@ -203,9 +202,8 @@
 
   function sortRows(a, b) {
     var s = document.getElementById('fSort').value;
-    if (s === 'الأكثر تقييمات') { return (b.gn || 0) - (a.gn || 0); }
-    if (s === 'الأكثر غرفًا') { return (b.bd || 0) - (a.bd || 0); }
-    return (b.g || 0) - (a.g || 0) || (b.gn || 0) - (a.gn || 0);
+    if (s === 'الأقل غرفًا') { return (a.bd || 99) - (b.bd || 99); }
+    return (b.bd || 0) - (a.bd || 0);
   }
 
   function areaOf(r) { return r.ar; }
@@ -228,14 +226,11 @@
     if (ci.value && co.value) { msg += '\nالدخول: ' + fmt(ci.value) + ' — الخروج: ' + fmt(co.value); }
     msg += '\nالأشخاص: ' + state.adults;
     if (state.kids > 0) { msg += ' — الأطفال: ' + state.kids; }
-    var rate = r.g ? '<div class="ccard__rate"><svg aria-hidden="true"><use href="#i-star"/></svg><b>' + r.g.toFixed(1) + '</b>' +
-      (r.gn ? '<small>' + r.gn + ' تقييم</small>' : '') + '</div>' : '<div class="ccard__rate ccard__rate--none">التقييم عند الطلب</div>';
     var ph = r.ph
       ? '<div class="ccard__ph"><img src="assets/img/' + r.ph + '" alt="' + r.a + ' — ' + areaOf(r) + '" loading="lazy" decoding="async"></div>'
       : '<div class="ccard__ph ccard__ph--none"><span>الصور على واتساب</span></div>';
     return '<article class="ccard">' + ph +
       '<div class="ccard__head"><b>' + r.a + '</b><span>' + areaOf(r) + '</span></div>' +
-      rate +
       '<ul class="ccard__specs">' + specs(r).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
       '<a class="btn btn--wa btn--sm btn--block" href="' + WA + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' +
       '<svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب تفاصيل ' + r.a + '</a>' +
@@ -257,11 +252,9 @@
       return;
     }
     var where = state.region === 'كل المناطق' ? 'في كل المناطق' : 'في ' + state.region;
-    var soft = state.feats.filter(function (f) { return f === 'مسبح مدفأ' || f === 'مدفأة'; });
-    var note = 'المسبح المدفأ والمدفأة وعدد الحمامات ما عندنا تأكيد لكل كوخ بالبيانات — منأكدهم لك على واتساب مع كل خيار.';
-    if (soft.length) { note = soft.join(' و') + ' — منأكدها لك على واتساب مع كل خيار، وما منقدر نضمنها لكل كوخ.'; }
+    var note = 'المسبح المدفأ والمدفأة وعدد الحمامات ما عندنا تأكيد لكل كوخ — منأكدهم لك على واتساب مع كل خيار.';
     var html = '<div class="cresults__head"><b>' + list.length + ' كوخ وفيلا ' + where + '</b>' +
-      '<span>الأسعار والصور والمواعيد المتاحة منأكدها لك على واتساب.</span></div>' +
+      '<span>الأسعار والصور والمواعيد المتاحة نؤكدها لك على واتساب.</span></div>' +
       '<p class="cresults__note">' + note + '</p>';
     html += '<div class="cresults__grid">' + list.slice(0, shown || 9).map(card).join('') + '</div>';
     if (list.length > (shown || 9)) {

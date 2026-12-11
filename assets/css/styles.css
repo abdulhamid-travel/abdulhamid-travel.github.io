@@ -697,3 +697,9 @@ body{background:var(--page);color:var(--text)}
   .header-actions .btn--wa{display:none}
   .brand__name{font-size:.95rem}
 }
+
+/* photo tiles that have no photo yet: warm card, icon, label */
+.ptile--ph{background:linear-gradient(160deg,#F4F8F4 0%,#EAF2EC 100%);border:1px solid #DCE7DE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.ptile--ph .ptile__ico{inline-size:44px;block-size:44px;border-radius:12px;background:#fff;border:1px solid #DCE7DE;display:grid;place-items:center;color:var(--green-700,#128C4A)}
+.ptile--ph .ptile__ico svg{inline-size:22px;block-size:22px}
+.ptile--ph .ptile__label{position:static;background:none;color:var(--text);font-size:1rem;padding:0}
