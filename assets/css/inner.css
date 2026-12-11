@@ -152,7 +152,8 @@ section[id],div[id],.cresults,.cresults__head,.plan-days{scroll-margin-top:calc(
 
 /* inner pages: one light header, no dark glass over white content */
 body.inner .site-header{background:rgba(250,247,242,.97);backdrop-filter:saturate(140%) blur(10px);border-block-end:1px solid var(--rule-warm)}
-body.inner .site-header .brand{color:var(--text)}
+body.inner .site-header .brand,body.inner .site-header .brand__name{color:var(--text)}
+.foot .brand__name{color:var(--text)}
 body.inner .site-header .brand__sub{color:var(--gold-700)}
 body.inner .site-header .nav a{color:#454C52}
 body.inner .site-header .nav a:hover,body.inner .site-header .nav a[aria-current="page"]{color:var(--text);background:rgba(18,140,74,.09)}
