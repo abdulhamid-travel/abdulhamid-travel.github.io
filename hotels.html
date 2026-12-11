@@ -100,6 +100,71 @@
     <p>نرشح لك الفندق حسب الموقع والميزانية، ونرسل عرضًا مكتوبًا بنوع الغرفة والفطور والضرائب وشروط الإلغاء — قبل أي دفعة.</p>
   </div>
 </section>
+<section class="section csearch-wrap" id="search">
+  <div class="container">
+    <form class="req csearch reveal" id="hotelSearch" novalidate>
+      <div class="fsec">
+        <h3 class="fsec__t">الوجهة</h3>
+        <div class="cbox" id="destBox">
+          <input type="text" id="destInput" role="combobox" aria-expanded="false" aria-controls="destList" aria-autocomplete="list" placeholder="اكتب اسم المدينة أو المنطقة" autocomplete="off">
+          <div class="cbox__list" id="destList" role="listbox" aria-label="الوجهات">
+            <div class="cbox__grp">إسطنبول</div>
+            <button type="button" class="cbox__opt" role="option" data-dest="كل إسطنبول">كل إسطنبول</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="سلطان أحمد، إسطنبول">سلطان أحمد</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="تقسيم، إسطنبول">تقسيم</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="بيوغلو، إسطنبول">بيوغلو</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="شيشلي، إسطنبول">شيشلي</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="نيشانتشي، إسطنبول">نيشانتشي</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="بشكتاش، إسطنبول">بشكتاش</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="أورتاكوي، إسطنبول">أورتاكوي</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="الجانب الآسيوي، إسطنبول">الجانب الآسيوي (أوسكودار وكاديكوي)</button>
+            <div class="cbox__grp">مدن أخرى</div>
+            <button type="button" class="cbox__opt" role="option" data-dest="بورصة">بورصة</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="سبانجا">سبانجا</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="طرابزون">طرابزون</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="أنطاليا">أنطاليا</button>
+            <button type="button" class="cbox__opt" role="option" data-dest="كبادوكيا">كبادوكيا</button>
+          </div>
+        </div>
+        <p class="fhint">ما لقيت وجهتك؟ اكتبها بإيدك — منشوف لك فيها.</p>
+      </div>
+
+      <div class="fsec">
+        <h3 class="fsec__t">تاريخ الدخول والخروج</h3>
+        <div class="csearch__dates">
+          <div><label for="hCi">تاريخ الدخول</label><input type="text" readonly class="dtext" id="hCi" placeholder="اختار التاريخ" autocomplete="off"></div>
+          <div><label for="hCo">تاريخ الخروج</label><input type="text" readonly class="dtext" id="hCo" placeholder="اختار التاريخ" autocomplete="off"></div>
+        </div>
+        <p class="fhint" id="hNights">اختار التاريخين ومنحسب لك عدد الليالي.</p>
+      </div>
+
+      <div class="fsec">
+        <h3 class="fsec__t">الغرف والضيوف</h3>
+        <div class="fstep" data-step="rooms" data-min="1" data-max="10">
+          <span class="fstep__l">عدد الغرف</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="rooms">1</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div class="fstep" data-step="adults" data-min="1" data-max="30">
+          <span class="fstep__l">عدد البالغين</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="adults">2</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div class="fstep" data-step="kids" data-min="0" data-max="8">
+          <span class="fstep__l">عدد الأطفال</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="kids">0</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div class="csearch__ages" id="hKidsAges"></div>
+        <p class="fhint">عمر الطفل من 0 إلى 11 سنة. أي عمر 12 أو أكثر يُحسب شخصًا بالغًا — زيده على عدد البالغين.</p>
+      </div>
+
+      <div class="csearch__go">
+        <a class="btn btn--wa btn--block" id="hotelGo" href="https://wa.me/905392917965" target="_blank" rel="noopener" data-cta="hotels_search"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>ابحث عن فندق</span></a>
+        <p class="fhint">طلبك يروح لعبد الحميد على واتساب، وبيرجع لك بعرض فندقي مكتوب: نوع الغرفة، الفطور، الضرائب، وشروط الإلغاء. البيانات ما تنحفظ على الموقع.</p>
+        <p class="csearch__sum" id="hotelSum" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="cresults" id="hotelResults" aria-live="polite"></div>
+  </div>
+</section>
 
 <section class="section">
   <div class="container">
@@ -197,5 +262,7 @@
 
 <script src="/assets/js/app.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script src="/assets/js/datepick.js" defer></script>
+<script src="/assets/js/hotels.js" defer></script>
 </body>
 </html>

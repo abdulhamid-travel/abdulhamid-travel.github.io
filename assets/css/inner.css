@@ -108,3 +108,17 @@ body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-in
 .cresults__alt b{display:block;font-size:1rem;margin-bottom:4px;color:var(--text)}
 .cresults__alt p{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.8}
 .cresults__more{margin-top:14px;text-align:center}
+
+/* hotels — destination combobox */
+.cbox{position:relative}
+.cbox input{inline-size:100%}
+.cbox__list{position:absolute;z-index:30;inset-inline:0;inset-block-start:calc(100% + 6px);max-block-size:280px;
+  overflow:auto;background:#fff;border:1px solid #E4DDD2;border-radius:14px;padding:6px;display:none;
+  box-shadow:0 20px 44px -26px rgba(24,20,12,.55)}
+.cbox.is-open .cbox__list{display:block}
+.cbox__grp{font-size:.75rem;font-weight:800;color:#8A8378;padding:8px 10px 4px}
+.cbox__grp[hidden]{display:none}
+.cbox__opt{display:block;inline-size:100%;text-align:start;font:inherit;font-size:.9375rem;color:#111417;
+  background:none;border:0;border-radius:9px;padding:9px 10px;cursor:pointer}
+.cbox__opt:hover,.cbox__opt:focus-visible{background:#E6F2EA;color:#0F7A40;outline:none}
+.cbox__opt[hidden]{display:none}
