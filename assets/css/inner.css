@@ -45,3 +45,16 @@ body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-in
 
 /* the duration pill repeated the spec row inside the card */
 .tour-list li > .chip{display:none}
+
+/* package day-by-day */
+.plan-days{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.plan-day{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--white);
+  border:1px solid #E7E7E3;border-radius:16px;padding:14px 16px}
+.plan-day__n{inline-size:36px;block-size:36px;border-radius:12px;display:grid;place-items:center;
+  background:#F1F7F2;color:var(--wa-500);font-family:var(--font-la);font-weight:800;font-size:.9375rem}
+.plan-day b{display:block;font-size:1rem;margin-bottom:2px}
+.plan-day p{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.8}
+.pack-price{margin:4px 0 10px;font-size:1rem;color:var(--text)}
+.pack-price b{font-family:var(--font-la);font-weight:800;font-size:1.25rem;color:var(--wa-500)}
+.checks--no .tick{background:#FBEFEF;color:#B4402F}
+.checks--no .tick svg{color:#B4402F}
