@@ -4,11 +4,11 @@
   <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أكواخ وفلل سبانجا — Travel in Türkiye</title>
+<title>أكواخ تركيا — Travel in Türkiye</title>
 <meta name="description" content="أكواخ وفلل في سبانجا: مسبح مدفأ، جاكوزي داخلي، إطلالة على البحيرة وخصوصية — نختار لك حسب تاريخك وطلبك.">
 <meta name="theme-color" content="#0B1020">
 <meta property="og:type" content="website">
-<meta property="og:title" content="أكواخ وفلل سبانجا — Travel in Türkiye">
+<meta property="og:title" content="أكواخ تركيا — Travel in Türkiye">
 <meta property="og:description" content="أكواخ وفلل في سبانجا: مسبح مدفأ، جاكوزي داخلي، إطلالة على البحيرة وخصوصية — نختار لك حسب تاريخك وطلبك.">
 <meta property="og:image" content="assets/img/hero-istanbul.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23128C4A'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%230A1017'%3E%D8%B9%3C/text%3E%3C/svg%3E">
@@ -94,9 +94,111 @@
 
 <section class="page-hero page-hero--cabins">
   <div class="container">
-    <div class="crumbs"><a href="index.html">الرئيسية</a> / أكواخ سبانجا</div>
-    <h1>أكواخ وفلل سبانجا</h1>
-    <p>مجموعة أكواخ وفلل في سبانجا وما حولها: مسبح مدفأ، جاكوزي داخلي، إطلالة على البحيرة، وخصوصية. نختار لك حسب طلبك وتاريخك.</p>
+    <div class="crumbs"><a href="index.html">الرئيسية</a> / أكواخ تركيا</div>
+    <h1>أكواخ تركيا</h1>
+    <p>أكواخ وفلل في سبانجا، الشمال التركي، إسطنبول، بورصا ويلوا: مسبح مدفأ، جاكوزي داخلي، إطلالة على البحيرة، وخصوصية. اختار من الفلاتر تحت وبنرشح لك حسب تاريخك.</p>
+  </div>
+</section>
+<section class="section csearch-wrap" id="search">
+  <div class="container">
+    <form class="req csearch reveal" id="cabinSearch" novalidate>
+      <div class="fsec">
+        <h3 class="fsec__t">المنطقة</h3>
+        <div class="fchips" id="regionSeg" role="group" aria-label="المنطقة">
+          <button type="button" class="fchip on" data-region="كل المناطق">كل المناطق</button>
+          <button type="button" class="fchip" data-region="سبانجا">سبانجا</button>
+          <button type="button" class="fchip" data-region="الشمال التركي">الشمال التركي</button>
+          <button type="button" class="fchip" data-region="إسطنبول">إسطنبول</button>
+          <button type="button" class="fchip" data-region="بورصا">بورصا</button>
+          <button type="button" class="fchip" data-region="يلوا">يلوا</button>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <h3 class="fsec__t">تاريخ الدخول والخروج</h3>
+        <div class="csearch__dates">
+          <div><label for="ciDate">تاريخ الدخول</label><input type="text" readonly class="dtext" id="ciDate" placeholder="اختار التاريخ" autocomplete="off"></div>
+          <div><label for="coDate">تاريخ الخروج</label><input type="text" readonly class="dtext" id="coDate" placeholder="اختار التاريخ" autocomplete="off"></div>
+        </div>
+        <p class="fhint" id="nightsHint">اختار التاريخين ومنحسب لك عدد الليالي.</p>
+      </div>
+
+      <div class="fsec">
+        <h3 class="fsec__t">الضيوف</h3>
+        <div class="fstep" data-step="adults" data-min="1" data-max="20">
+          <span class="fstep__l">عدد الأشخاص</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="adults">2</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div class="fstep" data-step="kids" data-min="0" data-max="8">
+          <span class="fstep__l">عدد الأطفال</span>
+          <div class="fstep__c"><button type="button" class="fsbtn" data-d="-1" aria-label="أقل">−</button><b data-out="kids">0</b><button type="button" class="fsbtn" data-d="1" aria-label="أكثر">+</button></div>
+        </div>
+        <div class="csearch__ages" id="kidsAges"></div>
+        <p class="fhint">عمر الطفل من 0 إلى 11 سنة. أي عمر 12 أو أكثر يُحسب شخصًا بالغًا — زيده على عدد الأشخاص.</p>
+      </div>
+
+      <div class="fsec">
+        <h3 class="fsec__t">مواصفات الكوخ</h3>
+        <div class="fchips" id="featSeg" role="group" aria-label="مواصفات الكوخ">
+          <button type="button" class="fchip" data-feat="مسبح خاص" aria-pressed="false">مسبح خاص</button>
+          <button type="button" class="fchip" data-feat="مسبح مدفأ" aria-pressed="false">مسبح مدفأ</button>
+          <button type="button" class="fchip" data-feat="جاكوزي" aria-pressed="false">جاكوزي</button>
+          <button type="button" class="fchip" data-feat="إطلالة بحيرة" aria-pressed="false">إطلالة بحيرة</button>
+          <button type="button" class="fchip" data-feat="مدفأة" aria-pressed="false">مدفأة</button>
+        </div>
+        <p class="fhint" id="featHint">المسبح المدفأ والمدفأة وعدد الحمامات ما عندنا بيانات مؤكدة لكل كوخ — منأكدها لك على واتساب مع كل خيار.</p>
+        <div class="csearch__grid2">
+          <div>
+            <label for="fBeds">عدد غرف النوم</label>
+            <select class="fsel" id="fBeds">
+              <option value="">بدون تحديد</option>
+              <option value="1">غرفة أو أكثر</option>
+              <option value="2">غرفتان أو أكثر</option>
+              <option value="3">3 غرف أو أكثر</option>
+              <option value="4">4 غرف أو أكثر</option>
+              <option value="5">5 غرف أو أكثر</option>
+            </select>
+          </div>
+          <div>
+            <label for="fBaths">عدد الحمامات</label>
+            <select class="fsel" id="fBaths">
+              <option value="">بدون تحديد</option>
+              <option value="1">حمام أو أكثر</option>
+              <option value="2">حمامان أو أكثر</option>
+              <option value="3">3 حمامات أو أكثر</option>
+            </select>
+          </div>
+        </div>
+        <label>سعر الليلة (الميزانية)</label>
+        <div class="csearch__price">
+          <input type="number" id="pMin" inputmode="numeric" min="0" step="10" placeholder="من" aria-label="من">
+          <span aria-hidden="true">—</span>
+          <input type="number" id="pMax" inputmode="numeric" min="0" step="10" placeholder="إلى" aria-label="إلى">
+          <select class="fsel" id="pCur" aria-label="العملة">
+            <option value="دولار">دولار</option>
+            <option value="يورو">يورو</option>
+            <option value="ليرة تركية">ليرة تركية</option>
+          </select>
+        </div>
+        <div class="csearch__grid2">
+          <div>
+            <label for="fSort">ترتيب النتائج</label>
+            <select class="fsel" id="fSort">
+              <option value="الأعلى تقييمًا">الأعلى تقييمًا</option>
+              <option value="الأكثر تقييمات">الأكثر تقييمات</option>
+              <option value="الأكثر غرفًا">الأكثر غرفًا</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="csearch__go">
+        <a class="btn btn--wa btn--block" id="cabinGo" href="https://wa.me/905392917965" target="_blank" rel="noopener" data-cta="cabins_search"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="cabinGoT">شوف الخيارات على واتساب</span></a>
+        <p class="fhint">طلبك يروح لعبد الحميد على واتساب، وبيرجع لك بالخيارات المتوافقة مع الصور والسعر. البيانات ما تنحفظ على الموقع.</p>
+        <p class="csearch__sum" id="cabinSum" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="cresults" id="cabinResults" aria-live="polite"></div>
   </div>
 </section>
 <section class="section">
@@ -109,7 +211,7 @@
     <div class="grid grid--3">
       <div class="svc reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 20V11l9-7 9 7v9" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></span><h3>مسبح مدفأ</h3><p>مسابح خاصة، بعضها مدفأ في الشتاء — نوضح لك ذلك لكل خيار قبل الحجز.</p></div>
       <div class="svc reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" stroke-linejoin="round"/></svg></span><h3>جاكوزي داخلي</h3><p>أكواخ بجاكوزي داخل الغرفة أو الصالة، حسب طلبك.</p></div>
-      <div class="svc reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6"/></svg></span><h3>إطلالة على البحيرة</h3><p>خيارات بإطلالة كاملة أو جزئية على بحيرة سبانجا.</p></div>
+      <div class="svc reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6"/></svg></span><h3>إطلالة على البحيرة</h3><p>خيارات بإطلالة كاملة أو جزئية على البحيرة.</p></div>
       <div class="svc reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6l-7-3Z" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>خصوصية</h3><p>خيارات بعيدة عن الجيران — مهم لمن يبحث عن هدوء كامل.</p></div>
       <div class="svc reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2" stroke-linecap="round"/></svg></span><h3>دخول وخروج</h3><p>أوقات الدخول والخروج تُوضح في العرض المكتوب لكل كوخ.</p></div>
       <div class="svc reveal"><span class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9L12 3.5Z" stroke-linejoin="round"/></svg></span><h3>نظافة وترتيب</h3><p>نختار الأكواخ بتقييمات عالية وتقييمات ضيوف حقيقية.</p></div></div>
@@ -174,7 +276,7 @@
           <li><a href="transfers.html">ترانسفير المطار</a></li>
           <li><a href="tours.html">جولات خاصة</a></li>
           <li><a href="cars.html">سيارة بسائق</a></li>
-          <li><a href="cabins.html">أكواخ وفلل سبانجا</a></li>
+          <li><a href="cabins.html">أكواخ تركيا</a></li>
           <li><a href="hotels.html">حجوزات فنادق</a></li>
           <li><a href="packages.html">باقات</a></li>
         </ul>
@@ -211,5 +313,7 @@
 
 <script src="/assets/js/app.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script src="/assets/js/datepick.js" defer></script>
+<script src="/assets/js/cabins.js" defer></script>
 </body>
 </html>
