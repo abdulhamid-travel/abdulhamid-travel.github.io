@@ -115,7 +115,7 @@
   });
 
   /* ---------- selects / price ---------- */
-  ['fBeds', 'fBaths', 'fSort', 'pCur', 'pMin', 'pMax'].forEach(function (id) {
+  ['fBeds', 'fBaths', 'fSort'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) { el.addEventListener('input', update); el.addEventListener('change', update); }
   });
@@ -148,11 +148,6 @@
     var beds = document.getElementById('fBeds'), baths = document.getElementById('fBaths');
     if (beds.value) { L.push('غرف النوم: ' + beds.options[beds.selectedIndex].text); }
     if (baths.value) { L.push('الحمامات: ' + baths.options[baths.selectedIndex].text); }
-    var pMin = document.getElementById('pMin').value, pMax = document.getElementById('pMax').value;
-    var cur = document.getElementById('pCur').value;
-    if (pMin || pMax) {
-      L.push('الميزانية لليلة: ' + (pMin || 'بدون حد') + (pMax ? '–' + pMax : '') + ' ' + cur);
-    }
     L.push('الترتيب: ' + document.getElementById('fSort').value);
     return L.join('\n');
   }
@@ -216,7 +211,10 @@
     if (state.kids > 0) { msg += ' — الأطفال: ' + state.kids; }
     var rate = r.g ? '<div class="ccard__rate"><svg aria-hidden="true"><use href="#i-star"/></svg><b>' + r.g.toFixed(1) + '</b>' +
       (r.gn ? '<small>' + r.gn + ' تقييم</small>' : '') + '</div>' : '<div class="ccard__rate ccard__rate--none">التقييم عند الطلب</div>';
-    return '<article class="ccard">' +
+    var ph = r.ph
+      ? '<div class="ccard__ph"><img src="assets/img/' + r.ph + '" alt="' + r.a + ' — ' + areaOf(r) + '" loading="lazy" decoding="async"></div>'
+      : '<div class="ccard__ph ccard__ph--none"><span>الصور على واتساب</span></div>';
+    return '<article class="ccard">' + ph +
       '<div class="ccard__head"><b>' + r.a + '</b><span>' + areaOf(r) + '</span></div>' +
       rate +
       '<ul class="ccard__specs">' + specs(r).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +

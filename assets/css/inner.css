@@ -122,3 +122,14 @@ body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-in
   background:none;border:0;border-radius:9px;padding:9px 10px;cursor:pointer}
 .cbox__opt:hover,.cbox__opt:focus-visible{background:#E6F2EA;color:#0F7A40;outline:none}
 .cbox__opt[hidden]{display:none}
+
+/* cabin cards with photo */
+.ccard{padding:0;overflow:hidden}
+.ccard__ph{position:relative;aspect-ratio:4/3;background:#EFEAE1;overflow:hidden}
+.ccard__ph img{inline-size:100%;block-size:100%;object-fit:cover;display:block}
+.ccard__ph--none{display:grid;place-items:center;background:linear-gradient(158deg,#F2EEE5 0%,#E6E0D4 100%)}
+.ccard__ph--none span{font-size:.8125rem;color:#8A8378}
+.ccard__head,.ccard__rate,.ccard__specs,.ccard .btn{margin-inline:14px}
+.ccard__head{margin-top:12px}
+.ccard .btn{margin-bottom:14px}
+.ccard__specs{margin-bottom:2px}
