@@ -302,14 +302,28 @@
     </div>
   </section>
 
-  <section class="svcstrip" id="services" aria-label="الخدمات">
+  <section class="ptiles" id="services" aria-label="الخدمات">
     <div class="container">
-      <ul class="svcstrip__row">
-        <li><a class="svc" href="transfers.html#request" data-cta="strip_transfer"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-plane"/></svg></span><span class="svc__t">توصيل المطار</span></a></li>
-        <li><a class="svc" href="tours.html#planner" data-cta="strip_tours"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-video"/></svg></span><span class="svc__t">جولات وسيارة بسائق</span></a></li>
-        <li><a class="svc" href="cabins.html" data-cta="strip_cabins"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-cabin"/></svg></span><span class="svc__t">أكواخ صبنجا</span></a></li>
-        <li><a class="svc" href="hotels.html" data-cta="strip_hotels"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-hotel"/></svg></span><span class="svc__t">فنادق</span></a></li>
-        <li><a class="svc" href="packages.html" data-cta="strip_packages"><span class="svc__ic"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><span class="svc__t">باكيجات كاملة</span></a></li>
+      <ul class="ptiles__grid">
+        <li><a class="ptile" href="transfers.html#request" data-cta="strip_transfer">
+          <img class="ptile__img" src="assets/img/tile-transfer-900.jpg" srcset="assets/img/tile-transfer-600.jpg 600w, assets/img/tile-transfer-900.jpg 900w" sizes="(min-width:1000px) 20vw, 50vw" width="900" height="675" alt="مرسيدس فيتو سوداء بانتظار المسافر أمام مدخل المطار" loading="lazy" decoding="async">
+          <span class="ptile__label">توصيل المطار</span>
+        </a></li>
+        <li><a class="ptile" href="tours.html#planner" data-cta="strip_tours">
+          <img class="ptile__img" src="assets/img/tile-tours-1000.jpg" srcset="assets/img/tile-tours-640.jpg 640w, assets/img/tile-tours-1000.jpg 1000w" sizes="(min-width:1000px) 20vw, 50vw" width="1000" height="500" alt="إسطنبول ليلاً على البوسفور والمساجد مضاءة" loading="lazy" decoding="async">
+          <span class="ptile__label">جولات وسيارة بسائق</span>
+        </a></li>
+        <li><a class="ptile" href="cabins.html" data-cta="strip_cabins">
+          <img class="ptile__img" src="assets/img/tile-sapanca-760.jpg" srcset="assets/img/tile-sapanca-500.jpg 500w, assets/img/tile-sapanca-760.jpg 760w" sizes="(min-width:1000px) 20vw, 50vw" width="760" height="1014" alt="كوخ خشبي بمسبح مدفأ وإطلالة على بحيرة سبانجا" loading="lazy" decoding="async">
+          <span class="ptile__label">أكواخ وصبانجا</span>
+        </a></li>
+        <!-- swap: put <img class="ptile__img" src="assets/img/…" alt="…" loading="lazy" decoding="async"> inside the link and drop the ptile--ph class -->
+        <li><a class="ptile ptile--ph" href="hotels.html" data-cta="strip_hotels">
+          <span class="ptile__label">فنادق</span>
+        </a></li>
+        <li><a class="ptile ptile--ph" href="packages.html" data-cta="strip_packages">
+          <span class="ptile__label">باقات</span>
+        </a></li>
       </ul>
     </div>
   </section>

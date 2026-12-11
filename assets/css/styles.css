@@ -648,3 +648,42 @@ body{background:var(--page);color:var(--text)}
 /* starting price line (tours) */
 .price-note{margin-top:14px;font-size:.9375rem;color:var(--text);line-height:1.9;max-width:60ch}
 .price-note b{color:var(--wa-500);font-family:var(--font-la);font-weight:800}
+
+/* services photo tiles */
+.ptiles{background:var(--page);padding-block:22px 8px}
+.ptiles__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.ptiles__grid>li{display:flex}
+.ptile{position:relative;display:flex;align-items:flex-end;inline-size:100%;block-size:100%;overflow:hidden;
+  border-radius:18px;background:#EDE8DE;aspect-ratio:4/5;isolation:isolate;text-decoration:none;
+  box-shadow:0 1px 2px rgba(16,20,28,.06),0 10px 26px rgba(16,20,28,.07)}
+.ptile__img{position:absolute;inset:0;z-index:-2;inline-size:100%;block-size:100%;object-fit:cover;transition:transform .55s ease}
+.ptile::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to top,rgba(7,10,18,.80) 0%,rgba(7,10,18,.44) 36%,rgba(7,10,18,.04) 66%,transparent 100%)}
+.ptile__label{flex:1 1 auto;inline-size:100%;padding:14px 16px;color:#fff;font-weight:700;font-size:1rem;
+  line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.ptile--ph{align-items:center;justify-content:center;background:linear-gradient(158deg,#F2EEE5 0%,#E6E0D4 100%);
+  border:1px solid #E1DACC;box-shadow:none}
+.ptile--ph::after{display:none}
+.ptile--ph .ptile__label{color:var(--ink);text-align:center;font-size:1.0625rem;padding:18px 14px;text-shadow:none}
+.ptile:focus-visible{outline:3px solid var(--wa-500);outline-offset:3px}
+@media (hover:hover){.ptile:hover .ptile__img{transform:scale(1.04)}}
+/* below the 5-across desktop layout: 2 per row, last tile spans the width */
+@media (max-width:999px){
+  .ptiles__grid>li:last-child{grid-column:1/-1}
+  .ptiles__grid>li:last-child .ptile{aspect-ratio:2.4/1}
+}
+@media (max-width:640px){
+  .ptiles{padding-block:16px 4px}
+  .ptiles__grid{gap:10px}
+  .ptile{border-radius:16px}
+  .ptiles__grid>li:last-child .ptile{aspect-ratio:2.2/1}
+  .ptile__label{font-size:.875rem;padding:12px 13px;line-height:1.3}
+  .ptiles__grid>li:last-child .ptile--ph .ptile__label{font-size:1rem}
+}
+@media (min-width:641px) and (max-width:999px){
+  .ptile{aspect-ratio:1/1}
+}
+@media (min-width:1000px){
+  .ptiles__grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .ptile{aspect-ratio:3/4;border-radius:20px}
+}
