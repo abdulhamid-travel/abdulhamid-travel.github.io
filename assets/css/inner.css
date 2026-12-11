@@ -133,3 +133,6 @@ body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-in
 .ccard__head{margin-top:12px}
 .ccard .btn{margin-bottom:14px}
 .ccard__specs{margin-bottom:2px}
+
+/* keep in-page jumps clear of the sticky header */
+section[id],div[id],.cresults,.cresults__head,.plan-days{scroll-margin-top:calc(var(--header-h) + 18px)}
