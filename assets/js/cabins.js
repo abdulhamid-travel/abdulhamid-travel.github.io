@@ -41,6 +41,9 @@
       counts[r.ar]++;
     });
     order.sort(function (a, b) { return counts[b] - counts[a]; });
+    ['إسطنبول', 'بورصا', 'يلوا', 'الشمال التركي'].forEach(function (name) {
+      if (!counts[name]) { order.push(name); }
+    });
     var html = '<button type="button" class="fchip' + (state.region === 'كل المناطق' ? ' on' : '') + '" data-region="كل المناطق">كل المناطق</button>';
     order.forEach(function (name) {
       html += '<button type="button" class="fchip' + (state.region === name ? ' on' : '') + '" data-region="' + name + '">' + name + '</button>';
@@ -131,7 +134,7 @@
   });
 
   /* ---------- selects / price ---------- */
-  ['fBeds', 'fSort'].forEach(function (id) {
+  ['fBeds', 'fBaths', 'fSort'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) { el.addEventListener('input', update); el.addEventListener('change', update); }
   });
@@ -161,8 +164,9 @@
     }
     L.push(kidsLine);
     if (state.feats.length) { L.push('المواصفات: ' + state.feats.join('، ')); }
-    var beds = document.getElementById('fBeds');
+    var beds = document.getElementById('fBeds'), baths = document.getElementById('fBaths');
     if (beds.value) { L.push('غرف النوم: ' + beds.options[beds.selectedIndex].text); }
+    if (baths && baths.value) { L.push('الحمامات: ' + baths.options[baths.selectedIndex].text); }
     L.push('الترتيب: ' + document.getElementById('fSort').value);
     return L.join('\n');
   }
@@ -252,10 +256,13 @@
         '<p>خفّف فلتر أو ابعث طلبك على واتساب وبنرشح لك الأقرب لطلبك.</p></div>';
       return;
     }
-    var where = state.region === 'كل المناطق' ? 'في كل المناطق' : 'بـ' + state.region;
+    var where = state.region === 'كل المناطق' ? 'في كل المناطق' : 'في ' + state.region;
+    var soft = state.feats.filter(function (f) { return f === 'مسبح مدفأ' || f === 'مدفأة'; });
+    var note = 'المسبح المدفأ والمدفأة وعدد الحمامات ما عندنا تأكيد لكل كوخ بالبيانات — منأكدهم لك على واتساب مع كل خيار.';
+    if (soft.length) { note = soft.join(' و') + ' — منأكدها لك على واتساب مع كل خيار، وما منقدر نضمنها لكل كوخ.'; }
     var html = '<div class="cresults__head"><b>' + list.length + ' كوخ وفيلا ' + where + '</b>' +
       '<span>الأسعار والصور والمواعيد المتاحة منأكدها لك على واتساب.</span></div>' +
-      '<p class="cresults__note">المسبح المدفأ والمدفأة وعدد الحمامات منأكدهم لك على واتساب مع كل خيار.</p>';
+      '<p class="cresults__note">' + note + '</p>';
     html += '<div class="cresults__grid">' + list.slice(0, shown || 9).map(card).join('') + '</div>';
     if (list.length > (shown || 9)) {
       html += '<div class="cresults__more"><button type="button" class="btn btn--outline" id="cMore">شوف المزيد (' + (list.length - (shown || 9)) + ')</button></div>';
