@@ -127,7 +127,7 @@ body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-in
 .ccard{padding:0;overflow:hidden}
 .ccard__ph{position:relative;aspect-ratio:4/3;background:#EFEAE1;overflow:hidden}
 .ccard__ph img{inline-size:100%;block-size:100%;object-fit:cover;display:block}
-.ccard__ph--none{display:grid;place-items:center;background:linear-gradient(158deg,#F2EEE5 0%,#E6E0D4 100%)}
+.ccard__ph--none{aspect-ratio:auto;block-size:auto;display:flex;align-items:center;justify-content:center;padding-block:16px;background:linear-gradient(158deg,#F6F3EC 0%,#EDE7DC 100%);border-block-end:1px solid var(--rule-warm)}
 .ccard__ph--none span{font-size:.8125rem;color:#8A8378}
 .ccard__head,.ccard__rate,.ccard__specs,.ccard .btn{margin-inline:14px}
 .ccard__head{margin-top:12px}

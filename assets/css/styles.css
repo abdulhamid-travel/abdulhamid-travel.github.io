@@ -703,3 +703,7 @@ body{background:var(--page);color:var(--text)}
 .ptile--ph .ptile__ico{inline-size:44px;block-size:44px;border-radius:12px;background:#fff;border:1px solid #DCE7DE;display:grid;place-items:center;color:var(--green-700,#128C4A)}
 .ptile--ph .ptile__ico svg{inline-size:22px;block-size:22px}
 .ptile--ph .ptile__label{position:static;background:none;color:var(--text);font-size:1rem;padding:0}
+/* footer sits on white: brand must be ink, not the header's dark-theme colours */
+.foot .brand,.foot .brand__name{color:var(--text)}
+.foot .brand__sub{color:var(--gold-700)}
+.foot .brand__mark{color:#fff}

@@ -44,7 +44,7 @@
     ['إسطنبول', 'بورصا', 'يلوا', 'الشمال التركي'].forEach(function (name) {
       if (!counts[name]) { order.push(name); }
     });
-    var html = '<button type="button" class="fchip' + (state.region === 'كل المناطق' ? ' on' : '') + '" data-region="كل المناطق">كل المناطق</button>';
+    var html = '<button type="button" class="fchip' + (state.region === 'كل المناطق' ? ' on' : '') + '" data-region="كل المناطق">سبانجا والمناطق حولها</button>';
     order.forEach(function (name) {
       html += '<button type="button" class="fchip' + (state.region === name ? ' on' : '') + '" data-region="' + name + '">' + name + '</button>';
     });
@@ -149,7 +149,7 @@
   function message() {
     var L = [];
     L.push('مرحبًا، بدي أكواخ في تركيا.');
-    L.push('المنطقة: ' + state.region);
+    L.push('المنطقة: ' + regionLabel(state.region));
     if (ci.value && co.value) {
       L.push('الدخول: ' + fmt(ci.value) + ' — الخروج: ' + fmt(co.value) + ' (' + nights() + ' ليالٍ)');
     } else if (ci.value) {
@@ -170,8 +170,10 @@
     return L.join('\n');
   }
 
+  function regionLabel(r) { return r === 'كل المناطق' ? 'سبانجا والمناطق حولها' : r; }
+
   function summary() {
-    var parts = [state.region];
+    var parts = [regionLabel(state.region)];
     if (ci.value && co.value) { parts.push(fmt(ci.value) + ' – ' + fmt(co.value)); parts.push(nights() + ' ليالٍ'); }
     else if (ci.value) { parts.push('من ' + fmt(ci.value)); }
     var p = state.adults + (state.adults === 1 ? ' شخص' : ' أشخاص');
@@ -251,7 +253,7 @@
         '<p>خفّف فلتر أو ابعث طلبك على واتساب وبنرشح لك الأقرب لطلبك.</p></div>';
       return;
     }
-    var where = state.region === 'كل المناطق' ? 'في كل المناطق' : 'في ' + state.region;
+    var where = state.region === 'كل المناطق' ? 'في سبانجا والمناطق حولها' : 'في ' + state.region;
     var note = 'المسبح المدفأ والمدفأة وعدد الحمامات ما عندنا تأكيد لكل كوخ — منأكدهم لك على واتساب مع كل خيار.';
     var html = '<div class="cresults__head"><b>' + list.length + ' كوخ وفيلا ' + where + '</b>' +
       '<span>الأسعار والصور والمواعيد المتاحة نؤكدها لك على واتساب.</span></div>' +
