@@ -59,6 +59,7 @@
 .pkg-photo b{display:block;font-size:.8125rem;font-weight:800;color:#7C7466;letter-spacing:.02em}
 .pkg-photo small{display:block;font-size:.72rem;color:#9A9284;font-variant-numeric:tabular-nums}
 .pkg-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#EFEAE1}
+.pkg-media img{inline-size:100%;block-size:100%;object-fit:cover;display:block}
 .pkg-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,17,0) 55%,rgba(7,11,17,.30))}
 .pkg-media .card-tag{top:12px;inset-inline-start:12px;z-index:3}
 .pkg-dur{position:absolute;z-index:3;bottom:12px;inset-inline-end:12px;background:rgba(255,255,255,.94);color:#111417;border-radius:999px;
@@ -82,6 +83,7 @@
 /* detail page */
 .dp-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,44px);align-items:start}
 .dp-media{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#EFEAE1;border:1px solid var(--rule-warm)}
+.dp-media img{inline-size:100%;block-size:100%;object-fit:cover;display:block}
 .dp-media .pkg-photo{min-block-size:100%;border-block-end:0;border-radius:0}
 .dp-media .card-tag{top:14px;inset-inline-start:14px;z-index:3}
 .dp-head h1{font-family:var(--font-ar);font-weight:900;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;color:#fff;margin:0}
@@ -271,7 +273,7 @@
         </div>
       </article>
       <article class="card pkg-card" data-cat="honeymoon" data-dur="5-6" data-price="eur" data-sort="101420" data-nights="5" data-text="شهر عسل — 5 ليالٍ ثلاث ليالٍ في فندق شيشلي وليلتان بكخ في سبانجا، مع جولات خاصة ويخت على البوسفور. إسطنبول بورصة سبانجا">
-        <div class="pkg-media"><div class="pkg-photo" role="img" aria-label="مساحة صورة الباقة — بانتظار صورة شهر عسل — 5 ليالٍ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/></svg><b>مساحة صورة</b><small>1600 × 1000</small></div><span class="card-tag">شهر عسل</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>5 ليالٍ · 6 أيام</span></div>
+        <div class="pkg-media"><img src="assets/img/cabin-lake.jpg" alt="كوخ في سبانجا على البحيرة" loading="lazy" decoding="async"><span class="card-tag">شهر عسل</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>5 ليالٍ · 6 أيام</span></div>
         <div class="card-body">
           <h3>شهر عسل — 5 ليالٍ</h3>
           <p>ثلاث ليالٍ في فندق شيشلي وليلتان بكخ في سبانجا، مع جولات خاصة ويخت على البوسفور.</p>
@@ -285,7 +287,7 @@
         </div>
       </article>
       <article class="card pkg-card" data-cat="honeymoon" data-dur="7-8" data-price="eur" data-sort="101620" data-nights="7" data-text="شهر عسل — 7 ليالٍ نفس برنامج الخمس ليالٍ بالضبط، مع ليلتين زيادة في إسطنبول ويومين حرّين بدون جولات. إسطنبول بورصة سبانجا">
-        <div class="pkg-media"><div class="pkg-photo" role="img" aria-label="مساحة صورة الباقة — بانتظار صورة شهر عسل — 7 ليالٍ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/></svg><b>مساحة صورة</b><small>1600 × 1000</small></div><span class="card-tag">شهر عسل</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>7 ليالٍ · 8 أيام</span></div>
+        <div class="pkg-media"><img src="assets/img/clean-cabin-6.jpg" alt="مسبح وإطلالة على بحيرة سبانجا" loading="lazy" decoding="async"><span class="card-tag">شهر عسل</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>7 ليالٍ · 8 أيام</span></div>
         <div class="card-body">
           <h3>شهر عسل — 7 ليالٍ</h3>
           <p>نفس برنامج الخمس ليالٍ بالضبط، مع ليلتين زيادة في إسطنبول ويومين حرّين بدون جولات.</p>
