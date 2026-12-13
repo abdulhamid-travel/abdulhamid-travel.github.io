@@ -34,6 +34,93 @@
 .pkg-card .card-body .btn--block{margin-top:auto}
 .pkg-card .card-meta .chip{block-size:32px;font-size:.78rem}
 </style>
+<style>
+/* ---- الباقات: طبقة العرض (فلاتر + كروت + صفحة تفاصيل) ---- */
+.pkg-filters{background:#fff;border:1px solid var(--rule-warm);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow-s);display:grid;gap:14px}
+.pf-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.pf-search{position:relative;display:block}
+.pf-search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);inline-size:18px;block-size:18px;color:#8A8378}
+.pf-search input{inline-size:100%;font:inherit;font-size:15px;color:#111417;background:#FCFAF7;border:1px solid #E4DDD2;border-radius:12px;padding:12px 44px 12px 14px}
+.pf-search input:focus{outline:none;border-color:#128C4A;box-shadow:0 0 0 3px rgba(18,140,74,.14);background:#fff}
+.pf-sel{font:inherit;font-size:14.5px;font-weight:600;color:#3B3733;background:#FCFAF7;border:1px solid #E4DDD2;border-radius:12px;padding:11px 12px}
+.pf-group{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.pf-lab{font-size:.8125rem;font-weight:800;color:#8A8378;min-inline-size:42px}
+.pf-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border-top:1px solid var(--rule-warm);padding-top:12px}
+.pf-count{font-size:.9375rem;font-weight:800;color:var(--text)}
+.pf-reset{font:inherit;font-size:.875rem;font-weight:700;color:#0F7A40;background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}
+.pkg-empty{display:none;background:#FBF6E7;border:1px solid #EFE3C2;border-radius:14px;padding:14px 16px;color:#7A6118;font-size:.9375rem;line-height:1.8}
+.pkg-empty.on{display:block}
+.pkg-grid{margin-top:22px}
+.pkg-card{padding:0;overflow:hidden}
+.pkg-card .card-body{padding:18px 20px 20px;gap:9px}
+.pkg-photo{position:relative;inline-size:100%;block-size:100%;min-block-size:170px;display:grid;place-items:center;gap:4px;
+  background:linear-gradient(158deg,#F7F4EE 0%,#EDE7DC 100%);border-block-end:1px dashed #D9D0C1;color:#8A8378;text-align:center;padding:18px}
+.pkg-photo svg{inline-size:26px;block-size:26px;color:#B0A697}
+.pkg-photo b{display:block;font-size:.8125rem;font-weight:800;color:#7C7466;letter-spacing:.02em}
+.pkg-photo small{display:block;font-size:.72rem;color:#9A9284;font-variant-numeric:tabular-nums}
+.pkg-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#EFEAE1}
+.pkg-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,17,0) 55%,rgba(7,11,17,.30))}
+.pkg-media .card-tag{top:12px;inset-inline-start:12px;z-index:3}
+.pkg-dur{position:absolute;z-index:3;bottom:12px;inset-inline-end:12px;background:rgba(255,255,255,.94);color:#111417;border-radius:999px;
+  padding:6px 12px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.pkg-dur svg{inline-size:13px;block-size:13px;color:#128C4A}
+.pkg-route{display:flex;flex-wrap:wrap;gap:6px}
+.pkg-route span{font-size:.75rem;background:#F4F1EA;border:1px solid #EAE4DB;border-radius:999px;padding:4px 10px;color:#4A463F}
+.pkg-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;background:#F1F7F2;border:1px solid #DCEBE1;border-radius:14px;padding:10px 12px;margin-top:2px}
+.pkg-price span{font-size:.8125rem;font-weight:800;color:#4A463F}
+.pkg-price b{font-family:var(--font-la);font-size:1.32rem;font-weight:800;color:#0F7A40;line-height:1}
+.pkg-price small{font-size:.78rem;color:#4A463F;line-height:1.5}
+.pkg-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto}
+.pkg-actions .btn{justify-content:center}
+.pkg-actions .btn--wa{inline-size:100%}
+.pkg-note{font-size:.8125rem;color:var(--muted);line-height:1.75;margin:0}
+.pkg-notes{background:#FBF6E7;border:1px solid #EFE3C2;border-radius:16px;padding:16px 18px;display:grid;gap:8px;margin-top:22px}
+.pkg-notes h3{font-size:1rem;margin:0 0 2px}
+.pkg-notes p{margin:0;font-size:.9rem;color:#5E5A54;line-height:1.85}
+.pkg-notes b{color:#0F7A40;font-family:var(--font-la);font-weight:800}
+
+/* detail page */
+.dp-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,44px);align-items:start}
+.dp-media{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#EFEAE1;border:1px solid var(--rule-warm)}
+.dp-media .pkg-photo{min-block-size:100%;border-block-end:0;border-radius:0}
+.dp-media .card-tag{top:14px;inset-inline-start:14px;z-index:3}
+.dp-head h1{font-family:var(--font-ar);font-weight:900;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;color:#fff;margin:0}
+.dp-head p{color:#C9CFD8;margin-top:14px;font-size:1rem;line-height:1.9}
+.dp-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.dp-fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px}
+.dp-fact svg{inline-size:17px;block-size:17px;color:var(--gold-300)}
+.dp-fact small{display:block;margin-top:7px;font-size:.7rem;color:rgba(244,239,230,.62);font-weight:700}
+.dp-fact b{display:block;margin-top:3px;font-size:.875rem;color:#fff;font-weight:800;line-height:1.5}
+.dp-buy{background:#fff;border:1px solid var(--rule-warm);border-radius:20px;padding:20px;box-shadow:var(--shadow-s);display:grid;gap:12px}
+.dp-buy .pkg-price{margin:0;padding:14px}
+.dp-buy .pkg-price b{font-size:1.7rem}
+.dp-buy .btn{justify-content:center}
+.dp-buy .pkg-note{padding-top:2px;color:var(--muted)}
+.dp-buy .pkg-note b{color:#0F7A40}
+.dp-crumbs a{color:var(--gold-300)}
+.dp-route{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dp-route span{font-size:.8125rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;color:#fff}
+.dp-section{padding:clamp(34px,4.4vw,54px) 0}
+.dp-sub{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.dp-sub h2{font-family:var(--font-ar);font-weight:900;font-size:clamp(1.25rem,2.4vw,1.7rem);color:var(--text);margin:0}
+.dp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dp-box{background:#fff;border:1px solid var(--rule-warm);border-radius:18px;padding:18px 20px}
+.dp-box h3{font-size:1rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.dp-box h3 svg{inline-size:18px;block-size:18px;color:#128C4A}
+.dp-box--no h3 svg{color:#B4402F}
+.dp-box ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.dp-box li{display:flex;gap:10px;font-size:.9375rem;line-height:1.8;color:var(--text)}
+.dp-box li i{flex:0 0 auto;inline-size:18px;block-size:18px;border-radius:6px;display:grid;place-items:center;margin-top:4px;background:#E6F2EA;color:#0F7A40;font-style:normal;font-size:.7rem;font-weight:800}
+.dp-box--no li i{background:#FBEFEF;color:#B4402F}
+@media (max-width:980px){
+  .dp-hero{grid-template-columns:1fr}
+  .dp-facts{grid-template-columns:1fr 1fr}
+  .dp-two{grid-template-columns:1fr}
+  .pf-row{grid-template-columns:1fr}
+  .pkg-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){ .pkg-grid.grid--3{grid-template-columns:1fr} }
+</style>
 </head>
 <body class="inner">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -114,275 +201,125 @@
     <p>باقة شهر عسل جاهزة: خمس ليالٍ أو سبع، فندق في إسطنبول وكوخ في سبانجا، من 1,420 يورو للزوجين — وجولات يوم واحد بأسعار معلنة، وبرنامج 10 أيام بسيارة وسائق، وحجوزات فنادق.</p>
   </div>
 </section>
-<section class="section" id="day-tours">
+
+<section class="section section--tight" id="all">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">جولات يوم واحد</span>
-      <h2 class="section-title">ثلاث جولات بسعر معلن — سيارة خاصة&nbsp;وسائق</h2>
-      <p class="section-sub">سيارة Mercedes Vito مع سائق يتكلم العربية، عشرة ساعات، والوقود داخل السعر. السعر للسيارة كاملة — مش للشخص — وتقدر تعدّل المحطات مع السائق في اليوم نفسه.</p>
+      <span class="eyebrow">الباقات</span>
+      <h2 class="section-title">اختار بالفلتر، وافتح الباقة تشوف البرنامج يوم&nbsp;بيوم</h2>
+      <p class="section-sub">جولات يوم بسعر معلن، باقة شهر عسل جاهزة، وبرنامج 10 أيام بسيارة وسائق. كل باقة إلها صفحة تفاصيل: البرنامج، المشمول، وغير المشمول.</p>
     </div>
-    <div class="grid grid--3">
-      <article class="card pkg-card reveal">
+
+    <div class="pkg-filters" role="search" aria-label="فلترة الباقات">
+      <div class="pf-row">
+        <label class="pf-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="pfQ" type="search" placeholder="ابحث باسم الباقة أو المدينة" aria-label="ابحث باسم الباقة أو المدينة"></label>
+        <select class="pf-sel" id="pfSort" aria-label="ترتيب الباقات">
+          <option value="def">الترتيب: الافتراضي</option>
+          <option value="price">السعر: الأقل أولًا</option>
+          <option value="dur">المدة: الأقصر أولًا</option>
+        </select>
+      </div>
+      <div class="pf-group"><span class="pf-lab">النوع</span><div class="fchips" id="pfCat" role="group"><button type="button" class="fchip on" data-v="all" aria-pressed="true">الكل</button><button type="button" class="fchip" data-v="day" aria-pressed="false">جولات يوم</button><button type="button" class="fchip" data-v="honeymoon" aria-pressed="false">شهر عسل</button><button type="button" class="fchip" data-v="driver" aria-pressed="false">برنامج بسائق</button></div></div>
+      <div class="pf-group"><span class="pf-lab">المدة</span><div class="fchips" id="pfDur" role="group"><button type="button" class="fchip on" data-v="all" aria-pressed="true">كل المدد</button><button type="button" class="fchip" data-v="day" aria-pressed="false">يوم واحد</button><button type="button" class="fchip" data-v="5-6" aria-pressed="false">5–6 أيام</button><button type="button" class="fchip" data-v="7-8" aria-pressed="false">7–8 أيام</button><button type="button" class="fchip" data-v="10" aria-pressed="false">10 أيام</button></div></div>
+      <div class="pf-group"><span class="pf-lab">السعر</span><div class="fchips" id="pfPrice" role="group"><button type="button" class="fchip on" data-v="all" aria-pressed="true">كل الأسعار</button><button type="button" class="fchip" data-v="usd-low" aria-pressed="false">أقل من 200$</button><button type="button" class="fchip" data-v="usd-mid" aria-pressed="false">200–500$</button><button type="button" class="fchip" data-v="eur" aria-pressed="false">باقات باليورو</button></div></div>
+      <div class="pf-foot"><span class="pf-count" id="pfCount" aria-live="polite">6 باقات</span><button type="button" class="pf-reset" id="pfReset">إرجاع الفلاتر</button></div>
+    </div>
+
+    <div class="pkg-empty" id="pfEmpty">ما في باقة مطابقة لهالفلتر — جرّب فلتر ثاني أو احكي معنا على واتساب وبنرتب لك برنامج على قياسك.</div>
+
+    <div class="grid grid--3 pkg-grid" id="pkgGrid">
+      <article class="card pkg-card" data-cat="day" data-dur="day" data-price="usd-low" data-sort="120" data-nights="0" data-text="المدينة القديمة آيا صوفيا، السلطان أحمد، قصر توبكابي، وصهريج البازيليك في يوم واحد — بسائق خاص يتكلم العربية. السلطان أحمد آيا صوفيا توبكابي صهريج البازيليك مول أوليفيوم">
+        <div class="pkg-media"><div class="pkg-photo" role="img" aria-label="مساحة صورة الباقة — بانتظار صورة المدينة القديمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/></svg><b>مساحة صورة</b><small>1600 × 1000</small></div><span class="card-tag">جولات يوم</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>10 ساعات</span></div>
         <div class="card-body">
-          <div class="card-meta"><span class="chip">10 ساعات</span><span class="chip">من إسطنبول</span></div>
           <h3>المدينة القديمة</h3>
-          <p>آيا صوفيا، السلطان أحمد، قصر توبكابي، صهريج البازيليك، غداء محلي، ومول أوليفيوم.</p>
-          <p class="pack-price">من <b>100$</b> للسيارة — حتى 7 أشخاص</p>
-          <a class="btn btn--wa btn--sm btn--block" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9%20%E2%80%94%20%D9%8A%D9%88%D9%85%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%A8%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن الجولة</a>
+          <p>آيا صوفيا، السلطان أحمد، قصر توبكابي، وصهريج البازيليك في يوم واحد — بسائق خاص يتكلم العربية.</p>
+          <div class="pkg-route"><span>السلطان أحمد</span><span>آيا صوفيا</span><span>توبكابي</span><span>صهريج البازيليك</span><span>مول أوليفيوم</span></div>
+          <div class="card-meta"><span class="chip">من إسطنبول — من فندقك</span><span class="chip">Mercedes Vito + سائق عربي</span></div>
+          <div class="pkg-price"><span>من</span><b>120$</b><small>للسيارة — حتى 7 أشخاص</small></div>
+          <div class="pkg-actions">
+            <a class="btn btn--wa btn--sm" href="package.html?p=old-city">التفاصيل</a>
+            <a class="btn btn--outline btn--sm" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9" target="_blank" rel="noopener" aria-label="استفسار على واتساب عن المدينة القديمة"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
+          </div>
         </div>
       </article>
-      <article class="card pkg-card reveal">
+      <article class="card pkg-card" data-cat="day" data-dur="day" data-price="usd-low" data-sort="160" data-nights="0" data-text="سبانجا ومعشوقية بحيرة وشلالات وشرفة زجاجية في يوم واحد — بدون تنقلات ولا انتظار. معشوقية الشرفة الزجاجية شلالات محمودية بحيرة سبانجا">
+        <div class="pkg-media"><div class="pkg-photo" role="img" aria-label="مساحة صورة الباقة — بانتظار صورة سبانجا ومعشوقية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/></svg><b>مساحة صورة</b><small>1600 × 1000</small></div><span class="card-tag">جولات يوم</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>10 ساعات</span></div>
         <div class="card-body">
-          <div class="card-meta"><span class="chip">10 ساعات</span><span class="chip">من إسطنبول</span></div>
           <h3>سبانجا ومعشوقية</h3>
-          <p>معشوقية، الشرفة الزجاجية، شلالات محمودية، وبحيرة سبانجا.</p>
-          <p class="pack-price">من <b>160$</b> للسيارة — حتى 7 أشخاص</p>
-          <a class="btn btn--wa btn--sm btn--block" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%B3%D8%A8%D8%A7%D9%86%D8%AC%D8%A7%20%D9%88%D9%85%D8%B9%D8%B4%D9%88%D9%82%D9%8A%D8%A9%20%E2%80%94%20%D9%8A%D9%88%D9%85%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%A8%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن الجولة</a>
+          <p>بحيرة وشلالات وشرفة زجاجية في يوم واحد — بدون تنقلات ولا انتظار.</p>
+          <div class="pkg-route"><span>معشوقية</span><span>الشرفة الزجاجية</span><span>شلالات محمودية</span><span>بحيرة سبانجا</span></div>
+          <div class="card-meta"><span class="chip">من إسطنبول — من فندقك</span><span class="chip">Mercedes Vito + سائق عربي</span></div>
+          <div class="pkg-price"><span>من</span><b>160$</b><small>للسيارة — حتى 7 أشخاص</small></div>
+          <div class="pkg-actions">
+            <a class="btn btn--wa btn--sm" href="package.html?p=sapanca">التفاصيل</a>
+            <a class="btn btn--outline btn--sm" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%B3%D8%A8%D8%A7%D9%86%D8%AC%D8%A7%20%D9%88%D9%85%D8%B9%D8%B4%D9%88%D9%82%D9%8A%D8%A9" target="_blank" rel="noopener" aria-label="استفسار على واتساب عن سبانجا ومعشوقية"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
+          </div>
         </div>
       </article>
-      <article class="card pkg-card reveal">
+      <article class="card pkg-card" data-cat="day" data-dur="day" data-price="usd-mid" data-sort="265" data-nights="0" data-text="بورصة وأولو داغ شلال كستل، التلفريك إلى أولو داغ، ورشة المربى، والشجرة المعمّرة. شلال كستل تلفريك أولو داغ ورشة المربى الشجرة المعمّرة">
+        <div class="pkg-media"><div class="pkg-photo" role="img" aria-label="مساحة صورة الباقة — بانتظار صورة بورصة وأولو داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/></svg><b>مساحة صورة</b><small>1600 × 1000</small></div><span class="card-tag">جولات يوم</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>10 ساعات</span></div>
         <div class="card-body">
-          <div class="card-meta"><span class="chip">10 ساعات</span><span class="chip">من إسطنبول</span></div>
           <h3>بورصة وأولو داغ</h3>
           <p>شلال كستل، التلفريك إلى أولو داغ، ورشة المربى، والشجرة المعمّرة.</p>
-          <p class="pack-price">من <b>265$</b> للسيارة — حتى 7 أشخاص</p>
-          <a class="btn btn--wa btn--sm btn--block" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D9%88%D8%A3%D9%88%D9%84%D9%88%20%D8%AF%D8%A7%D8%BA%20%E2%80%94%20%D9%8A%D9%88%D9%85%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%A8%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن الجولة</a>
+          <div class="pkg-route"><span>شلال كستل</span><span>تلفريك أولو داغ</span><span>ورشة المربى</span><span>الشجرة المعمّرة</span></div>
+          <div class="card-meta"><span class="chip">من إسطنبول — من فندقك</span><span class="chip">Mercedes Vito + سائق عربي</span></div>
+          <div class="pkg-price"><span>من</span><b>265$</b><small>للسيارة — حتى 7 أشخاص</small></div>
+          <div class="pkg-actions">
+            <a class="btn btn--wa btn--sm" href="package.html?p=bursa">التفاصيل</a>
+            <a class="btn btn--outline btn--sm" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AC%D9%88%D9%84%D8%A9%20%D8%A8%D9%88%D8%B1%D8%B5%D8%A9%20%D9%88%D8%A3%D9%88%D9%84%D9%88%20%D8%AF%D8%A7%D8%BA" target="_blank" rel="noopener" aria-label="استفسار على واتساب عن بورصة وأولو داغ"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
+          </div>
         </div>
       </article>
-    </div>
-    <p class="price-note">الأسعار حسب قائمتنا الحالية، وبتتأكد وتوصلك مكتوبة على واتساب قبل الحجز. تذاكر المتاحف والغداء تُدفع في المكان.</p>
-  </div>
-</section>
-
-<section class="section" id="honeymoon">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">باقة شهر العسل</span>
-      <h2 class="section-title">خمس ليالٍ أو سبع — إسطنبول وسبانجا في برنامج&nbsp;واحد</h2>
-      <p class="section-sub">فندق 4 نجوم في شيشلي، كوخ في سبانجا، وجولات بسيارة Mercedes VIP مع سائق خاص. البرنامج مرتّب يوم بيوم، والسعر للزوجين معًا.</p>
-    </div>
-    <div class="grid grid--2">
-      <article class="card reveal">
-        <div class="card-media"><img src="assets/img/clean-cabin-6.jpg" alt="مسبح وإطلالة على بحيرة سبانجا" loading="lazy"><span class="card-tag">5 ليالٍ</span></div>
+      <article class="card pkg-card" data-cat="honeymoon" data-dur="5-6" data-price="eur" data-sort="101420" data-nights="5" data-text="شهر عسل — 5 ليالٍ ثلاث ليالٍ في فندق شيشلي وليلتان بكخ في سبانجا، مع جولات خاصة ويخت على البوسفور. إسطنبول بورصة سبانجا">
+        <div class="pkg-media"><div class="pkg-photo" role="img" aria-label="مساحة صورة الباقة — بانتظار صورة شهر عسل — 5 ليالٍ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/></svg><b>مساحة صورة</b><small>1600 × 1000</small></div><span class="card-tag">شهر عسل</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>5 ليالٍ · 6 أيام</span></div>
         <div class="card-body">
-          <h3>5 ليالٍ — 3 فندق + 2 كوخ</h3>
-          <p>ستة أيام: وصول، جولة إسطنبول ويخت البوسفور، بورصة، ثم ليلتان في كوخ سبانجا، وعودة.</p>
-          <p class="pack-price">من <b>1,420</b> يورو للزوجين</p>
-          <a class="btn btn--wa btn--sm btn--block" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%20%E2%80%94%205%20%D9%84%D9%8A%D8%A7%D9%84%20%283%20%D9%84%D9%8A%D8%A7%D9%84%20%D9%81%D9%86%D8%AF%D9%82%20%2B%202%20%D9%84%D9%8A%D8%A7%D9%84%20%D9%83%D9%88%D8%AE%29." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن الباقة — 5 ليالٍ</a>
+          <h3>شهر عسل — 5 ليالٍ</h3>
+          <p>ثلاث ليالٍ في فندق شيشلي وليلتان بكخ في سبانجا، مع جولات خاصة ويخت على البوسفور.</p>
+          <div class="pkg-route"><span>إسطنبول</span><span>بورصة</span><span>سبانجا</span></div>
+          <div class="card-meta"><span class="chip">من مطار إسطنبول</span><span class="chip">Mercedes VIP + سائق خاص طول البرنامج</span></div>
+          <div class="pkg-price"><span>من</span><b>1,420</b><small>يورو للزوجين</small></div>
+          <div class="pkg-actions">
+            <a class="btn btn--wa btn--sm" href="package.html?p=honeymoon-5">التفاصيل</a>
+            <a class="btn btn--outline btn--sm" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%20%E2%80%94%205%20%D9%84%D9%8A%D8%A7%D9%84%D9%8D%20%283%20%D9%84%D9%8A%D8%A7%D9%84%D9%8D%20%D9%81%D9%86%D8%AF%D9%82%20%2B%202%20%D9%84%D9%8A%D8%A7%D9%84%D9%8D%20%D9%83%D9%88%D8%AE%29" target="_blank" rel="noopener" aria-label="استفسار على واتساب عن شهر عسل — 5 ليالٍ"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
+          </div>
         </div>
       </article>
-      <article class="card reveal">
-        <div class="card-media"><img src="assets/img/cabin-lake.jpg" alt="كوخ في سبانجا على البحيرة" loading="lazy"><span class="card-tag">7 ليالٍ</span></div>
+      <article class="card pkg-card" data-cat="honeymoon" data-dur="7-8" data-price="eur" data-sort="101620" data-nights="7" data-text="شهر عسل — 7 ليالٍ نفس برنامج الخمس ليالٍ بالضبط، مع ليلتين زيادة في إسطنبول ويومين حرّين بدون جولات. إسطنبول بورصة سبانجا">
+        <div class="pkg-media"><div class="pkg-photo" role="img" aria-label="مساحة صورة الباقة — بانتظار صورة شهر عسل — 7 ليالٍ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/></svg><b>مساحة صورة</b><small>1600 × 1000</small></div><span class="card-tag">شهر عسل</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>7 ليالٍ · 8 أيام</span></div>
         <div class="card-body">
-          <h3>7 ليالٍ — 5 فندق + 2 كوخ</h3>
-          <p>نفس البرنامج بالضبط، مع ليلتين زيادة في فندق إسطنبول — يومان حرّان بدون جولات.</p>
-          <p class="pack-price">من <b>1,620</b> يورو للزوجين</p>
-          <a class="btn btn--wa btn--sm btn--block" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%20%E2%80%94%207%20%D9%84%D9%8A%D8%A7%D9%84%20%285%20%D9%84%D9%8A%D8%A7%D9%84%20%D9%81%D9%86%D8%AF%D9%82%20%2B%202%20%D9%84%D9%8A%D8%A7%D9%84%20%D9%83%D9%88%D8%AE%29." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن الباقة — 7 ليالٍ</a>
+          <h3>شهر عسل — 7 ليالٍ</h3>
+          <p>نفس برنامج الخمس ليالٍ بالضبط، مع ليلتين زيادة في إسطنبول ويومين حرّين بدون جولات.</p>
+          <div class="pkg-route"><span>إسطنبول</span><span>بورصة</span><span>سبانجا</span></div>
+          <div class="card-meta"><span class="chip">من مطار إسطنبول</span><span class="chip">Mercedes VIP + سائق خاص طول البرنامج</span></div>
+          <div class="pkg-price"><span>من</span><b>1,620</b><small>يورو للزوجين</small></div>
+          <div class="pkg-actions">
+            <a class="btn btn--wa btn--sm" href="package.html?p=honeymoon-7">التفاصيل</a>
+            <a class="btn btn--outline btn--sm" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%20%E2%80%94%207%20%D9%84%D9%8A%D8%A7%D9%84%D9%8D%20%285%20%D9%84%D9%8A%D8%A7%D9%84%D9%8D%20%D9%81%D9%86%D8%AF%D9%82%20%2B%202%20%D9%84%D9%8A%D8%A7%D9%84%D9%8D%20%D9%83%D9%88%D8%AE%29" target="_blank" rel="noopener" aria-label="استفسار على واتساب عن شهر عسل — 7 ليالٍ"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
+          </div>
+        </div>
+      </article>
+      <article class="card pkg-card" data-cat="driver" data-dur="10" data-price="eur" data-sort="101140" data-nights="9" data-text="برنامج 10 أيام بسائق من المطار للمطار: إسطنبول، المدينة القديمة، ويومان في سبانجا — بسيارة واحدة وسائق خاص. إسطنبول سبانجا إسطنبول">
+        <div class="pkg-media"><div class="pkg-photo" role="img" aria-label="مساحة صورة الباقة — بانتظار صورة برنامج 10 أيام بسائق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="m4 17 4.5-4.5 3 3L15 11l5 5"/></svg><b>مساحة صورة</b><small>1600 × 1000</small></div><span class="card-tag">برنامج بسائق</span><span class="pkg-dur"><svg aria-hidden="true"><use href="#i-clock"/></svg>10 أيام · 9 ليالٍ</span></div>
+        <div class="card-body">
+          <h3>برنامج 10 أيام بسائق</h3>
+          <p>من المطار للمطار: إسطنبول، المدينة القديمة، ويومان في سبانجا — بسيارة واحدة وسائق خاص.</p>
+          <div class="pkg-route"><span>إسطنبول</span><span>سبانجا</span><span>إسطنبول</span></div>
+          <div class="card-meta"><span class="chip">من مطار إسطنبول</span><span class="chip">سيارة واحدة + سائق خاص طول الرحلة</span></div>
+          <div class="pkg-price"><span>من</span><b>1,140</b><small>يورو لشخصين</small></div>
+          <div class="pkg-actions">
+            <a class="btn btn--wa btn--sm" href="package.html?p=program-10">التفاصيل</a>
+            <a class="btn btn--outline btn--sm" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%2010%20%D8%A3%D9%8A%D8%A7%D9%85%20%D8%A8%D8%B3%D8%A7%D8%A6%D9%82" target="_blank" rel="noopener" aria-label="استفسار على واتساب عن برنامج 10 أيام بسائق"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
+          </div>
         </div>
       </article>
     </div>
-    <p class="price-note">الأسعار للزوجين (شخصين) معًا — مش للفرد. السعر النهائي بيتأكد حسب توفر الفندق والكوخ بتاريخك، وبيوصلك مكتوبًا على واتساب قبل أي دفع.</p>
-  </div>
-</section>
 
-<section class="section section--sand">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">5 ليالٍ</span>
-      <h2 class="section-title">البرنامج يوم بيوم — ستة أيام</h2>
-      <p class="section-sub">من 1,420 يورو للزوجين.</p>
-    </div>
-    <ol class="plan-days reveal">
-          <li class="plan-day">
-            <span class="plan-day__n">1</span>
-            <div><b>الوصول</b><p>استقبال في المطار وترانسفير إلى الفندق في شيشلي.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">2</span>
-            <div><b>إسطنبول</b><p>جولة غالاتابورت، برج غلطة، تقسيم، ويخت خاص على البوسفور.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">3</span>
-            <div><b>بورصة</b><p>القرية العثمانية، تلفريك بورصة، والشجرة المعمّرة.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">4</span>
-            <div><b>سبانجا</b><p>جولة سفاري، الشرفة الزجاجية، وغابة أورمانيا — المبيت في الكوخ.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">5</span>
-            <div><b>محمودية وسبانجا</b><p>محمودية، تلفريك سبانجا، وبحيرة سبانجا — المبيت في الكوخ.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">6</span>
-            <div><b>العودة</b><p>ترانسفير إلى المطار.</p></div>
-          </li>
-    </ol>
-    <div style="margin-top:26px"><a class="btn btn--wa" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%20%E2%80%94%205%20%D9%84%D9%8A%D8%A7%D9%84%20%283%20%D9%84%D9%8A%D8%A7%D9%84%20%D9%81%D9%86%D8%AF%D9%82%20%2B%202%20%D9%84%D9%8A%D8%A7%D9%84%20%D9%83%D9%88%D8%AE%29." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن باقة 5 ليالٍ</a></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">7 ليالٍ</span>
-      <h2 class="section-title">البرنامج يوم بيوم — ثمانية أيام</h2>
-      <p class="section-sub">نفس البرنامج مع يومين حرّين في إسطنبول — من 1,620 يورو للزوجين.</p>
-    </div>
-    <ol class="plan-days reveal">
-          <li class="plan-day">
-            <span class="plan-day__n">1</span>
-            <div><b>الوصول</b><p>استقبال في المطار وترانسفير إلى الفندق في شيشلي.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">2</span>
-            <div><b>إسطنبول</b><p>جولة غالاتابورت، برج غلطة، تقسيم، ويخت خاص على البوسفور.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">3</span>
-            <div><b>بورصة</b><p>القرية العثمانية، تلفريك بورصة، والشجرة المعمّرة.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">4</span>
-            <div><b>يوم حر في إسطنبول</b><p>بدون جولات — يوم إضافي في باقة 7 ليالٍ.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">5</span>
-            <div><b>يوم حر في إسطنبول</b><p>بدون جولات — يوم إضافي في باقة 7 ليالٍ.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">6</span>
-            <div><b>سبانجا</b><p>جولة سفاري، الشرفة الزجاجية، وغابة أورمانيا — المبيت في الكوخ.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">7</span>
-            <div><b>محمودية وسبانجا</b><p>محمودية، تلفريك سبانجا، وبحيرة سبانجا — المبيت في الكوخ.</p></div>
-          </li>
-          <li class="plan-day">
-            <span class="plan-day__n">8</span>
-            <div><b>العودة</b><p>ترانسفير إلى المطار.</p></div>
-          </li>
-    </ol>
-    <p class="fhint" style="margin-top:14px">اليومان الحرّان بدون جولات — تقضيهما كيف ما تحب. الفرق بين الباقتين هو ليلتان إضافيتان بالفندق، بدون أي جولات إضافية.</p>
-    <div style="margin-top:22px"><a class="btn btn--wa" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%B9%D8%B3%D9%84%20%E2%80%94%207%20%D9%84%D9%8A%D8%A7%D9%84%20%285%20%D9%84%D9%8A%D8%A7%D9%84%20%D9%81%D9%86%D8%AF%D9%82%20%2B%202%20%D9%84%D9%8A%D8%A7%D9%84%20%D9%83%D9%88%D8%AE%29." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن باقة 7 ليالٍ</a></div>
-  </div>
-</section>
-
-<section class="section section--sand">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">التفاصيل</span>
-      <h2 class="section-title">شو داخل كل باقة وشو لأ</h2>
-    </div>
-    <div class="grid grid--2">
-      <div class="card reveal"><div class="card-body">
-        <h3>باقة 5 ليالٍ — 1,420 يورو للزوجين</h3>
-        <ul class="checks">
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>فندق 4 نجوم في شيشلي — 3 ليالٍ مع الفطور.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>كوخ سبانجا — ليلتان، ومسبح الكوخ الدافئ مشمول.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>كل الجولات بسيارة Mercedes VIP مع سائق خاص.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>جولة بورصة: القرية العثمانية، التلفريك، والشجرة المعمّرة.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>يخت خاص على البوسفور.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ترانسفير المطار ذهابًا وعودة.</span></li>
-        </ul>
-      </div></div>
-      <div class="card reveal"><div class="card-body">
-        <h3>باقة 7 ليالٍ — 1,620 يورو للزوجين</h3>
-        <ul class="checks">
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>نفس برنامج 5 ليالٍ بالضبط.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>فندق شيشلي — 5 ليالٍ بدل 3، مع الفطور.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>كوخ سبانجا — ليلتان.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>يومان حرّان في إسطنبول بدون جولات.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>نفس الجولات واليخت والترانسفير، بدون أي إضافة.</span></li>
-        </ul>
-      </div></div>
-    </div>
-    <div class="grid" style="margin-top:22px">
-      <div class="card reveal"><div class="card-body">
-        <h3>خارج السعر — بالباقتين</h3>
-        <ul class="checks checks--no">
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></span><span>تذاكر الطيران غير مشمولة.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></span><span>الفطور بالفندق فقط — الكوخ بدون فطور.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></span><span>الجاكوزي مش مضمون — بيعتمد على الكوخ المتوفر بتاريخك.</span></li>
-        </ul>
-      </div></div>
+    <div class="pkg-notes">
+      <h3>ملاحظات الأسعار</h3>
+      <p>الأسعار حسب قائمتنا الحالية، وبتتأكد وتوصلك مكتوبة على واتساب قبل الحجز. تذاكر المتاحف والغداء تُدفع في المكان.</p><p>الأسعار للزوجين (شخصين) معًا — مش للفرد. السعر النهائي بيتأكد حسب توفر الفندق والكوخ بتاريخك، وبيوصلك مكتوبًا على واتساب قبل أي دفع.</p><p>من 1,140 يورو لشخصين — البرنامج بسيارة وسائق، والإقامة مش من ضمن السعر ومنقدر نضيفها في نفس العرض.</p>
     </div>
   </div>
 </section>
-
-<section class="section section--sand">
-  <div class="container split split--rev">
-    <div class="split-media reveal"><img src="assets/img/vito-ext2.jpg" alt="مرسيدس Vito" loading="lazy"></div>
-    <div class="reveal">
-      <span class="eyebrow">برنامج متعدد الأيام</span>
-      <h2 class="section-title">سيارة وسائق معك طول الإقامة</h2>
-      <p class="section-sub">مناسب للعائلات والمجموعات التي تريد مدينة ومدينة، مع وقفات في الطريق.</p>
-      <ul class="checks">
-        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>سيارة واحدة وسائق خاص لعدة أيام، بين إسطنبول وسبانجا وبورصة.</span></li>
-        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>برنامج يومي مرن: جولات، أسواق، مطاعم، أو أيام راحة.</span></li>
-        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ترانسفير المطار في بداية الرحلة ونهايتها.</span></li>
-        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>يمكن دمج الإقامة (فندق/كوخ) مع السيارة في عرض واحد.</span></li>
-      </ul>
-      <p class="price-note">برنامج 10 أيام جاهز: من <b>1,140</b> يورو لشخصين — الأيام تحت.</p>
-      <div style="margin-top:26px"><a class="btn btn--wa" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D9%8A%D8%A7%D9%85." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 2.9 17.9L1 23l5.3-1.8A11.9 11.9 0 1 0 20.5 3.5Z" stroke-linejoin="round"/><path d="M8.5 8.2c.3-.7.6-.7 1-.7h.8c.3 0 .6 0 .9.7l.9 2c.1.3 0 .5-.2.8l-.6.7c-.2.2-.3.4-.1.7a8 8 0 0 0 3.7 3.2c.3.1.5.1.7-.1l.8-.9c.2-.2.4-.2.7-.1l2.2 1c.3.2.5.3.5.5 0 .7-.3 2-1.2 2.7-.8.6-2 1-3.2.7-1.3-.3-3.4-1.1-5.6-3.1-2.2-2-3.3-4-3.6-4.9-.3-1 0-2.1.5-2.8Z" stroke-linejoin="round"/></svg>اطلب برنامجًا</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--sand" id="program-10">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">برنامج 10 أيام</span>
-      <h2 class="section-title">عشرة أيام بسيارة وسائق — من المطار&nbsp;للمطار</h2>
-      <p class="section-sub">برنامج جاهز لشخصين: استقبال، المدينة القديمة، يومان في سبانجا، والعودة — بسيارة واحدة وسائق خاص طول الرحلة.</p>
-      <p class="price-note">من <b>1,140</b> يورو لشخصين — البرنامج بسيارة وسائق، والإقامة مش من ضمن السعر ومنقدر نضيفها في نفس العرض.</p>
-    </div>
-    <ol class="plan-days reveal">
-      <li class="plan-day">
-        <span class="plan-day__n">1</span>
-        <div><b>الوصول</b><p>استقبال في المطار وترانسفير إلى الفندق في إسطنبول.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">2</span>
-        <div><b>المدينة القديمة</b><p>آيا صوفيا، السلطان أحمد، قصر توبكابي، وصهريج البازيليك — مع غداء محلي.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">3</span>
-        <div><b>إلى سبانجا</b><p>الطريق إلى سبانجا مع وقفات: معشوقية والشرفة الزجاجية.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">4</span>
-        <div><b>سبانجا</b><p>شلالات محمودية وبحيرة سبانجا — المبيت في سبانجا.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">5</span>
-        <div><b>سبانجا</b><p>يوم ثانٍ مع السيارة والسائق، والبرنامج على راحتك: بحيرة، أسواق، أو مطاعم.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">6</span>
-        <div><b>العودة إلى إسطنبول</b><p>ترانسفير إلى إسطنبول مع وقفات على الطريق.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">7</span>
-        <div><b>أورطاكوي وأميرغان</b><p>كورنيش أورطاكوي، حديقة أميرغان، وإطلالة أولوس.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">8</span>
-        <div><b>غلطة ودولما بهجة</b><p>قصر دولما بهجة، غالاتابورت، برج غلطة، والاستقلال.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">9</span>
-        <div><b>الجانب الآسيوي</b><p>برج الفتاة، أوسكودار، وساحة إمار.</p></div>
-      </li>
-      <li class="plan-day">
-        <span class="plan-day__n">10</span>
-        <div><b>التوديع</b><p>ترانسفير إلى المطار.</p></div>
-      </li>
-    </ol>
-    <div style="margin-top:26px"><a class="btn btn--wa" href="https://wa.me/905392917965?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%2010%20%D8%A3%D9%8A%D8%A7%D9%85%20%D8%A8%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%88%D8%B3%D8%A7%D8%A6%D9%82." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن برنامج 10 أيام</a></div>
-  </div>
-</section>
-
 
 <section class="section">
   <div class="container">
@@ -396,7 +333,6 @@
     </div>
   </div>
 </section>
-
 <section class="section"><div class="container"><div class="cta-band reveal">
   <div>
     <h2>بدك برنامج كامل؟</h2>
@@ -457,5 +393,54 @@
 
 
 <script src="/assets/js/app.js" defer></script>
+<script>
+(function(){
+  var grid=document.getElementById('pkgGrid'); if(!grid) return;
+  var cards=[].slice.call(grid.querySelectorAll('.pkg-card'));
+  var q=document.getElementById('pfQ'), sort=document.getElementById('pfSort'),
+      count=document.getElementById('pfCount'), empty=document.getElementById('pfEmpty'),
+      reset=document.getElementById('pfReset');
+  var state={q:'',cat:'all',dur:'all',price:'all',sort:'def'};
+  function chipGroup(id,key){
+    var box=document.getElementById(id); if(!box) return;
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('.fchip'); if(!b) return;
+      [].forEach.call(box.querySelectorAll('.fchip'),function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+      b.classList.add('on'); b.setAttribute('aria-pressed','true');
+      state[key]=b.getAttribute('data-v'); apply();
+    });
+  }
+  chipGroup('pfCat','cat'); chipGroup('pfDur','dur'); chipGroup('pfPrice','price');
+  if(q) q.addEventListener('input',function(){state.q=q.value.trim().toLowerCase(); apply();});
+  if(sort) sort.addEventListener('change',function(){state.sort=sort.value; apply();});
+  if(reset) reset.addEventListener('click',function(){
+    state={q:'',cat:'all',dur:'all',price:'all',sort:'def'};
+    if(q) q.value=''; if(sort) sort.value='def';
+    [].forEach.call(document.querySelectorAll('.pkg-filters .fchip'),function(x){
+      var on=x.getAttribute('data-v')==='all'; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false');
+    });
+    apply();
+  });
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){
+      var ok=true;
+      if(state.cat!=='all' && c.getAttribute('data-cat')!==state.cat) ok=false;
+      if(state.dur!=='all' && c.getAttribute('data-dur')!==state.dur) ok=false;
+      if(state.price!=='all' && c.getAttribute('data-price')!==state.price) ok=false;
+      if(state.q && c.getAttribute('data-text').toLowerCase().indexOf(state.q)<0) ok=false;
+      c.style.display=ok?'':'none';
+      if(ok) shown++;
+    });
+    var sorted=cards.slice();
+    if(state.sort==='price') sorted.sort(function(a,b){return +a.getAttribute('data-sort') - +b.getAttribute('data-sort');});
+    if(state.sort==='dur') sorted.sort(function(a,b){return +a.getAttribute('data-nights') - +b.getAttribute('data-nights');});
+    sorted.forEach(function(c){grid.appendChild(c);});
+    if(count) count.textContent = shown===0 ? 'ما في باقة مطابقة' : (shown===1 ? 'باقة واحدة' : shown + ' باقات');
+    if(empty) empty.classList.toggle('on', shown===0);
+  }
+  apply();
+})();
+</script>
 </body>
 </html>
