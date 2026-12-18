@@ -30,6 +30,19 @@
 <link rel="stylesheet" href="/assets/css/port.css">
 <link rel="stylesheet" href="/assets/css/styles.css">
 <link rel="stylesheet" href="/assets/css/inner.css">
+<style>
+/* live result count pinned under the header while the filters are on screen:
+   the results grid sits far below the chips, so a tap must show its effect here. */
+.cabin-live{position:sticky;top:calc(var(--header-h) + 8px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:14px 0 0;padding:10px 12px;border-radius:14px;background:#E6F2EA;border:1px solid #BFE0CC;
+  box-shadow:0 8px 20px -14px rgba(15,122,64,.65)}
+.cabin-live[hidden]{display:none}
+.cabin-live__n{font-size:14px;font-weight:800;color:#0F7A40}
+.cabin-live__go{font:inherit;font-size:13px;font-weight:800;color:#fff;background:#128C4A;border:0;border-radius:999px;
+  padding:8px 14px;cursor:pointer;white-space:nowrap}
+.cabin-live__go[hidden]{display:none}
+@media (max-width:560px){.cabin-live{top:calc(var(--header-h) + 6px);padding:9px 11px}.cabin-live__n{font-size:13.5px}}
+</style>
 </head>
 <body class="inner">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -118,6 +131,11 @@
         <div class="fchips" id="regionSeg" role="group" aria-label="المنطقة">
           <button type="button" class="fchip on" data-region="كل المناطق">سبانجا والمناطق حولها</button>
         </div>
+      </div>
+
+      <div class="cabin-live" id="cabinLive" hidden>
+        <span class="cabin-live__n" id="cabinLiveN"></span>
+        <button type="button" class="cabin-live__go" id="cabinLiveGo">شوف النتائج</button>
       </div>
 
       <div class="fsec">
@@ -294,6 +312,34 @@
 
 
 
+<script>
+/* mirror the filtered count next to the filter chips, so a tap gives instant feedback. */
+(function () {
+  var live = document.getElementById('cabinLive');
+  var num = document.getElementById('cabinLiveN');
+  var go = document.getElementById('cabinLiveGo');
+  var res = document.getElementById('cabinResults');
+  if (!live || !num || !go || !res) { return; }
+  function sync() {
+    var head = res.querySelector('.cresults__head b');
+    if (head) {
+      var m = (head.textContent || '').match(/[0-9]+/);
+      num.textContent = (m ? m[0] : '') + ' خيار مطابق';
+      go.hidden = false;
+    } else {
+      var alt = res.querySelector('.cresults__alt b');
+      num.textContent = alt ? alt.textContent : '';
+      go.hidden = true;
+    }
+    live.hidden = !num.textContent;
+  }
+  new MutationObserver(sync).observe(res, { childList: true, subtree: true });
+  go.addEventListener('click', function () {
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  sync();
+})();
+</script>
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/datepick.js" defer></script>
 <script src="/assets/js/cabins.js" defer></script>
