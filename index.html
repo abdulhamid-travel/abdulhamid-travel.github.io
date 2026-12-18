@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Manrope:wght@600..800&display=swap">
 <link rel="stylesheet" href="/assets/css/port.css">
 <link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/protect.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -276,12 +277,7 @@
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__media">
-      <picture>
-        <source media="(max-width:760px)" type="image/webp" srcset="/assets/img/hero-night-mobile-900.webp 900w, /assets/img/hero-night-mobile-600.webp 600w" sizes="100vw">
-        <source media="(max-width:760px)" type="image/jpeg" srcset="/assets/img/hero-night-mobile-900.jpg 900w, /assets/img/hero-night-mobile-600.jpg 600w" sizes="100vw">
-        <source type="image/webp" srcset="/assets/img/hero-night-desktop-1600.webp 1600w, /assets/img/hero-night-desktop-1100.webp 1100w, /assets/img/hero-night-desktop-800.webp 800w" sizes="100vw">
-        <img src="/assets/img/hero-night-desktop-1600.jpg" width="1600" height="900" alt="إسطنبول ليلاً على البوسفور، المساجد مضاءة على الماء" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="pw-ph" role="img" aria-label="إسطنبول ليلاً على البوسفور، المساجد مضاءة على الماء" data-photo="/assets/img/hero-night-desktop-1600.jpg"></div>
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
@@ -359,7 +355,7 @@
         </ol>
       </div>
       <div class="arrival__media" data-reveal>
-        <img src="/assets/img/arrival-driver-1000.jpg" width="1000" height="667" alt="مقاعد جلدية فاخرة داخل سيارة Vito VIP" loading="lazy" decoding="async">
+        <div class="pw-ph" role="img" aria-label="مقاعد جلدية فاخرة داخل سيارة Vito VIP" data-photo="/assets/img/arrival-driver-1000.jpg" style="background-image:url('/assets/img/arrival-driver-1000.jpg')"></div>
         <p class="arrival__badge"><svg aria-hidden="true"><use href="#i-shield"/></svg>عرض سعر قبل أي دفع</p>
       </div>
     </div>
@@ -497,23 +493,23 @@
       </div>
       <div class="villas__mosaic" data-reveal>
         <figure data-lb data-full="/assets/img/villa-01-1200.jpg" data-cap="مسبح خاص وإطلالة على البحيرة">
-          <img src="/assets/img/villa-01-760.webp" width="760" height="507" alt="كوخ خشبي بمسبح خاص عند الغروب وإطلالة على البحيرة" loading="lazy" decoding="async">
+          <div class="pw-ph" role="img" aria-label="كوخ خشبي بمسبح خاص عند الغروب وإطلالة على البحيرة" data-photo="/assets/img/villa-01-760.webp" style="background-image:url('/assets/img/villa-01-760.webp')"></div>
           <figcaption>مسبح خاص · إطلالة على البحيرة</figcaption>
         </figure>
         <figure data-lb data-full="/assets/img/villa-02-600.jpg" data-cap="مسبح خاص">
-          <img src="/assets/img/villa-02-600.webp" width="600" height="373" alt="مسبح خاص بجانب الكوخ" loading="lazy" decoding="async">
+          <div class="pw-ph" role="img" aria-label="مسبح خاص بجانب الكوخ" data-photo="/assets/img/villa-02-600.webp" style="background-image:url('/assets/img/villa-02-600.webp')"></div>
           <figcaption>مسبح خاص</figcaption>
         </figure>
         <figure data-lb data-full="/assets/img/villa-03-600.jpg" data-cap="غرفة نوم وجاكوزي">
-          <img src="/assets/img/villa-03-600.webp" width="600" height="349" alt="غرفة نوم بسرير مزدوج وجاكوزي" loading="lazy" decoding="async">
+          <div class="pw-ph" role="img" aria-label="غرفة نوم بسرير مزدوج وجاكوزي" data-photo="/assets/img/villa-03-600.webp" style="background-image:url('/assets/img/villa-03-600.webp')"></div>
           <figcaption>غرفة نوم وجاكوزي</figcaption>
         </figure>
         <figure data-lb data-full="/assets/img/villa-04-600.jpg" data-cap="مسبح خاص">
-          <img src="/assets/img/villa-04-600.webp" width="600" height="373" alt="ماء المسبح الأزرق" loading="lazy" decoding="async">
+          <div class="pw-ph" role="img" aria-label="ماء المسبح الأزرق" data-photo="/assets/img/villa-04-600.webp" style="background-image:url('/assets/img/villa-04-600.webp')"></div>
           <figcaption>مسبح خاص</figcaption>
         </figure>
         <figure data-lb data-full="/assets/img/villa-05-600.jpg" data-cap="شرفة على البحيرة">
-          <img src="/assets/img/villa-05-600.webp" width="600" height="206" alt="شرفة خشبية تطل على البحيرة" loading="lazy" decoding="async">
+          <div class="pw-ph" role="img" aria-label="شرفة خشبية تطل على البحيرة" data-photo="/assets/img/villa-05-600.webp" style="background-image:url('/assets/img/villa-05-600.webp')"></div>
           <figcaption>شرفة على البحيرة</figcaption>
         </figure>
       </div>
@@ -555,7 +551,7 @@
       </div>
       <div class="fleet">
         <article class="car" data-reveal>
-          <div class="car__media"><img src="/assets/img/fleet-vito-760.webp" width="760" height="950" alt="سيارة Vito سوداء من الأمام" loading="lazy" decoding="async"></div>
+          <div class="car__media"><div class="pw-ph" role="img" aria-label="سيارة Vito سوداء من الأمام" data-photo="/assets/img/fleet-vito-760.webp" style="background-image:url('/assets/img/fleet-vito-760.webp')"></div></div>
           <div class="car__body">
             <h3 class="car__name">Vito</h3>
             <p class="car__for">مناسب للعائلات الصغيرة والأمتعة الكثيرة.</p>
@@ -563,7 +559,7 @@
           </div>
         </article>
         <article class="car" data-reveal>
-          <div class="car__media"><img src="/assets/img/fleet-vito-vip-760.webp" width="760" height="950" alt="مقاعد جلدية وإضاءة داخل Vito VIP" loading="lazy" decoding="async"></div>
+          <div class="car__media"><div class="pw-ph" role="img" aria-label="مقاعد جلدية وإضاءة داخل Vito VIP" data-photo="/assets/img/fleet-vito-vip-760.webp" style="background-image:url('/assets/img/fleet-vito-vip-760.webp')"></div></div>
           <div class="car__body">
             <h3 class="car__name">Vito VIP</h3>
             <p class="car__for">مقاعد فاخرة وإضاءة هادئة، للوصول بترحيب.</p>
@@ -571,7 +567,7 @@
           </div>
         </article>
         <article class="car" data-reveal>
-          <div class="car__media"><img src="/assets/img/fleet-sprinter-760.webp" width="760" height="950" alt="حافلة Sprinter سوداء" loading="lazy" decoding="async"></div>
+          <div class="car__media"><div class="pw-ph" role="img" aria-label="حافلة Sprinter سوداء" data-photo="/assets/img/fleet-sprinter-760.webp" style="background-image:url('/assets/img/fleet-sprinter-760.webp')"></div></div>
           <div class="car__body">
             <h3 class="car__name">Sprinter</h3>
             <p class="car__for">للمجموعات والرحلات الطويلة.</p>
@@ -717,10 +713,11 @@
   <button class="lb__close" type="button" aria-label="إغلاق"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <button class="lb__prev" type="button" aria-label="السابق"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
   <button class="lb__next" type="button" aria-label="التالي"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-  <img src="/assets/img/villa-01-1200.jpg" alt="" width="1200" height="800">
+  <div class="lb__box"><img class="pw-img" draggable="false" src="/assets/img/villa-01-1200.jpg" alt="" width="1200" height="800"></div>
   <p class="lb__cap"></p>
 </div>
 
 <script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/protect.js" defer></script>
 </body>
 </html>

@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/css/port.css">
 <link rel="stylesheet" href="/assets/css/styles.css">
 <link rel="stylesheet" href="/assets/css/inner.css">
+<link rel="stylesheet" href="/assets/css/protect.css">
 </head>
 <body class="inner">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -128,7 +129,7 @@
       </div>
     </div>
     <div class="split-media reveal">
-      <img src="assets/img/vito-ext.jpg" alt="مرسيدس Vito سوداء بانتظار العميل" loading="lazy">
+      <div class="pw-ph" role="img" aria-label="مرسيدس Vito سوداء بانتظار العميل" data-photo="assets/img/vito-ext.jpg" style="background-image:url('assets/img/vito-ext.jpg')"></div>
       <div class="float-card"><span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2" stroke-linecap="round"/></svg></span><div><b>متابعة الرحلة</b><span>السائق ينتظر حتى خروجك</span></div></div>
     </div>
   </div>
@@ -144,7 +145,7 @@
     <div class="grid grid--3" role="group" aria-label="اختيار سيارة الترانسفير">
       <button type="button" class="card pick reveal" data-cls="ستاندرد" aria-pressed="false">
         <span class="pick__mark" aria-hidden="true">✓</span>
-        <div class="card-media"><img src="assets/img/vito-ext2.jpg" alt="مرسيدس Vito" loading="lazy"><span class="card-tag">الأكثر طلبًا</span></div>
+        <div class="card-media"><div class="pw-ph" role="img" aria-label="مرسيدس Vito" data-photo="assets/img/vito-ext2.jpg" style="background-image:url('assets/img/vito-ext2.jpg')"></div><span class="card-tag">الأكثر طلبًا</span></div>
         <div class="card-body">
           <h3>Standard Vito</h3>
           <p>مرسيدس Vito مكيّفة، مناسبة للعائلات والمجموعات الصغيرة مع الأمتعة.</p>
@@ -156,7 +157,7 @@
       </button>
       <button type="button" class="card pick reveal" data-cls="VIP" aria-pressed="false">
         <span class="pick__mark" aria-hidden="true">✓</span>
-        <div class="card-media"><img src="assets/img/vito-vip.jpg" alt="مقصورة Vito VIP" loading="lazy"><span class="card-tag">VIP</span></div>
+        <div class="card-media"><div class="pw-ph" role="img" aria-label="مقصورة Vito VIP" data-photo="assets/img/vito-vip.jpg" style="background-image:url('assets/img/vito-vip.jpg')"></div><span class="card-tag">VIP</span></div>
         <div class="card-body">
           <h3>Vito VIP</h3>
           <p>مقصورة VIP بمقاعد مريحة وشاشة وإضاءة داخلية — للرحلات الطويلة والاستقبالات.</p>
@@ -168,7 +169,7 @@
       </button>
       <button type="button" class="card pick reveal" data-cls="حجم كبير" aria-pressed="false">
         <span class="pick__mark" aria-hidden="true">✓</span>
-        <div class="card-media"><img src="assets/img/sprinter.jpg" alt="مرسيدس Sprinter" loading="lazy"><span class="card-tag">للمجموعات</span></div>
+        <div class="card-media"><div class="pw-ph" role="img" aria-label="مرسيدس Sprinter" data-photo="assets/img/sprinter.jpg" style="background-image:url('assets/img/sprinter.jpg')"></div><span class="card-tag">للمجموعات</span></div>
         <div class="card-body">
           <h3>Sprinter / Crafter</h3>
           <p>للمجموعات الكبيرة والأمتعة الكثيرة — أكثر من 7 أشخاص أو أكثر من 6 حقائب كبيرة.</p>
@@ -413,5 +414,6 @@
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/datepick.js" defer></script>
 <script src="/assets/js/transfer.js" defer></script>
+<script src="/assets/js/protect.js" defer></script>
 </body>
 </html>

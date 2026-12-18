@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/css/port.css">
 <link rel="stylesheet" href="/assets/css/styles.css">
 <link rel="stylesheet" href="/assets/css/inner.css">
+<link rel="stylesheet" href="/assets/css/protect.css">
 <style>
 /* live result count pinned under the header while the filters are on screen:
    the results grid sits far below the chips, so a tap must show its effect here. */
@@ -224,11 +225,11 @@
     <div class="section-head"><span class="eyebrow">من الأكواخ</span><h2 class="section-title">لمحة من الخيارات</h2>
       <p class="section-sub">الصور من مجموعة الأكواخ التي نعمل معها — نرسل لك صورًا كاملة وتفاصيل كل كوخ عند الطلب.</p></div>
     <div class="gallery reveal">
-      <figure><img src="assets/img/clean-cabin-6.jpg" alt="مسبح خاص وإطلالة على البحيرة" loading="lazy"><figcaption>مسبح خاص · إطلالة بحيرة</figcaption></figure>
-      <figure><img src="assets/img/clean-cabin-1.jpg" alt="مسبح على التلة" loading="lazy"><figcaption>مسبح على التلة</figcaption></figure>
-      <figure><img src="assets/img/clean-cabin-2.jpg" alt="كوخ خشبي" loading="lazy"><figcaption>كوخ خشبي بحديقة</figcaption></figure>
-      <figure><img src="assets/img/clean-cabin-3.jpg" alt="فيلا ليلاً" loading="lazy"><figcaption>فيلا بمسبح مضاء</figcaption></figure>
-      <figure><img src="assets/img/clean-cabin-4.jpg" alt="غرفة نوم وجاكوزي" loading="lazy"><figcaption>غرفة نوم وجاكوزي</figcaption></figure>
+      <figure><div class="pw-ph" role="img" aria-label="مسبح خاص وإطلالة على البحيرة" data-photo="assets/img/clean-cabin-6.jpg" style="background-image:url('assets/img/clean-cabin-6.jpg')"></div><figcaption>مسبح خاص · إطلالة بحيرة</figcaption></figure>
+      <figure><div class="pw-ph" role="img" aria-label="مسبح على التلة" data-photo="assets/img/clean-cabin-1.jpg" style="background-image:url('assets/img/clean-cabin-1.jpg')"></div><figcaption>مسبح على التلة</figcaption></figure>
+      <figure><div class="pw-ph" role="img" aria-label="كوخ خشبي" data-photo="assets/img/clean-cabin-2.jpg" style="background-image:url('assets/img/clean-cabin-2.jpg')"></div><figcaption>كوخ خشبي بحديقة</figcaption></figure>
+      <figure><div class="pw-ph" role="img" aria-label="فيلا ليلاً" data-photo="assets/img/clean-cabin-3.jpg" style="background-image:url('assets/img/clean-cabin-3.jpg')"></div><figcaption>فيلا بمسبح مضاء</figcaption></figure>
+      <figure><div class="pw-ph" role="img" aria-label="غرفة نوم وجاكوزي" data-photo="assets/img/clean-cabin-4.jpg" style="background-image:url('assets/img/clean-cabin-4.jpg')"></div><figcaption>غرفة نوم وجاكوزي</figcaption></figure>
     </div>
   </div>
 </section>
@@ -249,7 +250,7 @@
         <a class="btn btn--outline" href="packages.html#honeymoon">باقات شهر عسل</a>
       </div>
     </div>
-    <div class="split-media reveal"><img src="assets/img/cabin-lake.jpg" alt="كوخ بمسبح خاص عند الغروب" loading="lazy"></div>
+    <div class="split-media reveal"><div class="pw-ph" role="img" aria-label="كوخ بمسبح خاص عند الغروب" data-photo="assets/img/cabin-lake.jpg" style="background-image:url('assets/img/cabin-lake.jpg')"></div></div>
   </div>
 </section>
 
@@ -343,5 +344,6 @@
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/datepick.js" defer></script>
 <script src="/assets/js/cabins.js" defer></script>
+<script src="/assets/js/protect.js" defer></script>
 </body>
 </html>
