@@ -1,5 +1,5 @@
 /* أكواخ تركيا — search panel.
-   Filters assets/data/cabins.json (292 rows, alias names only, no prices) and hands
+   Filters assets/data/cabins.json (139 rows with a photo, alias names only, no prices) and hands
    the request to WhatsApp. Region chips are built from the data so the list always
    matches the inventory. */
 (function () {
