@@ -14,6 +14,17 @@ body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-in
              linear-gradient(to left,rgba(7,11,17,.62) 0%,rgba(7,11,17,.24) 58%,rgba(7,11,17,.04) 100%)}
 .page-hero .container{max-width:1240px;margin:0 auto;background:none;border:0;border-radius:0;box-shadow:none;
   padding:calc(var(--header-h) + clamp(34px,5vw,64px)) var(--gutter) clamp(38px,5vw,62px)}
+/* per-page header media: every band carries the place the page is about.
+   Pages with footage play it; the rest use their own photo. */
+.ph-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  z-index:-2;pointer-events:none;background:#0B1020;
+  filter:brightness(1.22) contrast(1.02) saturate(1.1)}
+.page-hero--villa::before{background-image:url('/assets/img/hero-villa-poster.jpg');filter:brightness(1.06) contrast(1.02) saturate(1.05)}
+.page-hero--cabin08::before{background-image:url('/assets/img/hero-cabin08-poster.jpg');filter:brightness(1.06) contrast(1.02) saturate(1.05)}
+.page-hero--cabin07::before{background-image:url('/assets/img/cabin-07w/v1.jpg');background-position:center 45%;filter:brightness(1.02) contrast(1) saturate(1.08)}
+.page-hero--transfers::before{background-image:url('/assets/img/sprinter.jpg');filter:brightness(1.24) contrast(.99) saturate(1.08)}
+.page-hero--packages::before{background-image:url('/assets/img/villa-sapanca-1/v4.jpg');background-position:center 82%;filter:brightness(1.08) contrast(1) saturate(1.06)}
+@media (prefers-reduced-motion:reduce){.ph-video{display:none}}
 .page-hero h1,.page-hero p,.page-hero .crumbs{text-shadow:0 2px 22px rgba(5,8,12,.72),0 1px 3px rgba(5,8,12,.6)}
 .page-hero h1{font-family:var(--font-ar);font-weight:900;letter-spacing:-.01em;color:#fff;max-width:22ch}
 .page-hero p{color:var(--on-dark-muted);margin-top:16px}
