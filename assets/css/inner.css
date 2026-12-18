@@ -3,10 +3,14 @@
 
 body{background:var(--white);padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px))}
 
-/* page band: the same dark field as the home hero, without the photo */
-.page-hero{display:block;min-height:0;background:radial-gradient(120% 130% at 82% -10%,#1B2540 0,#0B1020 52%,#070A12 100%);
-  color:var(--on-dark);padding:0;overflow:visible}
-.page-hero::before,.page-hero::after{display:none}
+/* page band: the home hero's dark field with the page photo behind it */
+.page-hero{display:block;min-height:0;background:#0B1020;position:relative;isolation:isolate;
+  color:var(--on-dark);padding:0;overflow:hidden}
+.page-hero::before{display:block;content:"";position:absolute;inset:0;z-index:-2;
+  transform:scale(1.02);animation:none;filter:saturate(1.06)}
+.page-hero::after{display:block;content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(7,11,17,.58) 0%,rgba(7,11,17,.72) 58%,rgba(7,11,17,.94) 100%),
+             linear-gradient(to left,rgba(7,11,17,.9) 0%,rgba(7,11,17,.46) 58%,rgba(7,11,17,.22) 100%)}
 .page-hero .container{max-width:1240px;margin:0 auto;background:none;border:0;border-radius:0;box-shadow:none;
   padding:calc(var(--header-h) + clamp(34px,5vw,64px)) var(--gutter) clamp(38px,5vw,62px)}
 .page-hero h1{font-family:var(--font-ar);font-weight:900;letter-spacing:-.01em;color:#fff;max-width:22ch}
