@@ -1,0 +1,56 @@
+/* Travel in Türkiye · ABDULHAMID — photo protection layer (shared by every page).
+   Photos are CSS backgrounds on a div, so there is no image element to
+   long-press, save, copy or share on iOS Safari or Android Chrome.
+   A transparent shield over each photo takes the long-press, and the phone
+   number sits faint in the middle of every photo, tilted -25 degrees. */
+
+:root{
+  --pw-wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 420'%3E%3Cg transform='rotate(-25 450 210)'%3E%3Ctext x='450' y='210' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='62' fill='none' stroke='%23000000' stroke-opacity='.85' stroke-width='9' stroke-linejoin='round'%3E%2B90 539 291 79 65%3C/text%3E%3Ctext x='450' y='210' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='62' fill='%23ffffff'%3E%2B90 539 291 79 65%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pw-ph{position:relative;display:block;inline-size:100%;block-size:100%;isolation:isolate;
+  background-position:center;background-size:cover;background-repeat:no-repeat;overflow:hidden;
+  -webkit-user-select:none;-moz-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-user-drag:none;pointer-events:none}
+/* the transparent shield: a long-press lands here, never on the photo */
+.pw-ph::before{content:"";position:absolute;inset:0;z-index:1;background:transparent;pointer-events:auto;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+/* the watermark: one faint number in the middle of each photo */
+.pw-ph::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.25;
+  background-image:var(--pw-wm);background-repeat:no-repeat;background-position:center;background-size:86% auto}
+
+/* anything still served as an <img> (viewer, safety net) cannot be picked up either */
+img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pw-img{pointer-events:none!important;-webkit-touch-callout:none!important}
+
+/* size rules: mirror the old <img> layout so nothing shifts */
+.card-media .pw-ph{inline-size:100%;block-size:100%;transition:transform .8s var(--ease)}
+.card:hover .card-media .pw-ph{transform:scale(1.06)}
+.gallery .pw-ph{inline-size:100%;block-size:100%;transition:transform .9s var(--ease),filter .5s}
+.gallery figure:hover .pw-ph{transform:scale(1.07)}
+.fleet .pw-ph{inline-size:100%;block-size:100%;background-position:center 55%;transition:transform .9s var(--ease)}
+.fleet figure:hover .pw-ph{transform:scale(1.06)}
+.car__media .pw-ph{inline-size:100%;block-size:100%;transition:transform var(--t-3) var(--ease)}
+.car:hover .car__media .pw-ph{transform:scale(1.04)}
+.hero__media .pw-ph{inline-size:100%;block-size:100%;background-position:center 42%;transform:scale(1.06);
+  background-image:url(/assets/img/hero-night-desktop-1600.jpg)}
+@media (max-width:760px){.hero__media .pw-ph{background-image:url(/assets/img/hero-night-mobile-900.jpg)}}
+.tile__media .pw-ph{inline-size:100%;block-size:100%;transition:transform var(--t-3) var(--ease)}
+.tile:hover .tile__media .pw-ph{transform:scale(1.04)}
+.arrival__media .pw-ph{inline-size:100%;block-size:auto;aspect-ratio:3/2}
+.villas__mosaic .pw-ph{inline-size:100%;block-size:100%;transition:transform var(--t-3) var(--ease)}
+.villas__mosaic figure:hover .pw-ph{transform:scale(1.05)}
+.split-media .pw-ph{position:relative;z-index:1;border-radius:24px;box-shadow:var(--shadow-lg);
+  inline-size:100%;block-size:auto;aspect-ratio:3/2}
+.pkg-media .pw-ph,.dp-media .pw-ph,.ccard__ph .pw-ph{inline-size:100%;block-size:100%}
+.vc-gallery .pw-ph{inline-size:100%;block-size:100%;transition:transform .8s var(--ease)}
+.vc-gallery figure:hover .pw-ph{transform:scale(1.05)}
+
+/* full-size viewer on the home page */
+.lb__box{position:relative;display:inline-block;line-height:0}
+.lb__box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;
+  background-image:var(--pw-wm);background-repeat:no-repeat;background-position:center;background-size:86% auto}
+
+@media (prefers-reduced-motion:reduce){
+  .pw-ph{transition:none!important;transform:none!important}
+}
