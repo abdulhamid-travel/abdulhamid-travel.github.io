@@ -127,9 +127,9 @@
     var idx = 0, lbLast = null;
     function render(i) {
       idx = (i + figs.length) % figs.length;
-      var fig = figs[idx], img = fig.querySelector('img');
-      lbImg.src = img.getAttribute('data-full') || img.src;
-      lbImg.alt = img.alt;
+      var fig = figs[idx], img = fig.querySelector('.pw-ph, img');
+      lbImg.src = img.getAttribute('data-full') || img.getAttribute('data-photo') || (img.tagName === 'IMG' ? img.src : '');
+      lbImg.alt = img.getAttribute('aria-label') || img.getAttribute('alt') || '';
       if (lbCap) lbCap.textContent = fig.getAttribute('data-cap') || '';
     }
     function openLb(i) {
