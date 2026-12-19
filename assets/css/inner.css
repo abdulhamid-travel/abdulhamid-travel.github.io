@@ -208,6 +208,8 @@ html.client-mode .site-header .burger,
 html.client-mode #sheet,
 html.client-mode .foot,
 html.client-mode .stay-back{display:none!important}
+html.client-mode a[href$=".html"],
+html.client-mode a[href*=".html?"]{display:none!important}
 html.client-mode .site-header{padding-block:8px}
 html.client-mode .site-header .brand{pointer-events:none;cursor:default}
 html.client-mode .site-header .container{justify-content:space-between}
