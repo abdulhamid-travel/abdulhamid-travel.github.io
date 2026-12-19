@@ -54,3 +54,12 @@ img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-tou
 @media (prefers-reduced-motion:reduce){
   .pw-ph{transition:none!important;transform:none!important}
 }
+
+/* photos that already carry the number baked in: no second CSS mark on top */
+.ccard__ph .pw-ph::after,
+.pw-ph[data-photo*="villa-167/"]::after,
+.pw-ph[data-photo*="villa-sapanca-1/"]::after,
+.pw-ph[data-photo*="cabin-07w/"]::after,
+.pw-ph[data-photo*="cabin-08z2/"]::after,
+.pw-ph[data-photo*="villa-166-still"]::after,
+.pw-ph[data-photo*="villa-166-thumb"]::after{content:none!important}
