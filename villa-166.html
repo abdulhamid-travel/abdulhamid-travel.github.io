@@ -54,7 +54,7 @@
 .stay-fact small{display:block;font-size:.76rem;font-weight:800;color:var(--muted)}
 .stay-fact b{display:block;margin-top:4px;font-size:1rem;color:var(--text)}
 @media(max-width:860px){.stay-facts{grid-template-columns:1fr 1fr}}
-.stay-side{display:grid;gap:clamp(14px,2.2vw,22px);align-content:start;min-width:0}
+.stay-side{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.2vw,22px);align-content:start;min-width:0}
 @media(min-width:900px){
   .stay-top{grid-template-columns:minmax(300px,400px) minmax(0,1fr);align-items:start}
   .stay-video{grid-column:1;align-self:start}
