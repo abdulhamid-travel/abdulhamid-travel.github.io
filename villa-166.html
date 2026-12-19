@@ -54,12 +54,11 @@
 .stay-fact small{display:block;font-size:.76rem;font-weight:800;color:var(--muted)}
 .stay-fact b{display:block;margin-top:4px;font-size:1rem;color:var(--text)}
 @media(max-width:860px){.stay-facts{grid-template-columns:1fr 1fr}}
+.stay-side{display:grid;gap:clamp(14px,2.2vw,22px);align-content:start;min-width:0}
 @media(min-width:900px){
   .stay-top{grid-template-columns:minmax(300px,400px) minmax(0,1fr);align-items:start}
-  .stay-video{grid-column:1;grid-row:1/span 2;align-self:start}
-  .stay-head{grid-column:2;grid-row:1}
-  .stay-facts{grid-column:2;grid-row:2}
-  .stay-about{grid-column:2;grid-row:3}
+  .stay-video{grid-column:1;align-self:start}
+  .stay-side{grid-column:2}
   .stay-video__note{text-align:start}
 }
 @media(min-width:900px) and (max-width:1200px){.stay-facts{grid-template-columns:1fr 1fr}}
@@ -121,48 +120,52 @@
     <a class="stay-back" href="cabins.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>رجوع إلى كل الأكواخ والفلل</a>
     <div id="stayRoot" data-listing="فيلا 166">
       <div class="stay-top">
-      <div class="stay-video">
-        <div class="stay-video__frame">
-          <video id="v166" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="assets/img/villa-166-poster.jpg" width="480" height="864" aria-label="مقاطع فيلا 166">
-            <source id="v166src" src="assets/video/villa-166-clip.mp4" type="video/mp4">
-            متصفحك ما بيدعم تشغيل الفيديو.
-          </video>
+  <div class="stay-video">
+          <div class="stay-video__frame">
+            <video id="v166" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="assets/img/villa-166-poster.jpg" width="480" height="864" aria-label="مقاطع فيلا 166">
+              <source id="v166src" src="assets/video/villa-166-clip.mp4" type="video/mp4">
+              متصفحك ما بيدعم تشغيل الفيديو.
+            </video>
+          </div>
+          <div class="stay-clips" role="group" aria-label="مقاطع الفيلا — اضغط على المقطع لتشغيله">
+            <button class="stay-clip is-on" type="button" aria-pressed="true" data-src="assets/video/villa-166-clip.mp4" data-poster="assets/img/villa-166-poster.jpg">
+              <span class="stay-clip__im" style="background-image:url('assets/img/villa-166-thumb-1.jpg')"></span>
+              <span class="stay-clip__n">1</span><span class="stay-clip__t">0:24</span>
+            </button>
+            <button class="stay-clip" type="button" aria-pressed="false" data-src="assets/video/villa-166-clip-2.mp4" data-poster="assets/img/villa-166-thumb-2.jpg">
+              <span class="stay-clip__im" style="background-image:url('assets/img/villa-166-thumb-2.jpg')"></span>
+              <span class="stay-clip__n">2</span><span class="stay-clip__t">1:41</span>
+            </button>
+            <button class="stay-clip" type="button" aria-pressed="false" data-src="assets/video/villa-166-clip-3.mp4" data-poster="assets/img/villa-166-thumb-3.jpg">
+              <span class="stay-clip__im" style="background-image:url('assets/img/villa-166-thumb-3.jpg')"></span>
+              <span class="stay-clip__n">3</span><span class="stay-clip__t">0:28</span>
+            </button>
+          </div>
+          <p class="stay-video__note">ثلاث مقاطع من الفيلا نفسها — اضغط على أي مقطع لتشغيله.</p>
         </div>
-        <div class="stay-clips" role="group" aria-label="مقاطع الفيلا — اضغط على المقطع لتشغيله">
-          <button class="stay-clip is-on" type="button" aria-pressed="true" data-src="assets/video/villa-166-clip.mp4" data-poster="assets/img/villa-166-poster.jpg">
-            <span class="stay-clip__im" style="background-image:url('assets/img/villa-166-thumb-1.jpg')"></span>
-            <span class="stay-clip__n">1</span><span class="stay-clip__t">0:24</span>
-          </button>
-          <button class="stay-clip" type="button" aria-pressed="false" data-src="assets/video/villa-166-clip-2.mp4" data-poster="assets/img/villa-166-thumb-2.jpg">
-            <span class="stay-clip__im" style="background-image:url('assets/img/villa-166-thumb-2.jpg')"></span>
-            <span class="stay-clip__n">2</span><span class="stay-clip__t">1:41</span>
-          </button>
-          <button class="stay-clip" type="button" aria-pressed="false" data-src="assets/video/villa-166-clip-3.mp4" data-poster="assets/img/villa-166-thumb-3.jpg">
-            <span class="stay-clip__im" style="background-image:url('assets/img/villa-166-thumb-3.jpg')"></span>
-            <span class="stay-clip__n">3</span><span class="stay-clip__t">0:28</span>
-          </button>
-        </div>
-        <p class="stay-video__note">ثلاث مقاطع من الفيلا نفسها — اضغط على أي مقطع لتشغيله.</p>
-      </div>
-      <div class="stay-head">
-        <h1>فيلا 166</h1>
-        <p>فيلا 3+1 على مفهوم الشاطئ في ما شوكية — مسبح مدفأ، حديقة على شكل شاطئ رملي، مدفأة وشواية، جوّا الطبيعة وقريب من المركز.</p>
-        <ul class="stay-chips">
-          <li>3 غرف نوم</li><li>مسبح خاص</li><li>مسبح مدفأ</li><li>حديقة شاطئ</li><li>مدفأة</li><li>شواية</li>
-        </ul>
-      </div>
-      <div class="stay-facts">
-        <div class="stay-fact"><svg aria-hidden="true"><use href="#i-cabin"/></svg><small>النوع</small><b>فيلا كاملة 3+1</b></div>
-        <div class="stay-fact"><svg aria-hidden="true"><use href="#i-users"/></svg><small>غرف النوم</small><b>3 غرف</b></div>
-        <div class="stay-fact"><svg aria-hidden="true"><use href="#i-pool"/></svg><small>المسبح</small><b>خاص — مدفأ</b></div>
-        <div class="stay-fact"><svg aria-hidden="true"><use href="#i-pin"/></svg><small>المنطقة</small><b>سبانجا — ما شوكية</b></div>
-      </div>
-      </div>
-
+  <div class="stay-side">
+      <div class="stay-side">
+            <div class="stay-head">
+              <h1>فيلا 166</h1>
+              <p>فيلا 3+1 على مفهوم الشاطئ في ما شوكية — مسبح مدفأ، حديقة على شكل شاطئ رملي، مدفأة وشواية، جوّا الطبيعة وقريب من المركز.</p>
+              <ul class="stay-chips">
+                <li>3 غرف نوم</li><li>مسبح خاص</li><li>مسبح مدفأ</li><li>حديقة شاطئ</li><li>مدفأة</li><li>شواية</li>
+              </ul>
+            </div>
+            <div class="stay-facts">
+              <div class="stay-fact"><svg aria-hidden="true"><use href="#i-cabin"/></svg><small>النوع</small><b>فيلا كاملة 3+1</b></div>
+              <div class="stay-fact"><svg aria-hidden="true"><use href="#i-users"/></svg><small>غرف النوم</small><b>3 غرف</b></div>
+              <div class="stay-fact"><svg aria-hidden="true"><use href="#i-pool"/></svg><small>المسبح</small><b>خاص — مدفأ</b></div>
+              <div class="stay-fact"><svg aria-hidden="true"><use href="#i-pin"/></svg><small>المنطقة</small><b>سبانجا — ما شوكية</b></div>
+            </div>
+            </div>
       <div class="stay-about">
-        <h2>عن الفيلا</h2>
-        <p>فيلا 3+1 معمولة على مفهوم الشاطئ: الحديقة مقسومة على شكل شاطئ رملي حوالين المسبح، والبيت جوّا الخضرة — تفتح الباب وتلاقي حالك بعيد عن ضجة المدينة. المسبح مدفأ، وفي مدفأة للّيالي الباردة، وشواية للعشا برّا. المكان هادي وواسع، مناسب للعائلات مع أولادهم، وقريب من مركز ما شوكية والأسواق والمطاعم، ومن بحيرة سابانجا.</p>
-      </div>
+              <h2>عن الفيلا</h2>
+              <p>فيلا 3+1 معمولة على مفهوم الشاطئ: الحديقة مقسومة على شكل شاطئ رملي حوالين المسبح، والبيت جوّا الخضرة — تفتح الباب وتلاقي حالك بعيد عن ضجة المدينة. المسبح مدفأ، وفي مدفأة للّيالي الباردة، وشواية للعشا برّا. المكان هادي وواسع، مناسب للعائلات مع أولادهم، وقريب من مركز ما شوكية والأسواق والمطاعم، ومن بحيرة سابانجا.</p>
+            </div>
+  </div>
+</div>
+
       <section class="stay-sec">
         <h2>المواصفات</h2>
         <ul class="stay-specs">
