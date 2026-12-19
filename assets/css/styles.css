@@ -518,9 +518,7 @@ body{background:var(--white);line-height:1.75}
   .mbar{display:grid}
   .hero{min-height:100svh;max-height:none}
   .hero__inner{padding-block-start:calc(var(--header-h) + 24px);padding-block-end:40px}
-  .hero__scrim{background:
-    linear-gradient(to top,rgba(5,8,14,.97) 0%,rgba(5,8,14,.93) 32%,rgba(5,8,14,.74) 54%,rgba(5,8,14,.34) 74%,rgba(5,8,14,.58) 100%),
-    radial-gradient(120% 62% at 50% 74%,rgba(5,8,14,.62) 0%,rgba(5,8,14,0) 72%)}
+  .hero__scrim{background:linear-gradient(to top,rgba(5,8,14,.92) 0%,rgba(5,8,14,.8) 34%,rgba(5,8,14,.5) 58%,rgba(5,8,14,.18) 78%,rgba(5,8,14,.42) 100%)}
   .hero h1{font-size:clamp(1.7rem,1.2rem + 4.4vw,2.3rem);line-height:1.24}
   .hero .btn-row{gap:10px}
   .hero .btn{flex:1 1 100%}
