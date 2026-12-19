@@ -1,11 +1,13 @@
-/* أكواخ تركيا — one page per listing.
-   stay.html?id=<row id> renders a single row from assets/data/cabins.json:
-   the photo, the specs, the region and the WhatsApp request for that exact
-   property. The hand-built pages (villa-92, cabin-07, cabin-08) keep their own
-   files; this page redirects to them when a row carries a `u`. */
+/* أكواخ تركيا — one page per listing, on the same page design as villa-92 /
+   cabin-07 / cabin-08. stay.html?id=<row id> renders a single row from
+   assets/data/cabins.json: hero band with the name, the chips, the facts and the
+   photo, then the specs, the two boxes and the WhatsApp request.
+   Rows that carry a `u` (the hand-built pages) redirect to their own file. */
 (function () {
   'use strict';
   var WA = 'https://wa.me/905392917965?text=';
+  var TEL = 'tel:+905392917965';
+  var TICK = '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   var root = document.getElementById('stayRoot');
   if (!root) { return; }
 
@@ -28,10 +30,19 @@
     return 'بدون إطلالة بحيرة';
   }
 
+  function kindOf(r) { return r.t === 'كوخ' ? 'كوخ كامل' : 'فيلا كاملة'; }
+
+  function bedText(r, short) {
+    if (r.bd === undefined) { return '—'; }
+    if (r.bd === 1) { return short ? 'غرفة' : 'غرفة نوم واحدة'; }
+    if (r.bd === 2) { return short ? 'غرفتان' : 'غرفتا نوم'; }
+    return r.bd + (short ? ' غرف' : ' غرف نوم');
+  }
+
   function specs(r) {
     var L = [];
     if (r.bd !== undefined) {
-      L.push(r.bd === 1 ? 'غرفة نوم' : (r.bd === 2 ? 'غرفتا نوم' : (r.bd <= 10 ? r.bd + ' غرف نوم' : r.bd + ' غرفة')));
+      L.push(r.bd === 1 ? 'غرفة نوم' : (r.bd === 2 ? 'غرفتا نوم' : r.bd + ' غرف نوم'));
     }
     if (r.pl === 1) { L.push('مسبح خاص'); }
     else if (r.pl === 0) { L.push('بدون مسبح'); }
@@ -43,10 +54,8 @@
 
   function checks(r) {
     var L = [];
-    L.push((r.t === 'كوخ' ? 'كوخ كامل' : 'فيلا كاملة') + ' في ' + r.ar + '.');
-    if (r.bd !== undefined) {
-      L.push(r.bd === 1 ? 'غرفة نوم واحدة.' : (r.bd === 2 ? 'غرفتا نوم.' : r.bd + ' غرف نوم.'));
-    }
+    L.push(kindOf(r) + ' في ' + r.ar + '.');
+    if (r.bd !== undefined) { L.push(bedText(r, false) + '.'); }
     if (r.pl === 1) { L.push('مسبح خاص داخل المنشأة.'); }
     else if (r.pl === 0) { L.push('بدون مسبح.'); }
     if (r.hp === 1) { L.push('المسبح مدفأ.'); }
@@ -66,59 +75,101 @@
 
   function photoUrl(r) { return r.ph ? ('assets/img/' + r.ph) : ''; }
 
+  function fact(icon, label, value) {
+    return '<div class="dp-fact"><svg aria-hidden="true"><use href="#' + icon + '"/></svg><small>' + label + '</small><b>' + value + '</b></div>';
+  }
+
   function render(r) {
     document.title = r.a + ' — Travel in Türkiye';
     var ph = photoUrl(r);
-    var hero = ph
-      ? '<div class="stay-hero"><div class="pw-ph" role="img" aria-label="' + esc(r.a + ' — ' + r.ar) + '" data-photo="' + esc(ph) + '" style="background-image:url(\'' + esc(ph) + '\')"></div>' +
-        '<span class="stay-hero__tag">' + esc(r.ar) + '</span>' +
-        '<span class="stay-hero__n">' + esc(r.a) + '</span></div>'
-      : '<div class="stay-hero"><div class="pw-ph pw-ph--none" role="img" aria-label="' + esc(r.a) + '"></div><span class="stay-hero__tag">' + esc(r.ar) + '</span></div>';
+    var sp = specs(r);
+    var msg = WA + encodeURIComponent(message(r));
+    var route = sp.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
+    var lead = kindOf(r) + ' في ' + r.ar + (sp.length ? ' — ' + sp.join(' · ') : '') + '. معك على واتساب من أول سؤال لآخر يوم.';
 
-    var chips = specs(r).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var media = ph
+      ? '<div class="dp-media"><div class="pw-ph" role="img" aria-label="' + esc(r.a + ' — ' + r.ar) + '" data-photo="' + esc(ph) + '" style="background-image:url(\'' + esc(ph) + '\')"></div>' +
+        '<span class="card-tag">' + esc(r.ar) + '</span></div>'
+      : '<div class="dp-media"><div class="pw-ph pw-ph--none" role="img" aria-label="' + esc(r.a) + '"></div>' +
+        '<span class="card-tag">' + esc(r.ar) + '</span></div>';
 
-    var facts = '<div class="stay-facts">' +
-      '<div class="stay-fact"><svg aria-hidden="true"><use href="#i-cabin"/></svg><small>النوع</small><b>' + (r.t === 'كوخ' ? 'كوخ كامل' : 'فيلا كاملة') + '</b></div>' +
-      '<div class="stay-fact"><svg aria-hidden="true"><use href="#i-users"/></svg><small>غرف النوم</small><b>' + (r.bd === undefined ? '—' : (r.bd === 1 ? 'غرفة' : (r.bd === 2 ? 'غرفتان' : r.bd + ' غرف'))) + '</b></div>' +
-      '<div class="stay-fact"><svg aria-hidden="true"><use href="#i-pool"/></svg><small>المسبح</small><b>' + (r.pl === 1 ? 'خاص' : 'بدون') + (r.hp === 1 ? ' — مدفأ' : '') + '</b></div>' +
-      '<div class="stay-fact"><svg aria-hidden="true"><use href="#i-pin"/></svg><small>المنطقة</small><b>' + esc(r.ar) + '</b></div>' +
+    var facts = '<div class="dp-facts">' +
+      fact('i-cabin', 'النوع', kindOf(r)) +
+      fact('i-clock', 'غرف النوم', bedText(r, true)) +
+      fact('i-pool', 'المسبح', (r.pl === 1 ? 'خاص' : 'بدون') + (r.hp === 1 ? ' — مدفأ' : '')) +
+      fact('i-pin', 'المنطقة', esc(r.ar)) +
       '</div>';
 
     var list = checks(r).map(function (t) {
-      return '<li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>' + esc(t) + '</span></li>';
+      return '<li>' + TICK + '<span>' + esc(t) + '</span></li>';
     }).join('');
 
-    var msg = WA + encodeURIComponent(message(r));
+    var photoNote = ph
+      ? 'الصور المتوفرة لهذا الخيار صورة واحدة على الموقع — باقي الصور منبعتها لك على واتساب مع السعر والتواريخ المتاحة.'
+      : 'صور هذا الخيار منبعتها لك على واتساب مع السعر والتواريخ المتاحة.';
 
-    root.innerHTML = hero +
-      '<div class="stay-head"><h1>' + esc(r.a) + '</h1>' +
-      '<p>' + esc(r.t === 'كوخ' ? 'كوخ كامل' : 'فيلا كاملة') + ' في ' + esc(r.ar) + ' — ' + esc(specs(r).join(' · ')) + '.</p>' +
-      '<ul class="stay-chips">' + chips + '</ul></div>' +
-      facts +
-      '<section class="stay-sec"><h2>المواصفات</h2><ul class="stay-specs">' + list + '</ul>' +
-      '<p class="stay-note">' + (ph
-        ? 'الصور المتوفرة لهذا الخيار صورة واحدة على الموقع — باقي الصور منبعتها لك على واتساب مع السعر والتواريخ المتاحة.'
-        : 'صور هذا الخيار منبعتها لك على واتساب مع السعر والتواريخ المتاحة.') +
-      ' المدفأة وعدد الحمامات منأكدهم لك على واتساب مع كل خيار.</p></section>' +
-      '<section class="stay-sec"><h2>الموقع</h2><ul class="stay-specs"><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>' + esc(r.ar) + ' — العنوان الكامل وطريقة الوصول بنبعتها على واتساب بعد تأكيد الحجز.</span></li></ul></section>' +
-      '<section class="stay-cta"><div class="cta-band"><div>' +
-      '<h2>بدك تحجز ' + esc(r.a) + ' أو تشوف باقي الصور؟</h2>' +
-      '<p>ابعتلنا التواريخ وعدد الأشخاص، وبنرد عليك بالصور كاملة والتوفر والسعر مكتوب قبل أي دفعة.</p>' +
-      '</div><div class="cta-actions">' +
-      '<a class="btn btn--wa" href="' + msg + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب ' + esc(r.a) + ' على واتساب</a>' +
-      '<a class="btn btn--ghost" href="tel:+905392917965"><svg aria-hidden="true"><use href="#i-phone"/></svg><bdi>+90 539 291 79 65</bdi></a>' +
+    root.innerHTML =
+      '<section class="page-hero page-hero--villa" id="dpHero"><div class="container"><div class="dp-hero">' +
+        '<div>' +
+          '<div class="dp-head"><h1>' + esc(r.a) + '</h1><p>' + esc(lead) + '</p></div>' +
+          '<div class="dp-route">' + route + '</div>' +
+          facts +
+        '</div>' +
+        '<div>' + media + '</div>' +
       '</div></div></section>' +
-      '<section class="stay-sec"><a class="btn btn--outline btn--block" href="cabins.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>رجوع إلى كل الأكواخ والفلل</a></section>';
 
+      '<section class="dp-section"><div class="container">' +
+        '<div class="dp-sub"><h2>المواصفات</h2></div>' +
+        '<ul class="checks vc-specs">' + list + '</ul>' +
+        '<p class="vc-note">' + photoNote + ' المدفأة وعدد الحمامات منأكدهم لك على واتساب مع كل خيار.</p>' +
+      '</div></section>' +
+
+      '<section class="dp-section" style="padding-top:0"><div class="container"><div class="dp-two">' +
+        '<div class="dp-box"><h3><svg aria-hidden="true"><use href="#i-pin"/></svg>الموقع</h3>' +
+          '<ul><li>' + TICK + '<span>' + esc(r.ar) + ' — قريبة من الأسواق والمطاعم والخدمات.</span></li></ul>' +
+          '<p class="pkg-note" style="margin-top:10px">العنوان الكامل وطريقة الوصول بنبعتها على واتساب بعد تأكيد الحجز.</p>' +
+        '</div>' +
+        '<div class="dp-box"><h3><svg aria-hidden="true"><use href="#i-check"/></svg>الخدمات والشروط</h3>' +
+          '<ul>' +
+            '<li>' + TICK + '<span>' + esc(kindOf(r)) + ' — ' + esc(bedText(r, false)) + '.</span></li>' +
+            '<li>' + TICK + '<span>' + (r.pl === 1 ? 'مسبح خاص' : 'بدون مسبح') + (r.hp === 1 ? ' مدفأ' : '') + (r.jc ? ' وجاكوزي داخلي' : '') + '.</span></li>' +
+            '<li>' + TICK + '<span>مفهوم عائلي، والمنشأة خالية من الكحول.</span></li>' +
+          '</ul>' +
+        '</div>' +
+      '</div></div></section>' +
+
+      '<section class="dp-section" style="padding-top:0"><div class="container">' +
+        '<div class="cta-band"><div>' +
+          '<h2>بدك تحجز ' + esc(r.a) + ' أو تسأل عن تاريخ؟</h2>' +
+          '<p>ابعتلنا التواريخ وعدد الأشخاص، وبنرد عليك بالصور كاملة والتوفر والسعر مكتوب قبل أي دفعة.</p>' +
+        '</div><div class="cta-actions">' +
+          '<a class="btn btn--wa" href="' + msg + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب ' + esc(r.a) + ' على واتساب</a>' +
+          '<a class="btn btn--ghost" href="' + TEL + '"><svg aria-hidden="true"><use href="#i-phone"/></svg><bdi>+90 539 291 79 65</bdi></a>' +
+        '</div></div>' +
+        '<div class="dp-buy" style="margin-top:16px">' +
+          '<div class="pkg-price"><span>السعر</span><b>حسب تاريخك</b><small>حسب الليالي وعدد الأشخاص — بيوصلك مكتوب على واتساب قبل أي دفعة</small></div>' +
+          '<a class="btn btn--outline" href="' + TEL + '"><svg aria-hidden="true"><use href="#i-phone"/></svg><bdi>+90 539 291 79 65</bdi></a>' +
+          '<a class="btn btn--wa" href="' + msg + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن التواريخ المتاحة</a>' +
+          '<p class="pkg-note">التواريخ المتاحة بتتأكد قبل أي دفعة.</p>' +
+        '</div>' +
+      '</div></section>';
+
+    var bar = document.getElementById('stayBar');
+    if (bar) {
+      var b = bar.querySelector('a.btn--wa');
+      if (b) { b.setAttribute('href', msg); }
+    }
     root.setAttribute('data-listing', r.a);
     root.setAttribute('data-id', r.id);
   }
 
   function missing() {
-    root.innerHTML = '<div class="stay-missing"><h1>الخيار غير موجود</h1>' +
-      '<p>يمكن الرابط قديم أو الرقم مش صح. كل الخيارات المتوفرة موجودة على صفحة الأكواخ، وبنساعدك تختار على واتساب.</p>' +
+    root.innerHTML = '<section class="dp-section"><div class="container"><div class="dp-box">' +
+      '<h3>الخيار غير موجود</h3>' +
+      '<p class="pkg-note" style="margin:10px 0 16px">يمكن الرابط قديم أو الرقم مش صح. كل الخيارات المتوفرة موجودة على صفحة الأكواخ، وبنساعدك تختار على واتساب.</p>' +
       '<a class="btn btn--wa" href="' + WA + encodeURIComponent('مرحبًا، بدي أسأل عن خيار كوخ أو فيلا.') + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل على واتساب</a> ' +
-      '<a class="btn btn--outline" href="cabins.html">كل الأكواخ والفلل</a></div>';
+      '<a class="btn btn--outline" href="cabins.html">كل الأكواخ والفلل</a>' +
+      '</div></div></section>';
   }
 
   function find(DATA, key) {
