@@ -156,6 +156,8 @@
 .vc-foot .brand__name{color:#fff}
 .vc-foot .brand__mark{background:var(--gold);color:#0B1020}
 </style>
+<style>/* الصور محفور عليها الرقم داخل الملف — منخفي العلامة المكرّرة من الطبقة */
+.pw-nomark::after{content:none!important}</style>
 </head>
 <body class="inner">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -195,7 +197,7 @@
     </div>
     <div>
       <div class="dp-media">
-        <div class="pw-ph" role="img" aria-label="فيلا بمسبح خاص مدفأ في سبانجا" data-photo="assets/img/villa-167/v167-hero.jpg" style="background-image:url('assets/img/villa-167/v167-hero.jpg')"></div>
+        <div class="pw-ph pw-nomark" role="img" aria-label="فيلا بمسبح خاص مدفأ في سبانجا" data-photo="assets/img/villa-167/v167-hero.jpg" style="background-image:url('assets/img/villa-167/v167-hero.jpg')"></div>
         <span class="card-tag">سبانجا</span>
       </div>
     </div>
@@ -203,27 +205,40 @@
 </div></section>
 
 <section class="dp-section"><div class="container">
+  <div class="dp-sub"><h2>فيديو الفيلا</h2></div>
+  <div class="vc-video">
+    <div class="vc-phone-frame">
+      <video id="v167" autoplay muted loop playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture poster="assets/img/villa-167/v167-poster.jpg" width="540" height="960">
+        <source src="assets/video/villa-167.mp4" type="video/mp4">
+        متصفحك ما بيدعم تشغيل الفيديو.
+      </video>
+    </div>
+    <p class="vc-note">مقطع من الفيلا نفسها — بدون صوت ويلف لحاله.</p>
+  </div>
+</div></section>
+
+<section class="dp-section"><div class="container">
   <div class="dp-sub"><h2>صور الفيلا</h2></div>
   <div class="vc-gallery">
-      <figure><div class="pw-ph" role="img" aria-label="الفيلا والمسبح ليلاً" data-photo="assets/img/villa-167/v167-01.jpg" style="background-image:url('assets/img/villa-167/v167-01.jpg')"></div><figcaption>الفيلا والمسبح ليلاً</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="الفيلا من برّا" data-photo="assets/img/villa-167/v167-02.jpg" style="background-image:url('assets/img/villa-167/v167-02.jpg')"></div><figcaption>الفيلا من برّا</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="المسبح وجلسة برّا" data-photo="assets/img/villa-167/v167-03.jpg" style="background-image:url('assets/img/villa-167/v167-03.jpg')"></div><figcaption>المسبح وجلسة برّا</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="المسبح ليلاً" data-photo="assets/img/villa-167/v167-04.jpg" style="background-image:url('assets/img/villa-167/v167-04.jpg')"></div><figcaption>المسبح ليلاً</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="المسبح والجلسة الخارجية" data-photo="assets/img/villa-167/v167-05.jpg" style="background-image:url('assets/img/villa-167/v167-05.jpg')"></div><figcaption>المسبح والجلسة الخارجية</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="الحديقة والمسبح" data-photo="assets/img/villa-167/v167-06.jpg" style="background-image:url('assets/img/villa-167/v167-06.jpg')"></div><figcaption>الحديقة والمسبح</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="المسبح والجلسة ليلاً" data-photo="assets/img/villa-167/v167-07.jpg" style="background-image:url('assets/img/villa-167/v167-07.jpg')"></div><figcaption>المسبح والجلسة ليلاً</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="الشواية وجلسة الحديقة" data-photo="assets/img/villa-167/v167-08.jpg" style="background-image:url('assets/img/villa-167/v167-08.jpg')"></div><figcaption>الشواية وجلسة الحديقة</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="جلسة على المسبح" data-photo="assets/img/villa-167/v167-09.jpg" style="background-image:url('assets/img/villa-167/v167-09.jpg')"></div><figcaption>جلسة على المسبح</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="الحديقة من الجهة الثانية" data-photo="assets/img/villa-167/v167-10.jpg" style="background-image:url('assets/img/villa-167/v167-10.jpg')"></div><figcaption>الحديقة من الجهة الثانية</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="الفيلا والمسبح نهاراً" data-photo="assets/img/villa-167/v167-11.jpg" style="background-image:url('assets/img/villa-167/v167-11.jpg')"></div><figcaption>الفيلا والمسبح نهاراً</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="الصالون ومنطقة الطعام" data-photo="assets/img/villa-167/v167-12.jpg" style="background-image:url('assets/img/villa-167/v167-12.jpg')"></div><figcaption>الصالون ومنطقة الطعام</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="الصالون والمطبخ من الأعلى" data-photo="assets/img/villa-167/v167-13.jpg" style="background-image:url('assets/img/villa-167/v167-13.jpg')"></div><figcaption>الصالون والمطبخ من الأعلى</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="الصالون والدرج" data-photo="assets/img/villa-167/v167-14.jpg" style="background-image:url('assets/img/villa-167/v167-14.jpg')"></div><figcaption>الصالون والدرج</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="المطبخ" data-photo="assets/img/villa-167/v167-15.jpg" style="background-image:url('assets/img/villa-167/v167-15.jpg')"></div><figcaption>المطبخ</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="المدفأة" data-photo="assets/img/villa-167/v167-16.jpg" style="background-image:url('assets/img/villa-167/v167-16.jpg')"></div><figcaption>المدفأة</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="غرفة النوم — سرير مزدوج" data-photo="assets/img/villa-167/v167-17.jpg" style="background-image:url('assets/img/villa-167/v167-17.jpg')"></div><figcaption>غرفة النوم — سرير مزدوج</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="غرفة النوم الثانية — سرير مزدوج" data-photo="assets/img/villa-167/v167-18.jpg" style="background-image:url('assets/img/villa-167/v167-18.jpg')"></div><figcaption>غرفة النوم الثانية — سرير مزدوج</figcaption></figure>
-      <figure><div class="pw-ph" role="img" aria-label="غرفة النوم — سريران مفردان" data-photo="assets/img/villa-167/v167-19.jpg" style="background-image:url('assets/img/villa-167/v167-19.jpg')"></div><figcaption>غرفة النوم — سريران مفردان</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الفيلا والمسبح ليلاً" data-photo="assets/img/villa-167/v167-01.jpg" style="background-image:url('assets/img/villa-167/v167-01.jpg')"></div><figcaption>الفيلا والمسبح ليلاً</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الفيلا من برّا" data-photo="assets/img/villa-167/v167-02.jpg" style="background-image:url('assets/img/villa-167/v167-02.jpg')"></div><figcaption>الفيلا من برّا</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="المسبح وجلسة برّا" data-photo="assets/img/villa-167/v167-03.jpg" style="background-image:url('assets/img/villa-167/v167-03.jpg')"></div><figcaption>المسبح وجلسة برّا</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="المسبح ليلاً" data-photo="assets/img/villa-167/v167-04.jpg" style="background-image:url('assets/img/villa-167/v167-04.jpg')"></div><figcaption>المسبح ليلاً</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="المسبح والجلسة الخارجية" data-photo="assets/img/villa-167/v167-05.jpg" style="background-image:url('assets/img/villa-167/v167-05.jpg')"></div><figcaption>المسبح والجلسة الخارجية</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الحديقة والمسبح" data-photo="assets/img/villa-167/v167-06.jpg" style="background-image:url('assets/img/villa-167/v167-06.jpg')"></div><figcaption>الحديقة والمسبح</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="المسبح والجلسة ليلاً" data-photo="assets/img/villa-167/v167-07.jpg" style="background-image:url('assets/img/villa-167/v167-07.jpg')"></div><figcaption>المسبح والجلسة ليلاً</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الشواية وجلسة الحديقة" data-photo="assets/img/villa-167/v167-08.jpg" style="background-image:url('assets/img/villa-167/v167-08.jpg')"></div><figcaption>الشواية وجلسة الحديقة</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="جلسة على المسبح" data-photo="assets/img/villa-167/v167-09.jpg" style="background-image:url('assets/img/villa-167/v167-09.jpg')"></div><figcaption>جلسة على المسبح</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الحديقة من الجهة الثانية" data-photo="assets/img/villa-167/v167-10.jpg" style="background-image:url('assets/img/villa-167/v167-10.jpg')"></div><figcaption>الحديقة من الجهة الثانية</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الفيلا والمسبح نهاراً" data-photo="assets/img/villa-167/v167-11.jpg" style="background-image:url('assets/img/villa-167/v167-11.jpg')"></div><figcaption>الفيلا والمسبح نهاراً</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الصالون ومنطقة الطعام" data-photo="assets/img/villa-167/v167-12.jpg" style="background-image:url('assets/img/villa-167/v167-12.jpg')"></div><figcaption>الصالون ومنطقة الطعام</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الصالون والمطبخ من الأعلى" data-photo="assets/img/villa-167/v167-13.jpg" style="background-image:url('assets/img/villa-167/v167-13.jpg')"></div><figcaption>الصالون والمطبخ من الأعلى</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="الصالون والدرج" data-photo="assets/img/villa-167/v167-14.jpg" style="background-image:url('assets/img/villa-167/v167-14.jpg')"></div><figcaption>الصالون والدرج</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="المطبخ" data-photo="assets/img/villa-167/v167-15.jpg" style="background-image:url('assets/img/villa-167/v167-15.jpg')"></div><figcaption>المطبخ</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="المدفأة" data-photo="assets/img/villa-167/v167-16.jpg" style="background-image:url('assets/img/villa-167/v167-16.jpg')"></div><figcaption>المدفأة</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="غرفة النوم — سرير مزدوج" data-photo="assets/img/villa-167/v167-17.jpg" style="background-image:url('assets/img/villa-167/v167-17.jpg')"></div><figcaption>غرفة النوم — سرير مزدوج</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="غرفة النوم الثانية — سرير مزدوج" data-photo="assets/img/villa-167/v167-18.jpg" style="background-image:url('assets/img/villa-167/v167-18.jpg')"></div><figcaption>غرفة النوم الثانية — سرير مزدوج</figcaption></figure>
+      <figure><div class="pw-ph pw-nomark" role="img" aria-label="غرفة النوم — سريران مفردان" data-photo="assets/img/villa-167/v167-19.jpg" style="background-image:url('assets/img/villa-167/v167-19.jpg')"></div><figcaption>غرفة النوم — سريران مفردان</figcaption></figure>
   </div>
   <p class="vc-note">الصور من الفيلا نفسها.</p>
 </div></section>
