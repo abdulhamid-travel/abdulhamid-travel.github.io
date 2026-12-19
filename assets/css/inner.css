@@ -199,3 +199,17 @@ body.inner .site-header .burger{color:var(--text);border-color:#DDE1DD}
 @media (max-width:760px){
   .gallery{grid-auto-rows:auto}
 }
+
+/* client-share mode: one listing on its own, no way out to the rest of the site.
+   Turned on by app.js when the URL carries ?client=1 */
+html.client-mode body{padding-bottom:0}
+html.client-mode .site-header .nav,
+html.client-mode .site-header .burger,
+html.client-mode #sheet,
+html.client-mode .foot,
+html.client-mode .stay-back{display:none!important}
+html.client-mode .site-header{padding-block:8px}
+html.client-mode .site-header .brand{pointer-events:none;cursor:default}
+html.client-mode .site-header .container{justify-content:space-between}
+html.client-mode main{padding-top:clamp(10px,2vw,18px)}
+html.client-mode .stay{padding-top:clamp(10px,2vw,18px)}
