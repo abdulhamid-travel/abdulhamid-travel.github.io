@@ -128,7 +128,9 @@ bdi,.ltr{direction:ltr;unicode-bidi:isolate}
 .hero__media{position:absolute;inset:0;z-index:-2}
 .hero__video{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;object-position:50% 50%;z-index:1;pointer-events:none}
 @media (max-width:760px){.hero__video{object-position:50% 50%}}
-@media (min-width:761px){.hero__video{object-position:50% 46%}}
+/* the clip is a 480-wide vertical: at desktop width it upscales 2.6x and looks soft,
+   so desktop keeps the hero photo and the clip runs on phones only */
+@media (min-width:761px){.hero__video{display:none}}
 .hero__media img{inline-size:100%;block-size:100%;object-fit:cover;object-position:center 42%;transform:scale(1.06);
   animation:heroIn 2.2s var(--ease) forwards}
 @keyframes heroIn{to{transform:scale(1)}}
