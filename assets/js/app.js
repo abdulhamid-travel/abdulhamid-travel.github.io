@@ -223,5 +223,13 @@
     } else {
       lockLinks();
     }
+    /* listing pages draw their content with a script, so links can appear after
+       load: sweep again, then keep watching for new ones. */
+    setTimeout(lockLinks, 400);
+    setTimeout(lockLinks, 1200);
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () { lockLinks(); })
+        .observe(document.body, { childList: true, subtree: true });
+    }
   })();
 })();
