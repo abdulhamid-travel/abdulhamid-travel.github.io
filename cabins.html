@@ -44,8 +44,8 @@
 .cabin-live__go[hidden]{display:none}
 @media (max-width:560px){.cabin-live{top:calc(var(--header-h) + 6px);padding:9px 11px}.cabin-live__n{font-size:13.5px}}
 
-/* a card is a link: the whole card opens the listing page (or the WhatsApp request when
-   the listing has no page of its own). The buttons sit above that overlay. */
+/* a card is a link: the whole card opens its listing page (the hand-built page when the
+   listing has one, otherwise stay.html?id=<row id>). The button sits above that overlay. */
 .ccard{position:relative}
 .ccard__open{position:absolute;inset:0;z-index:3;border-radius:16px}
 .ccard__open:focus-visible{outline:3px solid var(--gold-300);outline-offset:-3px}
@@ -352,7 +352,7 @@
 </script>
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/datepick.js" defer></script>
-<script src="/assets/js/cabins.js?v=4" defer></script>
+<script src="/assets/js/cabins.js?v=5" defer></script>
 <script src="/assets/js/protect.js" defer></script>
 </body>
 </html>
