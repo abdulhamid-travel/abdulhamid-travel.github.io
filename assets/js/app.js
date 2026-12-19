@@ -196,4 +196,32 @@
   $$('[data-cta]').forEach(function (a) {
     a.addEventListener('click', function () { track(a.getAttribute('data-cta')); });
   });
+
+  /* client-share mode: ?client=1 opens one listing with no way to any other page.
+     CSS hides the menu and the footer; this also keeps the page out of search and
+     strips any remaining in-site link so a client cannot wander off the listing. */
+  (function () {
+    if (!/[?&]client=1(?:&|$)/.test(window.location.search)) { return; }
+    document.documentElement.classList.add('client-mode');
+    var m = document.createElement('meta');
+    m.setAttribute('name', 'robots');
+    m.setAttribute('content', 'noindex,nofollow');
+    document.head.appendChild(m);
+
+    function lockLinks() {
+      $$('a[href]').forEach(function (a) {
+        var h = a.getAttribute('href');
+        if (!h) { return; }
+        if (/^(https?:|tel:|mailto:|sms:|#)/i.test(h)) { return; }
+        a.removeAttribute('href');
+        a.setAttribute('role', 'text');
+        a.style.pointerEvents = 'none';
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', lockLinks);
+    } else {
+      lockLinks();
+    }
+  })();
 })();
