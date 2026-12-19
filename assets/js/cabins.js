@@ -1,5 +1,5 @@
 /* أكواخ تركيا — search panel.
-   Filters assets/data/cabins.json (140 rows with a photo, alias names only, no prices) and hands
+   Filters assets/data/cabins.json (136 rows with a photo, alias names only, no prices) and hands
    the request to WhatsApp. Region chips are built from the data so the list always
    matches the inventory. */
 (function () {
@@ -217,8 +217,11 @@
     }
     if (r.pl === 1) { L.push('مسبح خاص'); }
     else if (r.pl === 0) { L.push('بدون مسبح'); }
+    if (r.hp === 1) { L.push('مسبح مدفأ'); }
     if (r.jc) { L.push('جاكوزي'); }
-    if (r.lk === 2) { L.push('على ساحل البحيرة'); }
+    if (r.lk === 4) { L.push('إطلالة جزئية على البحيرة'); }
+    else if (r.lk === 3) { L.push('إطلالة بانورامية على البحيرة'); }
+    else if (r.lk === 2) { L.push('على ساحل البحيرة'); }
     else if (r.lk === 1) { L.push('إطلالة بحيرة'); }
     return L;
   }
@@ -231,9 +234,20 @@
     var ph = r.ph
       ? '<div class="ccard__ph"><img src="assets/img/' + r.ph + '" alt="' + r.a + ' — ' + areaOf(r) + '" loading="lazy" decoding="async"></div>'
       : '<div class="ccard__ph ccard__ph--none"><span>الصور على واتساب</span></div>';
-    return '<article class="ccard">' + ph +
+    /* the whole card is a link: its own page when the listing has one,
+       otherwise the same WhatsApp request the button sends */
+    var page = r.u || '';
+    var openHref = page ? page : (WA + encodeURIComponent(msg));
+    var openExt = page ? '' : ' target="_blank" rel="noopener"';
+    var openLabel = page ? ('صفحة ' + r.a) : ('اطلب تفاصيل ' + r.a + ' على واتساب');
+    var more = page
+      ? '<a class="btn btn--outline btn--sm btn--block" href="' + page + '">شوف صفحة ' + r.a + '</a>'
+      : '';
+    return '<article class="ccard">' +
+      '<a class="ccard__open" href="' + openHref + '"' + openExt + ' aria-label="' + openLabel + '"></a>' + ph +
       '<div class="ccard__head"><b>' + r.a + '</b><span>' + areaOf(r) + '</span></div>' +
       '<ul class="ccard__specs">' + specs(r).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      more +
       '<a class="btn btn--wa btn--sm btn--block" href="' + WA + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' +
       '<svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب تفاصيل ' + r.a + '</a>' +
       '</article>';
